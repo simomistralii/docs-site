@@ -1,0 +1,262 @@
+/* simomistralii labs: dark, neon on navy, matching the profile README's figures. */
+:root {
+  --ss-cyan: #5ef2ff;
+  --ss-violet: #8b7bff;
+  --ss-pink: #ff5ec8;
+  --ss-ink: #05060f;
+  --ss-navy: #0a1033;
+  --ss-plum: #180b33;
+  --ss-line: #252c63;
+  --ss-text: #eef1ff;
+  --ss-muted: #aab2e6;
+  --ss-gradient: linear-gradient(90deg, var(--ss-cyan), var(--ss-violet) 50%, var(--ss-pink));
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 232;
+  --md-default-bg-color: #070a1c;
+  --md-default-fg-color: rgba(238, 241, 255, 0.92);
+  --md-default-fg-color--light: rgba(238, 241, 255, 0.68);
+  --md-default-fg-color--lighter: rgba(238, 241, 255, 0.4);
+  --md-primary-fg-color: var(--ss-navy);
+  --md-primary-bg-color: var(--ss-text);
+  --md-accent-fg-color: var(--ss-pink);
+  --md-typeset-a-color: var(--ss-cyan);
+  --md-code-bg-color: #0d1236;
+  --md-code-fg-color: #dfe5ff;
+  --md-footer-bg-color: var(--ss-ink);
+  --md-footer-bg-color--dark: #03040a;
+  --md-text-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --md-code-font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+body {
+  font-family: var(--md-text-font-family);
+}
+code, kbd, pre {
+  font-family: var(--md-code-font-family);
+}
+
+/* Header and tabs: deep navy with a thin gradient rule underneath. */
+.md-header,
+.md-tabs {
+  background: linear-gradient(90deg, var(--ss-ink), var(--ss-navy) 55%, var(--ss-plum));
+}
+.md-header {
+  box-shadow: 0 1px 0 0 rgba(139, 123, 255, 0.35);
+}
+.md-tabs {
+  border-bottom: 1px solid transparent;
+  border-image: var(--ss-gradient) 1;
+}
+.md-header__topic:first-child,
+.md-tabs__link {
+  font-family: var(--md-code-font-family);
+  letter-spacing: 0.04em;
+}
+
+/* Faint grid behind the whole page, like the figures. */
+.md-main {
+  background-image:
+    linear-gradient(rgba(37, 44, 99, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 44, 99, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: var(--md-code-font-family);
+  letter-spacing: 0.01em;
+}
+.md-typeset h1 {
+  background: var(--ss-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+.md-typeset h2 {
+  color: var(--ss-text);
+  border-bottom: 1px solid var(--ss-line);
+  padding-bottom: 0.2em;
+}
+.md-typeset a:hover {
+  color: var(--ss-pink);
+}
+.md-typeset table:not([class]) {
+  border: 1px solid var(--ss-line);
+  background: rgba(10, 16, 51, 0.55);
+}
+.md-typeset table:not([class]) th {
+  background: rgba(37, 44, 99, 0.6);
+  color: var(--ss-text);
+}
+.md-typeset img {
+  border-radius: 6px;
+}
+.md-typeset .mermaid {
+  background: rgba(238, 241, 255, 0.04);
+  border-radius: 8px;
+}
+
+/* Source line on every imported page. */
+.md-typeset .lab-source {
+  font-size: 0.72rem;
+  color: var(--ss-muted);
+  border: 1px solid var(--ss-line);
+  border-left: 3px solid var(--ss-violet);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  margin: 0 0 1.4rem;
+  background: rgba(10, 16, 51, 0.6);
+}
+
+/* Home hero. */
+.md-typeset .ss-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0.5rem 0 2rem;
+  padding: 3.2rem 2.4rem 2.6rem;
+  border-radius: 18px;
+  border: 1px solid var(--ss-line);
+  background:
+    radial-gradient(circle at 78% 45%, rgba(109, 93, 252, 0.35), transparent 55%),
+    linear-gradient(135deg, var(--ss-ink), var(--ss-navy) 55%, var(--ss-plum));
+}
+.md-typeset .ss-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(94, 242, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 242, 255, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.md-typeset .ss-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40%;
+  top: -40%;
+  background: linear-gradient(180deg, transparent, rgba(94, 242, 255, 0.12));
+  animation: ss-scan 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes ss-scan {
+  to { top: 100%; }
+}
+.md-typeset .ss-hero > * {
+  position: relative;
+}
+.md-typeset .ss-hero__kicker {
+  font-family: var(--md-code-font-family);
+  color: var(--ss-cyan);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  margin: 0;
+}
+.md-typeset .ss-hero__title {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin: 0.6rem 0 0.9rem;
+  max-width: 18ch;
+}
+.md-typeset .ss-hero__lead {
+  color: var(--ss-muted);
+  font-size: 0.95rem;
+  max-width: 62ch;
+}
+.md-typeset .ss-hero__actions {
+  margin-top: 1.4rem;
+}
+.md-typeset .md-button {
+  border-radius: 999px;
+  border-color: var(--ss-violet);
+  color: var(--ss-text);
+  font-family: var(--md-code-font-family);
+  font-size: 0.75rem;
+  margin: 0 0.5rem 0.5rem 0;
+}
+.md-typeset .md-button--primary {
+  background: var(--ss-gradient);
+  border: none;
+  color: var(--ss-ink);
+}
+.md-typeset .md-button:hover {
+  box-shadow: 0 0 18px rgba(94, 242, 255, 0.45);
+  color: var(--ss-ink);
+  background: var(--ss-cyan);
+  border-color: var(--ss-cyan);
+}
+
+/* Lab cards. */
+.md-typeset .ss-group {
+  font-family: var(--md-code-font-family);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: #8f98d8;
+  margin: 1.8rem 0 0.7rem;
+}
+.md-typeset .ss-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.9rem;
+}
+.md-typeset a.ss-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--ss-line);
+  border-left: 4px solid var(--lab);
+  background: linear-gradient(160deg, rgba(11, 16, 48, 0.95), rgba(24, 11, 51, 0.85));
+  color: var(--ss-text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.md-typeset a.ss-card:hover,
+.md-typeset a.ss-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--lab);
+  box-shadow: 0 0 0 1px var(--lab), 0 8px 28px -8px var(--lab);
+  color: var(--ss-text);
+}
+.ss-card__name {
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--lab);
+}
+.ss-card__tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.ss-card__sum {
+  font-size: 0.72rem;
+  color: var(--ss-muted);
+}
+.md-typeset .ss-footer-line {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-family: var(--md-code-font-family);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: #8f98d8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .ss-hero::after { animation: none; display: none; }
+  .md-typeset a.ss-card { transition: none; }
+  .md-typeset a.ss-card:hover { transform: none; }
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .ss-hero { padding: 2.2rem 1.3rem 1.8rem; }
+  .md-typeset .ss-hero__title { font-size: 1.8rem; }
+}

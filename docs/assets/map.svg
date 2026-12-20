@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="776" viewBox="0 0 1200 776" role="img" aria-labelledby="t d">
+<title id="t">How the labs relate</title>
+<desc id="d">12 labs in 5 groups, one row per group. explorerlab declares chainlab&gt;=0.3.0 as its runtime dependency; rpc-mesh docs/chainlab-migration.md lists what chainlab would swap; chainlab is unchanged so far; indexer-lab pins registry-lab at a commit for chain identities and token ABIs; indexer-lab pins rpc-mesh at a commit and reads every node through it; indexer-lab docs/explorerlab.md describes the API explorerlab could use; explorerlab does not use it yet.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05060f"/><stop offset=".55" stop-color="#0a1033"/><stop offset="1" stop-color="#180b33"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#252c63" stroke-width="1"/></pattern>
+<linearGradient id="ttl" x1="0" x2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".5" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5ec8"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9d1ff"/></marker>
+</defs>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}.g{fill:#8f98d8;font-size:13px;letter-spacing:.14em}.n{fill:#eef1ff;font-size:16px;font-weight:700}.e{fill:none;stroke:#c9d1ff;stroke-width:1.6;opacity:.85}.e.planned{stroke-dasharray:6 6;opacity:.6}.e.live{stroke-dasharray:10 8;animation:flow 2.4s linear infinite}.l{fill:#aab2e6;font-size:12px}@keyframes flow{to{stroke-dashoffset:-36}}@media (prefers-reduced-motion:reduce){.e.live{animation:none;stroke-dasharray:none}}</style>
+<rect width="1200" height="776" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="776" rx="18" fill="url(#grid)" opacity=".55"/>
+<text x="40" y="54" class="m" font-size="26" font-weight="700" fill="url(#ttl)">HOW THE LABS RELATE</text>
+<line x1="40" y1="104" x2="1160" y2="104" stroke="#252c63" stroke-width="1"/>
+<text x="40" y="160" class="m g">COMPLEXITY AND PROOF</text>
+<line x1="40" y1="222" x2="1160" y2="222" stroke="#252c63" stroke-width="1"/>
+<text x="40" y="278" class="m g">ELLIPTIC CURVES</text>
+<line x1="40" y1="340" x2="1160" y2="340" stroke="#252c63" stroke-width="1"/>
+<text x="40" y="396" class="m g">KEYS AND WALLETS</text>
+<line x1="40" y1="458" x2="1160" y2="458" stroke="#252c63" stroke-width="1"/>
+<text x="40" y="514" class="m g">READING CHAINS</text>
+<line x1="40" y1="576" x2="1160" y2="576" stroke="#252c63" stroke-width="1"/>
+<text x="40" y="632" class="m g">CHAIN INFRASTRUCTURE</text>
+<path d="M710 508 H678" class="e"/><path d="M710 508 H678" class="e live" marker-end="url(#arrow)"/>
+<path d="M578 598 C578 568 578 568 578 538" class="e planned" marker-end="url(#arrow)"/>
+<path d="M808 654 C808 708 348 708 348 656" class="e"/><path d="M808 654 C808 708 348 708 348 656" class="e live" marker-end="url(#arrow)"/>
+<path d="M710 626 H678" class="e"/><path d="M710 626 H678" class="e live" marker-end="url(#arrow)"/>
+<path d="M808 598 C808 568 808 568 808 538" class="e planned" marker-end="url(#arrow)"/>
+<g><rect x="250" y="126" width="196" height="56" rx="12" fill="#0b1030" stroke="#5ef2ff" stroke-width="2"/><rect x="250" y="126" width="6" height="56" rx="3" fill="#5ef2ff"/><text x="351.0" y="160.0" text-anchor="middle" class="m n">np-lab</text></g>
+<g><rect x="480" y="126" width="196" height="56" rx="12" fill="#0b1030" stroke="#8b7bff" stroke-width="2"/><rect x="480" y="126" width="6" height="56" rx="3" fill="#8b7bff"/><text x="581.0" y="160.0" text-anchor="middle" class="m n">pcc-lab</text></g>
+<g><rect x="250" y="244" width="196" height="56" rx="12" fill="#0b1030" stroke="#ff5ec8" stroke-width="2"/><rect x="250" y="244" width="6" height="56" rx="3" fill="#ff5ec8"/><text x="351.0" y="278.0" text-anchor="middle" class="m n">ecdlp-lab</text></g>
+<g><rect x="480" y="244" width="196" height="56" rx="12" fill="#0b1030" stroke="#c3f75b" stroke-width="2"/><rect x="480" y="244" width="6" height="56" rx="3" fill="#c3f75b"/><text x="581.0" y="278.0" text-anchor="middle" class="m n">curvecheck</text></g>
+<g><rect x="250" y="362" width="196" height="56" rx="12" fill="#0b1030" stroke="#2ee6a8" stroke-width="2"/><rect x="250" y="362" width="6" height="56" rx="3" fill="#2ee6a8"/><text x="351.0" y="396.0" text-anchor="middle" class="m n">hd-wallet-lab</text></g>
+<g><rect x="480" y="362" width="196" height="56" rx="12" fill="#0b1030" stroke="#ffe14d" stroke-width="2"/><rect x="480" y="362" width="6" height="56" rx="3" fill="#ffe14d"/><text x="581.0" y="396.0" text-anchor="middle" class="m n">walletlab</text></g>
+<g><rect x="250" y="480" width="196" height="56" rx="12" fill="#0b1030" stroke="#4c8dff" stroke-width="2"/><rect x="250" y="480" width="6" height="56" rx="3" fill="#4c8dff"/><text x="351.0" y="514.0" text-anchor="middle" class="m n">watchlab</text></g>
+<g><rect x="480" y="480" width="196" height="56" rx="12" fill="#0b1030" stroke="#ffb547" stroke-width="2"/><rect x="480" y="480" width="6" height="56" rx="3" fill="#ffb547"/><text x="581.0" y="514.0" text-anchor="middle" class="m n">chainlab</text></g>
+<g><rect x="710" y="480" width="196" height="56" rx="12" fill="#0b1030" stroke="#ff7a59" stroke-width="2"/><rect x="710" y="480" width="6" height="56" rx="3" fill="#ff7a59"/><text x="811.0" y="514.0" text-anchor="middle" class="m n">explorerlab</text></g>
+<g><rect x="250" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#2ee6d6" stroke-width="2"/><rect x="250" y="598" width="6" height="56" rx="3" fill="#2ee6d6"/><text x="351.0" y="632.0" text-anchor="middle" class="m n">registry-lab</text></g>
+<g><rect x="480" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#e879f9" stroke-width="2"/><rect x="480" y="598" width="6" height="56" rx="3" fill="#e879f9"/><text x="581.0" y="632.0" text-anchor="middle" class="m n">rpc-mesh</text></g>
+<g><rect x="710" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#fb7185" stroke-width="2"/><rect x="710" y="598" width="6" height="56" rx="3" fill="#fb7185"/><text x="811.0" y="632.0" text-anchor="middle" class="m n">indexer-lab</text></g>
+<path d="M40 740 H100" class="e"/><path d="M40 740 H100" class="e live" marker-end="url(#arrow)"/>
+<text x="112" y="744" class="m l">depends on (declared in its package)</text>
+<path d="M520 740 H580" class="e planned" marker-end="url(#arrow)"/>
+<text x="592" y="744" class="m l">planned, written up in its docs, not wired yet</text>
+</svg>

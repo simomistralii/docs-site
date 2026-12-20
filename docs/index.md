@@ -1,0 +1,50 @@
+---
+title: Home
+hide:
+  - navigation
+  - toc
+---
+
+<div class="ss-hero" markdown="0">
+  <p class="ss-hero__kicker">simomistralii / labs</p>
+  <h1 class="ss-hero__title">Small, tested labs for hard problems</h1>
+  <p class="ss-hero__lead">Open-source labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.</p>
+</div>
+
+[Get started](getting-started.md){ .md-button .md-button--primary } [How the labs fit together](overview.md){ .md-button } [All labs](labs/index.md){ .md-button }
+
+Every lab page on this site is a copy of that lab's own README and docs, taken from its repository at a pinned commit. Nothing here is rewritten, so the site never says more than the labs do. [About this site](about.md) explains how the copies are made and checked.
+
+## The labs
+
+<!-- labs:start -->
+<h3 class="ss-group">Complexity and proof</h3>
+<div class="ss-cards">
+<a class="ss-card" href="labs/np-lab/index.html" style="--lab: #5ef2ff"><span class="ss-card__name">np-lab</span><span class="ss-card__tag">Where brute force hits the exponential wall.</span><span class="ss-card__sum">Ten NP-hard problems, solvers, reductions and benchmarks</span></a>
+<a class="ss-card" href="labs/pcc-lab/index.html" style="--lab: #8b7bff"><span class="ss-card__name">pcc-lab</span><span class="ss-card__tag">Proof-carrying code in miniature.</span><span class="ss-card__sum">A tiny language whose verifier writes certificates a small checker re-checks</span></a>
+</div>
+<h3 class="ss-group">Elliptic curves</h3>
+<div class="ss-cards">
+<a class="ss-card" href="labs/ecdlp-lab/index.html" style="--lab: #ff5ec8"><span class="ss-card__name">ecdlp-lab</span><span class="ss-card__tag">Q = k·P: easy one way, 2^128 the other.</span><span class="ss-card__sum">Elliptic curve scalar multiplication, and the measured cost of reversing it</span></a>
+<a class="ss-card" href="labs/curvecheck/index.html" style="--lab: #c3f75b"><span class="ss-card__name">curvecheck</span><span class="ss-card__tag">Curve forensics, with the working shown.</span><span class="ss-card__sum">Curve forensics for six curves: seeds re-derived, SafeCurves criteria, a verdict per curve</span></a>
+</div>
+<h3 class="ss-group">Keys and wallets</h3>
+<div class="ss-cards">
+<a class="ss-card" href="labs/hd-wallet-lab/index.html" style="--lab: #2ee6a8"><span class="ss-card__name">hd-wallet-lab</span><span class="ss-card__tag">One BIP-39 phrase, two curves, six addresses.</span><span class="ss-card__sum">BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors</span></a>
+<a class="ss-card" href="labs/walletlab/index.html" style="--lab: #ffe14d"><span class="ss-card__name">walletlab</span><span class="ss-card__tag">A wallet that talks only to your nodes.</span><span class="ss-card__sum">A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure</span></a>
+</div>
+<h3 class="ss-group">Reading chains</h3>
+<div class="ss-cards">
+<a class="ss-card" href="labs/watchlab/index.html" style="--lab: #4c8dff"><span class="ss-card__name">watchlab</span><span class="ss-card__tag">Public addresses in, balances out.</span><span class="ss-card__sum">Read-only balances for public addresses, with key material refused</span></a>
+<a class="ss-card" href="labs/chainlab/index.html" style="--lab: #ffb547"><span class="ss-card__name">chainlab</span><span class="ss-card__tag">A multi-chain platform on nodes you run.</span><span class="ss-card__sum">Multi-chain reads, indexing and analysis through nodes you run yourself</span></a>
+<a class="ss-card" href="labs/explorerlab/index.html" style="--lab: #ff7a59"><span class="ss-card__name">explorerlab</span><span class="ss-card__tag">A block explorer that reads only your nodes.</span><span class="ss-card__sum">A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure</span></a>
+</div>
+<h3 class="ss-group">Chain infrastructure</h3>
+<div class="ss-cards">
+<a class="ss-card" href="labs/registry-lab/index.html" style="--lab: #2ee6d6"><span class="ss-card__name">registry-lab</span><span class="ss-card__tag">One table of chains, with a source for every fact.</span><span class="ss-card__sum">Chain IDs, genesis hashes, CAIP-2 ids, endpoints, tokens and ERC ABIs for 22 chains, each fact quoted from a pinned source and re-derived where possible</span></a>
+<a class="ss-card" href="labs/rpc-mesh/index.html" style="--lab: #e879f9"><span class="ss-card__name">rpc-mesh</span><span class="ss-card__tag">Many nodes you run, used as one.</span><span class="ss-card__sum">Fallback, rotation, health checks and quorum over several nodes you run, as a library, a CLI and a local endpoint</span></a>
+<a class="ss-card" href="labs/indexer-lab/index.html" style="--lab: #fb7185"><span class="ss-card__name">indexer-lab</span><span class="ss-card__tag">Full address history from nodes you run.</span><span class="ss-card__sum">A self-hosted indexer for EVM chains, Bitcoin, Litecoin, Dogecoin and Solana: transfers, UTXO spends and balance changes by address, every block checked before it is stored, reorgs rolled back, a local query API</span></a>
+</div>
+<!-- labs:end -->
+
+<p class="ss-footer-line">tested code, measured numbers, stated limits</p>

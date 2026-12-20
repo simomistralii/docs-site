@@ -1,0 +1,7 @@
+# Build the site: pip install -r requirements.txt && mkdocs build --strict
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+pymdown-extensions==14.0.1
+Markdown==3.11.4
+markdown-callouts==0.4.0
+mdx-truly-sane-lists==1.3

@@ -1,0 +1,340 @@
+---
+title: "ecdlp-lab"
+lab: "ecdlp-lab"
+source: "https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/README.md"
+commit: "53aa5e0b5b656dfbb672978fe0d10ac480e10b30"
+---
+
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/README.md"><code>simomistralii/ecdlp-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/ecdlp-lab/tree/53aa5e0b5b656dfbb672978fe0d10ac480e10b30"><code>53aa5e0</code></a>. This page is a copy: the repository is the source of truth.</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img alt="ecdlp-lab: elliptic curve scalar multiplication, and the cost of reversing it" src="assets/hero-light.svg">
+</picture>
+
+[![tests](https://github.com/simomistralii/ecdlp-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/simomistralii/ecdlp-lab/actions/workflows/ci.yml)
+[![codeql](https://github.com/simomistralii/ecdlp-lab/actions/workflows/codeql.yml/badge.svg)](https://github.com/simomistralii/ecdlp-lab/actions/workflows/codeql.yml)
+[![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/pyproject.toml)
+[![dependencies](https://img.shields.io/badge/runtime%20dependencies-none-success)](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/pyproject.toml)
+[![ruff](https://img.shields.io/badge/lint-ruff-261230)](https://docs.astral.sh/ruff/)
+[![mypy](https://img.shields.io/badge/types-mypy-2a6db2)](https://mypy-lang.org/)
+[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/LICENSE)
+
+Elliptic curve scalar multiplication is the operation behind every wallet address and every TLS handshake: **Q = k · P**, where P is a public base point and k is the secret. This repo computes Q quickly, five different ways, and then measures the reverse direction, from Q and P back to k, with the classical attacks, on curves small enough for an attack to finish.
+
+> **ecdlp-lab does not break real keys, and it does not claim to.** The fastest known attack on a 256-bit curve needs about 2^128 group operations. At a million operations per second that is about 10^25 years. What this repo shows is *why*: you can watch the attack cost double in bits and square in operations from 16 to 32 bits, and then read the arithmetic for 256.
+
+Install: `pip install ecdlp-lab` (the import name is `ecdlp`). No runtime dependencies, and nothing to configure.
+
+## The two directions
+
+**Easy: private key to public key.** Given k and P, computing Q = k·P takes about 256 point doublings and a similar number of additions for a 256-bit k. That is milliseconds in pure Python and microseconds in optimised C. This is what a wallet does when it derives your address.
+
+**Hard: public key back to private key.** Given P and Q, recovering k is the elliptic curve discrete logarithm problem. The best known attacks that work on any curve need about sqrt(n) group operations, where n is the order of P. For a 256-bit curve sqrt(n) is 2^128. There is no shortcut known, and this repo does not have one either.
+
+That asymmetry, easy one way and infeasible the other, is the whole reason elliptic curve cryptography exists.
+
+## What is in it
+
+| Area | What you get |
+| --- | --- |
+| Curve arithmetic | Short Weierstrass curves over a prime field, affine points, group law, point validation, exact point order |
+| Scalar multiplication | `double-and-add`, Montgomery `ladder`, windowed NAF (`wnaf`), the `glv` endomorphism, and a precomputed `fixed-base` table |
+| Curves | secp256k1 (Bitcoin, Ethereum) and P-256 (NIST, TLS), plus generated toy curves with a known prime-order subgroup and generated smooth-order curves |
+| Attacks | brute force, baby-step giant-step, Pollard's rho (Brent), Pollard's kangaroo, Pohlig-Hellman with CRT, and the pairing-based MOV reduction |
+| Pairings | F_p^2 arithmetic, the distortion map, Miller's algorithm, and the reduced Tate pairing on the supersingular toy curves |
+| Encoding | SEC 1 compressed and uncompressed point encoding, with decompression |
+| Estimate | `ecdlp estimate`: the cost of the best known attack on any curve you give it, with the reasoning and the caveat printed next to the number |
+| Tooling | CLI, a benchmark generator that writes [docs/benchmarks.md](benchmarks.md) and every chart in this README, and `benchmarks/verify.py`, a cross-check that CI runs |
+
+Every attack result is checked by recomputing k·P before it is reported, so a wrong answer is reported as a failure, never as an answer.
+
+```mermaid
+flowchart TD
+    A["P of order n, and Q = k·P"] --> B{"Is n smooth?"}
+    B -- "yes" --> C["Pohlig-Hellman:<br/>cost set by the largest prime factor"]
+    B -- "no" --> D{"Is the embedding degree small?"}
+    D -- "yes" --> E["MOV: pair into F_p^k,<br/>then solve it there"]
+    D -- "no" --> F{"How big is n?"}
+    F -- "tiny" --> G["brute force:<br/>n operations"]
+    F -- "up to about 32 bits" --> H["baby-step giant-step:<br/>2·sqrt(n) ops, sqrt(n) memory"]
+    F -- "larger" --> I["Pollard's rho or kangaroo:<br/>sqrt(n) ops, O(1) memory"]
+    I --> J["256 bits: 2^128 operations.<br/>Stop here."]
+```
+
+Standard curves are chosen so that the two shortcuts on the left are closed: prime order kills Pohlig-Hellman, and a large embedding degree kills MOV. What is left is the square-root path, and that is the security level.
+
+## Scalar multiplication, measured
+
+From [docs/benchmarks.md](benchmarks.md), regenerated by `python benchmarks/bench.py`. Group operation counts are deterministic, so they compare across machines and are the numbers below; wall-clock timings in pure Python swing by tens of percent between runs on a shared machine, so they live in the generated file with the machine named beside them.
+
+| Curve | Method | Group operations | Relative to the binary method |
+| --- | --- | ---: | ---: |
+| secp256k1 | double-and-add | 389 | 1.00x |
+| secp256k1 | ladder | 510 | 0.76x |
+| secp256k1 | wnaf | 301 | 1.29x |
+| secp256k1 | **glv** | **168** | **2.32x** |
+| secp256k1 | fixed-base (table w=8) | 32 | 12.16x |
+| P-256 | double-and-add | 372 | 1.00x |
+| P-256 | ladder | 512 | 0.73x |
+| P-256 | wnaf | 302 | 1.23x |
+| P-256 | fixed-base (table w=8) | 32 | 11.62x |
+
+Each row is one random 256-bit scalar drawn from a fixed seed, so a count moves by a few either way with the number of set bits; the ratios do not. On the machine recorded in the generated file, the secp256k1 rows ran in 2.58, 3.96, 1.56, 1.14 and 0.19 ms, which is the same ordering.
+
+The fixed-base table costs about 0.09 s to build (8,160 points) and then removes every doubling from the multiplication, which is why real implementations use one for the standard generator. The `wnaf` method here rebuilds its smaller table on every call, so on a single multiplication it only buys a few percent; it pays off when the same base is reused.
+
+Pure Python is roughly a thousand times slower than a compiled implementation. That is the honest reason this repo is a lab and not a library: the numbers are about the algorithms, not about production speed.
+
+## GLV: half the doublings, from the shape of the curve
+
+secp256k1 has `a = 0`, and its field has a cube root of unity `beta`. That makes
+
+```
+phi(x, y) = (beta * x, y)
+```
+
+a point of the curve again, because `(beta*x)^3 = x^3`. On the prime-order subgroup this map is multiplication by a scalar `lambda` with `lambda^3 = 1 (mod n)`: **one field multiplication does the work of a full 256-bit scalar multiplication.** Gallant, Lambert and Vanstone turned that into a speedup by splitting the scalar:
+
+```
+k = k1 + k2 * lambda  (mod n),   with k1 and k2 about 128 bits
+k * P = k1 * P + k2 * phi(P),    computed with one shared doubling chain
+```
+
+Half the bits means half the doublings: **168 group operations against 301** for the plain windowed NAF, measured above. The short `(k1, k2)` comes from a reduced basis of the lattice `{(a, b) : a + b*lambda = 0 (mod n)}`, which has determinant n, so its shortest vectors have norm about sqrt(n) and the rounded-off remainder does too. `ecdlp.glv` computes that basis from n and lambda with the extended Euclidean algorithm and exact Gauss reduction, rather than hardcoding the published secp256k1 constants, so it works on any curve with the endomorphism and refuses the ones without it:
+
+```python
+>>> from ecdlp import SECP256K1, P256, supports_glv
+>>> supports_glv(SECP256K1), supports_glv(P256)
+(True, False)
+```
+
+P-256 has `a != 0`, so `x -> beta*x` does not preserve its curve equation and it gets nothing. That is one of the reasons Bitcoin's curve looks the way it does. It changes no security property: `phi` is public, so the attacker gets the same square-root factor, which moves secp256k1 from 2^128 to about 2^127.2.
+
+## The attacks, measured
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/attack-cost-dark.svg">
+  <img alt="Measured attack cost against subgroup size on a log scale, with the 2^128 wall at 256 bits" src="assets/attack-cost-light.svg">
+</picture>
+
+Both axes are exact powers of two, so sqrt(n) is a straight line and the measured points sit on it. The chart is generated by `python benchmarks/bench.py` from the same run as the table below; the only extrapolated thing in it is the single red point on the right.
+
+Each row is the mean over five random keys on a generated curve with a prime-order subgroup of that size. `sqrt(n)` is the theoretical cost.
+
+| Order bits | Attack | Group operations | Seconds | sqrt(n) |
+| ---: | --- | ---: | ---: | ---: |
+| 16 | baby-step giant-step | 279 | 0.001 | 200 |
+| 16 | Pollard's rho | 371 | 0.002 | 200 |
+| 16 | kangaroo | 434 | 0.002 | 200 |
+| 24 | baby-step giant-step | 3,769 | 0.009 | 2,977 |
+| 24 | Pollard's rho | 9,111 | 0.024 | 2,977 |
+| 24 | kangaroo | 7,196 | 0.020 | 2,977 |
+| 32 | baby-step giant-step | 88,383 | 0.319 | 53,140 |
+| 32 | Pollard's rho | 149,452 | 0.549 | 53,140 |
+| 32 | kangaroo | 130,905 | 0.531 | 53,140 |
+
+Every 4 bits added to the key multiplies the attack cost by about 4, because the cost is sqrt(n) = 2^(bits/2). Extrapolating that to 256 bits is what the next table does, and it is the whole story.
+
+## The wall at 256 bits
+
+| Curve | Order bits | Expected group operations | At 10^6 operations per second |
+| --- | ---: | ---: | --- |
+| secp256k1 | 256 | 2^128 = 3.4e38 | 1.1e25 years |
+| P-256 | 256 | 2^128 = 3.4e38 | 1.1e25 years |
+
+For scale: the universe is about 1.4e10 years old. A thousand machines doing a billion operations per second each would still need about 1e13 years. This is why a 256-bit curve is described as having 128-bit security: the exponent halves, and 128 bits is out of reach for the same reason.
+
+## The wrong curve fails at any size
+
+A curve can be exactly the right size and still be the wrong curve. Two ways, both demonstrated here.
+
+### Smooth order: Pohlig-Hellman
+
+| Order bits | Largest prime factor | Group operations | Seconds |
+| ---: | ---: | ---: | ---: |
+| 40 | 13 | 72 | 0.003 |
+| 60 | 13 | 112 | 0.006 |
+| 100 | 13 | 198 | 0.024 |
+
+These curves are generated so that the group order is a product of small primes. Pohlig-Hellman solves one prime-power subgroup at a time, so its cost is set by the largest prime factor, not by the size of the group. **A 100-bit smooth curve is easier than a 32-bit prime-order one.** Standard curves are chosen with prime order precisely to avoid this.
+
+### Small embedding degree: a pairing
+
+A pairing is a map `e: E[n] x E[n] -> F_(p^k)*` that is bilinear, `e(aP, bQ) = e(P, Q)^(ab)`. Bilinearity is what carries identity-based encryption, BLS signatures and most zero-knowledge proof systems. It is also an attack, because with `Q = k·P`:
+
+```
+e(P, Q) = e(P, k·P) = e(P, P)^k
+```
+
+and the curve problem has become a discrete logarithm in a finite field. That is the MOV reduction, after Menezes, Okamoto and Vanstone.
+
+```mermaid
+flowchart LR
+    subgraph curve["on E(F_p): sqrt(n) group operations, each with an inversion"]
+        P["P"]
+        Q["Q = k·P"]
+    end
+    subgraph field["in F_p^2*: multiplications, no inversions"]
+        A["a = e(P, P)"]
+        B["b = e(P, Q) = a^k"]
+    end
+    P -- "Miller's algorithm,<br/>then the distortion map" --> A
+    Q -- "Miller's algorithm,<br/>then the distortion map" --> B
+    B --> K["solve a^k = b for k,<br/>then check k·P = Q"]
+```
+
+The reduction is only useful when the embedding degree `k` is small, because the pairing lives in F_(p^k). The toy curves here are supersingular with **k = 2**, the smallest it can be. Measured on the same keys as the generic attacks:
+
+| Order bits | Curve: group operations | Curve: seconds | Pairing: F_p^2 multiplications | Pairing: seconds | Speedup |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 314 | 0.0006 | 536 | 0.0005 | 1.3x |
+| 24 | 4,580 | 0.0102 | 4,922 | 0.0024 | 4.3x |
+| 32 | 74,340 | 0.2665 | 74,780 | 0.0585 | 4.6x |
+
+Read that table carefully, because the honest conclusion is narrower than the headline. The two operation columns are different units: curve group operations against F_p^2 multiplications. The exponent has not changed, because the field step implemented here is still baby-step giant-step. **What changed is the price of one operation**, by about 4.6x at 32 bits, because a multiplication in F_p^2 is three multiplications in F_p and no inversion, while an affine curve addition needs an inversion. The asymptotic break is index calculus in the field, which is sub-exponential and has no analogue on the curve; it is not implemented here, so no number in this repository is the cost of a real pairing attack.
+
+secp256k1 and P-256 are ordinary curves whose embedding degree is about the size of n, so their reduced problem would live in a field of roughly 2^65536 elements, which is worse than the curve. `ecdlp` refuses them with a reason rather than pretending:
+
+```python
+>>> from ecdlp import SECP256K1, mov
+>>> mov(SECP256K1, SECP256K1.g, SECP256K1.g, SECP256K1.n)
+ValueError: the MOV reduction does not apply to this curve: this construction needs a
+supersingular curve with p = 2 (mod 3); p = 1 (mod 3). ...
+```
+
+Checking the embedding degree is part of choosing a standard curve, and this is what that check is for.
+
+### Checking a curve you are handed
+
+The two failures above are what to look for in any curve, and `ecdlp estimate` looks for both of them, plus the anomalous case, on whatever parameters you give it. It prints the arithmetic rather than a number, because a security number quoted without its assumptions gets used to justify something it never said.
+
+```bash
+python -m ecdlp estimate --curve secp256k1
+python -m ecdlp estimate --curve toy-24
+python -m ecdlp estimate --p 101 --a 1 --b 32
+python -m ecdlp estimate --all
+```
+
+```text
+secp256k1, p has 256 bits
+
+order
+  n = 0xffffffffffff...d0364141 (256 bits), from the curve definition
+  n is prime (probable prime test above 3.3e24, see ecdlp.field)
+  cofactor h = 1
+  n*G = O: yes (this shows the order of G divides n; it does not prove equality)
+
+best known attack
+  n is prime, so Pohlig-Hellman has nothing smaller to work in
+  generic attack on a 256-bit subgroup: Pollard's rho needs about 2^128.3 group operations
+  baby-step giant-step: about 2^128 operations and 2^128 stored points
+  security level: 128 bits
+
+special cases
+  order consistent with Hasse: ok -- h*n = 0xffffffffffff...d0364141 is 432420386565659656852420866390673177327 away from p + 1, inside 2*sqrt(p) = 0x1fffffffffff...fffffffe
+  cofactor above 1: ok -- h = 1: the group is the subgroup
+  anomalous (#E = p): ok -- #E is not p
+  embedding degree (MOV): ok -- more than 1000: no MOV/SSSA transfer to a small field
+
+verdict: fine
+  n is prime, so Pohlig-Hellman gains nothing over the generic attack
+  the best known generic attack on that subgroup needs about 2^128.3 group operations, which is 128 bits of security
+  no known attack in this model beats the generic bound; that is not a proof of safety, and it says nothing about how the curve is implemented
+
+caveat: This is the best known attack, not the best possible attack. A curve that comes out fine here is not proven safe: it means no published attack in this lab's model beats the generic bound, and nothing here rules out a better one. Nothing in this lab recovers a real key.
+```
+
+The last line is the reason the command can be trusted at all: it prices the best known attack, not the best possible one, and it says so every time. The same command on the curves in this repository shows the failures:
+
+| Curve | What the estimate finds | Verdict |
+| --- | --- | --- |
+| `toy-24` | a 24-bit prime order, and an embedding degree of 2, so the MOV reduction above applies | `broken` |
+| `smooth-48` | a 48-bit order whose largest prime factor is 13 bits, so Pohlig-Hellman solves a 13-bit problem | `broken` |
+| `--p 101 --a 1 --b 32` | exactly 101 points in a field of 101 elements: anomalous, so the discrete log is linear time | `broken` |
+
+It also answers "unknown" when the inputs do not allow an answer: a curve with no recorded order in a field too large to count here, an order that cannot be factored, or parameters that fail Hasse's bound. It never substitutes a guess for a computation. Verdicts are `fine` (100 bits or more, no shortcut), `weak` (80 to 100), `broken` and `unknown`, and the exit code is 0 for the first two and 1 for the last two, so it can gate a script. The spec, including what it deliberately does not model, is [docs/estimate.md](estimate.md).
+
+## What this lab does not do
+
+Being precise about the limits is the point of the repo, so:
+
+- **It does not break, or help break, any real key.** Nothing here comes within 2^100 of a 256-bit curve. There is no shortcut in this code, and no claim of one.
+- **It is not constant time.** Python integers are variable width, `%` and `**` timing depends on values, and dict lookups leak. The Montgomery ladder here has data-independent control flow and nothing else. Never use this code to handle a real private key.
+- **It is not a cryptography library.** No ECDSA, no ECDH, no key generation, no hashing to a curve, no serialisation beyond SEC 1 point encoding. The pairing is here as an attack, not as a signature scheme.
+- **The toy curves are not security models.** The prime-order toy curves are supersingular, which is what makes the MOV reduction above work on them, and the smooth ones have smooth order on purpose. They exist to measure attacks.
+- **No index calculus.** The MOV *reduction* is implemented; the sub-exponential field solver that would turn it into an asymptotic break is not.
+- **`estimate` does not count points.** A curve with no recorded order gets `unknown` rather than a computed order; this lab does not implement SEA. It also does not price the transfer target: it reports the embedding degree, which decides whether the MOV reduction applies, and stops there.
+- **No Frey-Ruck, no SSSA for anomalous curves, no GHS, no summation polynomials, no parallel rho with distinguished points.** Good first issues, all of them.
+- **No Edwards or Montgomery curve forms, no GLS, no batch tricks beyond the table build.** Those are real speedups in production code.
+
+## Usage
+
+```python
+from ecdlp import SECP256K1, FixedBaseTable, bsgs, mov, toy_curve
+
+k = 0x9F2B1C7D4E6A8B0C3D5E7F9012345678ABCDEF0123456789ABCDEF0123456789
+Q = SECP256K1.mul(k, SECP256K1.g)              # Q = k * P, 294 group operations
+print(hex(Q[0]))
+
+assert SECP256K1.mul(k, SECP256K1.g, method="glv") == Q    # 170 operations
+
+table = FixedBaseTable(SECP256K1, SECP256K1.g, width=8)
+assert table.mul(k) == Q                       # 32 operations, after one table build
+
+curve = toy_curve(24)                          # small enough for an attack to finish
+secret = 987654
+target = curve.mul(secret, curve.g)
+print(bsgs(curve, curve.g, target, curve.n))   # k = 987654 ... verified
+print(mov(curve, curve.g, target, curve.n))    # the same key, through a pairing
+```
+
+Command line:
+
+```bash
+python -m ecdlp curves
+python -m ecdlp mul --curve secp256k1 --k 0x2 --method glv
+python -m ecdlp attack --curve toy-24 --k 987654
+python -m ecdlp attack --curve toy-24 --method mov
+python -m ecdlp pair --curve toy-20          # show that the pairing is bilinear
+python -m ecdlp estimate --curve secp256k1  # price the best known attack, with the caveat
+python -m ecdlp bench --quick               # needs a clone: it rewrites docs/
+python -m ecdlp verify --instances 50       # needs a clone: it runs benchmarks/verify.py
+```
+
+## Tests and benchmarks
+
+```bash
+make install     # pip install -e ".[dev]"
+make all         # lint, types, tests and the verifier: exactly what CI runs
+make bench       # regenerate docs/benchmarks.md and the charts above
+```
+
+Or, without `make`:
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+ruff check ecdlp tests benchmarks examples
+ruff format --check ecdlp tests benchmarks examples
+mypy ecdlp
+python benchmarks/verify.py --instances 100
+python benchmarks/bench.py
+```
+
+The tests check the group law against itself on small curves, and the scalar multiplication against OpenSSL: the golden vectors for secp256k1 and P-256 in `tests/test_named_curves.py` were produced by `cryptography`'s `derive_private_key`, an implementation that shares no code with this one. The pairing is tested for bilinearity and non-degeneracy directly, not only through the attack that uses it, and GLV is checked against every other multiplication method. `benchmarks/verify.py` fails if two methods disagree, a golden vector is wrong, an attack returns a key that does not check out, the pairing stops being bilinear, or an encoding round trip breaks. CI runs all of it on Python 3.10, 3.11, 3.12 and 3.13, with CodeQL on top.
+
+## Documentation
+
+- [docs/algorithms.md](algorithms.md): the group law, the five multiplication methods, how each attack works with its cost, and how the pairing is built.
+- [docs/benchmarks.md](benchmarks.md): generated tables. Do not edit by hand; run the script.
+- [docs/security.md](security.md): what 128-bit security means here, why this code is not constant time, and what would have to be true for an attack to matter.
+- [docs/estimate.md](estimate.md): the design note for `ecdlp estimate`: what it computes, the verdict rules, and what it deliberately leaves out.
+- [SECURITY.md](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/SECURITY.md): what counts as a vulnerability in a repository whose toy curves are meant to be broken.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/CONTRIBUTING.md) for the checks and the guidance, and [CODE_OF_CONDUCT.md](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/CODE_OF_CONDUCT.md). The good first issues are listed above, under what this lab does not do.
+
+## License
+
+MIT. See [LICENSE](https://github.com/simomistralii/ecdlp-lab/blob/53aa5e0b5b656dfbb672978fe0d10ac480e10b30/LICENSE).

@@ -1,0 +1,193 @@
+site_name: simomistralii labs
+site_description: One place to read every lab, from NP-hard problems to blocks checked on your own node. Each page is imported from its repository at a pinned commit.
+site_url: https://simomistralii.github.io/docs-site/
+site_author: Simo Ka
+repo_url: https://github.com/simomistralii/docs-site
+repo_name: simomistralii/docs-site
+edit_uri: ""
+copyright: MIT licensed. Every lab page is a copy of its repository at a pinned commit.
+use_directory_urls: false
+strict: true
+
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/flask-outline
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+# Mermaid is served from this site (docs/assets/vendor/mermaid), so no page loads a script
+# from a CDN. Material uses window.mermaid when it is already defined.
+extra_javascript:
+  - assets/vendor/mermaid/mermaid.min.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/simomistralii
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - github-callouts
+  - mdx_truly_sane_lists:
+      nested_indent: 2
+      truly_sane: false
+  - toc:
+      permalink: "#"
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tilde
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+not_in_nav: |
+  /labs/*/_files/**
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: info
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: warn
+
+# The nav below is written by tools/render.py from labs.json. Edit labs.json, then run it.
+# nav:start
+nav:
+  - Home: index.md
+  - Overview: overview.md
+  - Getting started: getting-started.md
+  - Labs:
+      - labs/index.md
+      - Complexity and proof:
+          - np-lab:
+              - labs/np-lab/index.md
+              - labs/np-lab/algorithms.md
+              - labs/np-lab/api.md
+              - labs/np-lab/benchmarks.md
+              - labs/np-lab/interop.md
+              - labs/np-lab/p-vs-np.md
+              - labs/np-lab/plugins.md
+              - labs/np-lab/reductions.md
+              - labs/np-lab/tutorial.md
+          - pcc-lab:
+              - labs/pcc-lab/index.md
+              - labs/pcc-lab/benchmarks.md
+              - labs/pcc-lab/certificates.md
+              - labs/pcc-lab/github-action.md
+              - labs/pcc-lab/language.md
+              - labs/pcc-lab/rattle-comparison.md
+              - labs/pcc-lab/specs/editor-support.md
+              - labs/pcc-lab/specs/github-action.md
+              - labs/pcc-lab/trusted-base.md
+              - labs/pcc-lab/walkthrough.md
+      - Elliptic curves:
+          - ecdlp-lab:
+              - labs/ecdlp-lab/index.md
+              - labs/ecdlp-lab/algorithms.md
+              - labs/ecdlp-lab/benchmarks.md
+              - labs/ecdlp-lab/docs-index.md
+              - labs/ecdlp-lab/estimate.md
+              - labs/ecdlp-lab/security.md
+          - curvecheck:
+              - labs/curvecheck/index.md
+              - labs/curvecheck/criteria.md
+              - labs/curvecheck/good-first-issues.md
+              - labs/curvecheck/methodology.md
+              - labs/curvecheck/p521-claim.md
+              - labs/curvecheck/results.md
+              - labs/curvecheck/seed-derivation.md
+              - labs/curvecheck/sources.md
+              - labs/curvecheck/standards-errata.md
+      - Keys and wallets:
+          - hd-wallet-lab:
+              - labs/hd-wallet-lab/index.md
+              - labs/hd-wallet-lab/adding-a-chain.md
+              - labs/hd-wallet-lab/derivation.md
+              - labs/hd-wallet-lab/threat-model.md
+              - labs/hd-wallet-lab/vectors.md
+          - walletlab:
+              - labs/walletlab/index.md
+              - labs/walletlab/ARCHITECTURE.md
+              - labs/walletlab/DERIVATION.md
+              - labs/walletlab/MANUAL-TESTING.md
+              - labs/walletlab/PLAN.md
+              - labs/walletlab/SECURITY.md
+              - labs/walletlab/SPEC.md
+      - Reading chains:
+          - watchlab:
+              - labs/watchlab/index.md
+              - labs/watchlab/addresses.md
+              - labs/watchlab/architecture.md
+              - labs/watchlab/providers.md
+          - chainlab:
+              - labs/chainlab/index.md
+              - labs/chainlab/api.md
+              - labs/chainlab/bitcoin-family.md
+              - labs/chainlab/chains.md
+              - labs/chainlab/ci.md
+              - labs/chainlab/cosmos-cardano.md
+              - labs/chainlab/hardware.md
+              - labs/chainlab/mainnet.md
+              - labs/chainlab/tokens.md
+              - labs/chainlab/verification.md
+          - explorerlab:
+              - labs/explorerlab/index.md
+      - Chain infrastructure:
+          - registry-lab:
+              - labs/registry-lab/index.md
+              - labs/registry-lab/data-format.md
+          - rpc-mesh:
+              - labs/rpc-mesh/index.md
+              - labs/rpc-mesh/chainlab-migration.md
+          - indexer-lab:
+              - labs/indexer-lab/index.md
+              - labs/indexer-lab/explorerlab.md
+  - About this site: about.md
+# nav:end

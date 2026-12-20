@@ -1,0 +1,17 @@
+# External links on the built site, checked by .github/workflows/links.yml.
+# Internal links are checked by tools/check_links.py, which fails the build.
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 4
+timeout = 30
+accept = ["200..=206", "429"]
+include_fragments = false
+exclude_path = ["site/assets/vendor", "site/assets/javascripts", "site/search"]
+exclude = [
+  # local endpoints named in the labs' docs, which only exist on your machine
+  '^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])',
+  '^https?://[^/]*\.(local|internal|example)(/|:|$)',
+  '^https?://example\.(com|org|net)',
+  # GitHub's edit and compare pages need a session
+  '^https://github\.com/.*/(edit|compare|new)/',
+]

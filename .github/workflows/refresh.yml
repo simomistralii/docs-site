@@ -1,0 +1,29 @@
+name: Lab pins
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    name: Labs that moved past their pin
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compare pins with each lab's default branch
+        run: |
+          {
+            echo "## Lab pins"
+            echo
+            python tools/sync.py --status
+            echo
+            echo 'To move them: `python tools/sync.py --bump && python tools/render.py`, then open a pull request.'
+          } >> "$GITHUB_STEP_SUMMARY"

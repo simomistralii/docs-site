@@ -1,0 +1,46 @@
+---
+title: All labs
+---
+
+# All labs
+
+Every lab, grouped the way the [overview](../overview.md) groups them. The commit link shows exactly which version of the lab this site copied. All the labs are MIT licensed; the Python labs run on Python 3.10 or newer, and walletlab is TypeScript and runs in the browser.
+
+<!-- labs:start -->
+## Complexity and proof
+
+| Lab | What it is | Install | Pinned commit |
+| --- | --- | --- | --- |
+| [np-lab](np-lab/index.md) | Ten NP-hard problems, solvers, reductions and benchmarks | `pip install np-hard-lab` | [`846922b`](https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a) |
+| [pcc-lab](pcc-lab/index.md) | A tiny language whose verifier writes certificates a small checker re-checks | `pip install pcc-lab` | [`3d651db`](https://github.com/simomistralii/pcc-lab/tree/3d651dbbf315cc17f163595169c1de77090aeead) |
+
+## Elliptic curves
+
+| Lab | What it is | Install | Pinned commit |
+| --- | --- | --- | --- |
+| [ecdlp-lab](ecdlp-lab/index.md) | Elliptic curve scalar multiplication, and the measured cost of reversing it | `pip install ecdlp-lab` | [`53aa5e0`](https://github.com/simomistralii/ecdlp-lab/tree/53aa5e0b5b656dfbb672978fe0d10ac480e10b30) |
+| [curvecheck](curvecheck/index.md) | Curve forensics for six curves: seeds re-derived, SafeCurves criteria, a verdict per curve | `python -m curvecheck report` (from a clone) | [`a4d8296`](https://github.com/simomistralii/curvecheck/tree/a4d829636c9e87cbd8226880ccf9b670f5472c67) |
+
+## Keys and wallets
+
+| Lab | What it is | Install | Pinned commit |
+| --- | --- | --- | --- |
+| [hd-wallet-lab](hd-wallet-lab/index.md) | BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors | `pip install hd-wallet-lab` | [`5678028`](https://github.com/simomistralii/hd-wallet-lab/tree/5678028f56494d2d6a5c99066816d1617e213c9a) |
+| [walletlab](walletlab/index.md) | A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure | `npm install && npm run dev` (from a clone) | [`b2f4399`](https://github.com/simomistralii/walletlab/tree/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8) |
+
+## Reading chains
+
+| Lab | What it is | Install | Pinned commit |
+| --- | --- | --- | --- |
+| [watchlab](watchlab/index.md) | Read-only balances for public addresses, with key material refused | `pip install watchlab` | [`43046b3`](https://github.com/simomistralii/watchlab/tree/43046b37c1586b34529dfedec100ac2fde4463b6) |
+| [chainlab](chainlab/index.md) | Multi-chain reads, indexing and analysis through nodes you run yourself | `pip install chainlab` | [`4f5c711`](https://github.com/simomistralii/chainlab/tree/4f5c7118def3fecde174c08f2451af2106465e2d) |
+| [explorerlab](explorerlab/index.md) | A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) | [`079357e`](https://github.com/simomistralii/explorerlab/tree/079357ef6160563a2ef96ed65e7034da011989d7) |
+
+## Chain infrastructure
+
+| Lab | What it is | Install | Pinned commit |
+| --- | --- | --- | --- |
+| [registry-lab](registry-lab/index.md) | Chain IDs, genesis hashes, CAIP-2 ids, endpoints, tokens and ERC ABIs for 22 chains, each fact quoted from a pinned source and re-derived where possible | `pip install git+https://github.com/simomistralii/registry-lab` | [`18df3e9`](https://github.com/simomistralii/registry-lab/tree/18df3e9e5fcbccf15d9d39b1634ff053a2943430) |
+| [rpc-mesh](rpc-mesh/index.md) | Fallback, rotation, health checks and quorum over several nodes you run, as a library, a CLI and a local endpoint | `pip install git+https://github.com/simomistralii/rpc-mesh` | [`20583d2`](https://github.com/simomistralii/rpc-mesh/tree/20583d264b7b5fe32d250f83d67ae63b7eb9341e) |
+| [indexer-lab](indexer-lab/index.md) | A self-hosted indexer for EVM chains, Bitcoin, Litecoin, Dogecoin and Solana: transfers, UTXO spends and balance changes by address, every block checked before it is stored, reorgs rolled back, a local query API | `pip install git+https://github.com/simomistralii/indexer-lab` | [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb) |
+<!-- labs:end -->

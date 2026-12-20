@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      site:
+        patterns: ["mkdocs*", "pymdown-extensions", "Markdown", "markdown-callouts", "mdx-truly-sane-lists"]
+      dev-tools:
+        patterns: ["pytest*", "ruff"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

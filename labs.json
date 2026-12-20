@@ -1,0 +1,188 @@
+{
+  "_comment": "The labs this site imports, each pinned to one commit. tools/sync.py reads this file; tools/sync.py --bump moves the pins. Taglines, summaries and install lines are copied from the profile README (simomistralii/simomistralii).",
+  "owner": "simomistralii",
+  "groups": [
+    {
+      "id": "complexity",
+      "name": "Complexity and proof"
+    },
+    {
+      "id": "curves",
+      "name": "Elliptic curves"
+    },
+    {
+      "id": "keys",
+      "name": "Keys and wallets"
+    },
+    {
+      "id": "chains",
+      "name": "Reading chains"
+    },
+    {
+      "id": "infra",
+      "name": "Chain infrastructure"
+    }
+  ],
+  "labs": [
+    {
+      "repo": "np-lab",
+      "commit": "846922ba3e3d0ac672cbdb5999a783aa15cdcc2a",
+      "group": "complexity",
+      "tagline": "Where brute force hits the exponential wall.",
+      "accent": "#5ef2ff",
+      "summary": "Ten NP-hard problems, solvers, reductions and benchmarks",
+      "install": "pip install np-hard-lab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "pcc-lab",
+      "commit": "3d651dbbf315cc17f163595169c1de77090aeead",
+      "group": "complexity",
+      "tagline": "Proof-carrying code in miniature.",
+      "accent": "#8b7bff",
+      "summary": "A tiny language whose verifier writes certificates a small checker re-checks",
+      "install": "pip install pcc-lab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "ecdlp-lab",
+      "commit": "53aa5e0b5b656dfbb672978fe0d10ac480e10b30",
+      "group": "curves",
+      "tagline": "Q = k·P: easy one way, 2^128 the other.",
+      "accent": "#ff5ec8",
+      "summary": "Elliptic curve scalar multiplication, and the measured cost of reversing it",
+      "install": "pip install ecdlp-lab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "curvecheck",
+      "commit": "a4d829636c9e87cbd8226880ccf9b670f5472c67",
+      "group": "curves",
+      "tagline": "Curve forensics, with the working shown.",
+      "accent": "#c3f75b",
+      "summary": "Curve forensics for six curves: seeds re-derived, SafeCurves criteria, a verdict per curve",
+      "install": "python -m curvecheck report",
+      "install_note": "from a clone",
+      "links": []
+    },
+    {
+      "repo": "hd-wallet-lab",
+      "commit": "5678028f56494d2d6a5c99066816d1617e213c9a",
+      "group": "keys",
+      "tagline": "One BIP-39 phrase, two curves, six addresses.",
+      "accent": "#2ee6a8",
+      "summary": "BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors",
+      "install": "pip install hd-wallet-lab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "walletlab",
+      "commit": "b2f4399cc491657ffa8dedac6f65e7c443c2b6d8",
+      "group": "keys",
+      "tagline": "A wallet that talks only to your nodes.",
+      "accent": "#ffe14d",
+      "summary": "A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure",
+      "install": "npm install && npm run dev",
+      "install_note": "from a clone",
+      "links": []
+    },
+    {
+      "repo": "watchlab",
+      "commit": "43046b37c1586b34529dfedec100ac2fde4463b6",
+      "group": "chains",
+      "tagline": "Public addresses in, balances out.",
+      "accent": "#4c8dff",
+      "summary": "Read-only balances for public addresses, with key material refused",
+      "install": "pip install watchlab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "chainlab",
+      "commit": "4f5c7118def3fecde174c08f2451af2106465e2d",
+      "group": "chains",
+      "tagline": "A multi-chain platform on nodes you run.",
+      "accent": "#ffb547",
+      "summary": "Multi-chain reads, indexing and analysis through nodes you run yourself",
+      "install": "pip install chainlab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "explorerlab",
+      "commit": "079357ef6160563a2ef96ed65e7034da011989d7",
+      "group": "chains",
+      "tagline": "A block explorer that reads only your nodes.",
+      "accent": "#ff7a59",
+      "summary": "A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure",
+      "install": "explorerlab serve",
+      "install_note": "from a clone",
+      "links": [
+        {
+          "to": "chainlab",
+          "kind": "depends",
+          "why": "declares chainlab>=0.3.0 as its runtime dependency"
+        }
+      ]
+    },
+    {
+      "repo": "registry-lab",
+      "commit": "18df3e9e5fcbccf15d9d39b1634ff053a2943430",
+      "group": "infra",
+      "tagline": "One table of chains, with a source for every fact.",
+      "accent": "#2ee6d6",
+      "summary": "Chain IDs, genesis hashes, CAIP-2 ids, endpoints, tokens and ERC ABIs for 22 chains, each fact quoted from a pinned source and re-derived where possible",
+      "install": "pip install git+https://github.com/simomistralii/registry-lab",
+      "install_note": "",
+      "links": []
+    },
+    {
+      "repo": "rpc-mesh",
+      "commit": "20583d264b7b5fe32d250f83d67ae63b7eb9341e",
+      "group": "infra",
+      "tagline": "Many nodes you run, used as one.",
+      "accent": "#e879f9",
+      "summary": "Fallback, rotation, health checks and quorum over several nodes you run, as a library, a CLI and a local endpoint",
+      "install": "pip install git+https://github.com/simomistralii/rpc-mesh",
+      "install_note": "",
+      "links": [
+        {
+          "to": "chainlab",
+          "kind": "planned",
+          "why": "docs/chainlab-migration.md lists what chainlab would swap; chainlab is unchanged so far"
+        }
+      ]
+    },
+    {
+      "repo": "indexer-lab",
+      "commit": "de973c3728cb3ce589d7d6b71d8b748ffb2544bb",
+      "group": "infra",
+      "tagline": "Full address history from nodes you run.",
+      "accent": "#fb7185",
+      "summary": "A self-hosted indexer for EVM chains, Bitcoin, Litecoin, Dogecoin and Solana: transfers, UTXO spends and balance changes by address, every block checked before it is stored, reorgs rolled back, a local query API",
+      "install": "pip install git+https://github.com/simomistralii/indexer-lab",
+      "install_note": "",
+      "links": [
+        {
+          "to": "registry-lab",
+          "kind": "depends",
+          "why": "pins registry-lab at a commit for chain identities and token ABIs"
+        },
+        {
+          "to": "rpc-mesh",
+          "kind": "depends",
+          "why": "pins rpc-mesh at a commit and reads every node through it"
+        },
+        {
+          "to": "explorerlab",
+          "kind": "planned",
+          "why": "docs/explorerlab.md describes the API explorerlab could use; explorerlab does not use it yet"
+        }
+      ]
+    }
+  ]
+}
