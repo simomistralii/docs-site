@@ -140,7 +140,7 @@ def links_md(data: dict) -> str:
 def install_md(data: dict) -> str:
     out = ["| Lab | Install | Needs |", "| --- | --- | --- |"]
     for lab in data["labs"]:
-        needs = "Node.js" if lab["repo"] == "walletlab" else "Python 3.10+"
+        needs = lab.get("needs", "Python 3.10+")
         note = f" ({lab['install_note']})" if lab.get("install_note") else ""
         out.append(f"| [{lab['repo']}](labs/{lab['repo']}/index.md) | `{lab['install']}`{note} | {needs} |")
     return "\n".join(out)

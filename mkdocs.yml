@@ -189,5 +189,7 @@ nav:
           - indexer-lab:
               - labs/indexer-lab/index.md
               - labs/indexer-lab/explorerlab.md
+          - orchestra-lab:
+              - labs/orchestra-lab/index.md
   - About this site: about.md
 # nav:end

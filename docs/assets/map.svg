@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="776" viewBox="0 0 1200 776" role="img" aria-labelledby="t d">
 <title id="t">How the labs relate</title>
-<desc id="d">12 labs in 5 groups, one row per group. explorerlab declares chainlab&gt;=0.3.0 as its runtime dependency; rpc-mesh docs/chainlab-migration.md lists what chainlab would swap; chainlab is unchanged so far; indexer-lab pins registry-lab at a commit for chain identities and token ABIs; indexer-lab pins rpc-mesh at a commit and reads every node through it; indexer-lab docs/explorerlab.md describes the API explorerlab could use; explorerlab does not use it yet.</desc>
+<desc id="d">13 labs in 5 groups, one row per group. explorerlab declares chainlab&gt;=0.3.0 as its runtime dependency; rpc-mesh docs/chainlab-migration.md lists what chainlab would swap; chainlab is unchanged so far; indexer-lab pins registry-lab at a commit for chain identities and token ABIs; indexer-lab pins rpc-mesh at a commit and reads every node through it; indexer-lab docs/explorerlab.md describes the API explorerlab could use; explorerlab does not use it yet; orchestra-lab pins indexer-lab at a commit and runs it against the nodes it starts; orchestra-lab pins rpc-mesh at the commit indexer-lab pins and puts it in front of the nodes; orchestra-lab pins registry-lab at the commit indexer-lab pins and uses it to check each node&#x27;s chain identity.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05060f"/><stop offset=".55" stop-color="#0a1033"/><stop offset="1" stop-color="#180b33"/></linearGradient>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#252c63" stroke-width="1"/></pattern>
@@ -26,6 +26,9 @@
 <path d="M808 654 C808 708 348 708 348 656" class="e"/><path d="M808 654 C808 708 348 708 348 656" class="e live" marker-end="url(#arrow)"/>
 <path d="M710 626 H678" class="e"/><path d="M710 626 H678" class="e live" marker-end="url(#arrow)"/>
 <path d="M808 598 C808 568 808 568 808 538" class="e planned" marker-end="url(#arrow)"/>
+<path d="M940 626 H908" class="e"/><path d="M940 626 H908" class="e live" marker-end="url(#arrow)"/>
+<path d="M1038 654 C1038 708 578 708 578 656" class="e"/><path d="M1038 654 C1038 708 578 708 578 656" class="e live" marker-end="url(#arrow)"/>
+<path d="M1038 654 C1038 721 348 721 348 656" class="e"/><path d="M1038 654 C1038 721 348 721 348 656" class="e live" marker-end="url(#arrow)"/>
 <g><rect x="250" y="126" width="196" height="56" rx="12" fill="#0b1030" stroke="#5ef2ff" stroke-width="2"/><rect x="250" y="126" width="6" height="56" rx="3" fill="#5ef2ff"/><text x="351.0" y="160.0" text-anchor="middle" class="m n">np-lab</text></g>
 <g><rect x="480" y="126" width="196" height="56" rx="12" fill="#0b1030" stroke="#8b7bff" stroke-width="2"/><rect x="480" y="126" width="6" height="56" rx="3" fill="#8b7bff"/><text x="581.0" y="160.0" text-anchor="middle" class="m n">pcc-lab</text></g>
 <g><rect x="250" y="244" width="196" height="56" rx="12" fill="#0b1030" stroke="#ff5ec8" stroke-width="2"/><rect x="250" y="244" width="6" height="56" rx="3" fill="#ff5ec8"/><text x="351.0" y="278.0" text-anchor="middle" class="m n">ecdlp-lab</text></g>
@@ -38,6 +41,7 @@
 <g><rect x="250" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#2ee6d6" stroke-width="2"/><rect x="250" y="598" width="6" height="56" rx="3" fill="#2ee6d6"/><text x="351.0" y="632.0" text-anchor="middle" class="m n">registry-lab</text></g>
 <g><rect x="480" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#e879f9" stroke-width="2"/><rect x="480" y="598" width="6" height="56" rx="3" fill="#e879f9"/><text x="581.0" y="632.0" text-anchor="middle" class="m n">rpc-mesh</text></g>
 <g><rect x="710" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#fb7185" stroke-width="2"/><rect x="710" y="598" width="6" height="56" rx="3" fill="#fb7185"/><text x="811.0" y="632.0" text-anchor="middle" class="m n">indexer-lab</text></g>
+<g><rect x="940" y="598" width="196" height="56" rx="12" fill="#0b1030" stroke="#fb923c" stroke-width="2"/><rect x="940" y="598" width="6" height="56" rx="3" fill="#fb923c"/><text x="1041.0" y="632.0" text-anchor="middle" class="m n">orchestra-lab</text></g>
 <path d="M40 740 H100" class="e"/><path d="M40 740 H100" class="e live" marker-end="url(#arrow)"/>
 <text x="112" y="744" class="m l">depends on (declared in its package)</text>
 <path d="M520 740 H580" class="e planned" marker-end="url(#arrow)"/>

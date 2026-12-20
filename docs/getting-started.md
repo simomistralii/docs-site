@@ -28,10 +28,11 @@ Pick the question you care about, read the labs in the order below, and install 
 4. [chainlab](labs/chainlab/index.md): reads, indexing and analysis through your own nodes.
 5. [indexer-lab](labs/indexer-lab/index.md): address history, every block checked before it is stored.
 6. [explorerlab](labs/explorerlab/index.md): a block explorer that reads only your nodes.
+7. [orchestra-lab](labs/orchestra-lab/index.md): all of it on your machine with one command, Bitcoin Core, geth and a Solana validator included.
 
 ## 2. Install what you want to run
 
-The Python labs need Python 3.10 or newer; walletlab needs Node.js. These commands are the ones each lab's own README gives.
+The Python labs need Python 3.10 or newer; walletlab needs Node.js, and orchestra-lab needs Docker with Compose v2 on an x86-64 machine. These commands are the ones each lab's own README gives.
 
 <!-- install:start -->
 | Lab | Install | Needs |
@@ -48,6 +49,7 @@ The Python labs need Python 3.10 or newer; walletlab needs Node.js. These comman
 | [registry-lab](labs/registry-lab/index.md) | `pip install git+https://github.com/simomistralii/registry-lab` | Python 3.10+ |
 | [rpc-mesh](labs/rpc-mesh/index.md) | `pip install git+https://github.com/simomistralii/rpc-mesh` | Python 3.10+ |
 | [indexer-lab](labs/indexer-lab/index.md) | `pip install git+https://github.com/simomistralii/indexer-lab` | Python 3.10+ |
+| [orchestra-lab](labs/orchestra-lab/index.md) | `./orchestra demo` (from a clone) | Docker with Compose v2, x86-64 |
 <!-- install:end -->
 
 ## 3. Follow the lab's own quick start

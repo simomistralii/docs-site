@@ -88,7 +88,8 @@
       "summary": "A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure",
       "install": "npm install && npm run dev",
       "install_note": "from a clone",
-      "links": []
+      "links": [],
+      "needs": "Node.js"
     },
     {
       "repo": "watchlab",
@@ -183,6 +184,34 @@
           "why": "docs/explorerlab.md describes the API explorerlab could use; explorerlab does not use it yet"
         }
       ]
+    },
+    {
+      "repo": "orchestra-lab",
+      "commit": "e5cf1024cf76c93e6eaf483c138157c006a56952",
+      "group": "infra",
+      "tagline": "Every node and every lab, with one command.",
+      "accent": "#fb923c",
+      "summary": "Docker Compose and Kubernetes for Bitcoin Core (regtest), geth (dev), a Solana test validator, rpc-mesh and indexer-lab: pinned official images, nodes with no route out, and a demo that checks everything end to end",
+      "install": "./orchestra demo",
+      "install_note": "from a clone",
+      "links": [
+        {
+          "to": "indexer-lab",
+          "kind": "depends",
+          "why": "pins indexer-lab at a commit and runs it against the nodes it starts"
+        },
+        {
+          "to": "rpc-mesh",
+          "kind": "depends",
+          "why": "pins rpc-mesh at the commit indexer-lab pins and puts it in front of the nodes"
+        },
+        {
+          "to": "registry-lab",
+          "kind": "depends",
+          "why": "pins registry-lab at the commit indexer-lab pins and uses it to check each node's chain identity"
+        }
+      ],
+      "needs": "Docker with Compose v2, x86-64"
     }
   ]
 }

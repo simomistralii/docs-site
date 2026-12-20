@@ -16,7 +16,7 @@
 
 </div>
 
-This repository builds the documentation site for the [simomistralii](https://github.com/simomistralii) labs, from np-lab to indexer-lab. The site has a home page, an overview of how the labs fit together, a getting-started path, and every lab's README and `docs/` folder.
+This repository builds the documentation site for the [simomistralii](https://github.com/simomistralii) labs, from np-lab to orchestra-lab. The site has a home page, an overview of how the labs fit together, a getting-started path, and every lab's README and `docs/` folder.
 
 It writes almost nothing of its own. Every lab page is a **copy** of the lab's own files at a commit pinned in [`labs.json`](labs.json), so the site never says more than the labs do, and CI fails if a copy differs from its source.
 
@@ -33,7 +33,7 @@ mkdocs build --strict ──► site/ ──► tools/check_links.py ──► G
 - **`tools/check_links.py`** reads every built page and fails on any link or image inside the site that points at a missing file or anchor, including links in raw HTML, which MkDocs does not check.
 - **`tools/vendor_mermaid.py`** serves Mermaid from the site instead of a CDN, after checking the npm tarball against the registry's sha512.
 
-The map draws a solid arrow only where a lab's package declares another lab as a dependency (explorerlab on chainlab; indexer-lab on registry-lab and rpc-mesh), and a dashed arrow where a lab's docs describe a link that is not wired yet.
+The map draws a solid arrow only where a lab's package declares another lab as a dependency (explorerlab on chainlab; indexer-lab on registry-lab and rpc-mesh; orchestra-lab on those three), and a dashed arrow where a lab's docs describe a link that is not wired yet.
 
 ## Use it
 

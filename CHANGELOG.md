@@ -2,7 +2,7 @@
 
 ## 0.1.0 (2026-12-20)
 
-- First version: twelve labs copied from their repositories at pinned commits,
+- First version: thirteen labs copied from their repositories at pinned commits,
   with a home page, an overview and map of how the labs relate, a getting-started
   path and an about page.
 - `tools/sync.py` copies and checks the lab pages, `tools/render.py` writes the

@@ -18,7 +18,7 @@ The labs start from mathematics and end at a chain read on your own node. The fi
 
 **Reading chains.** [watchlab](labs/watchlab/index.md) reads balances of public addresses and refuses keys, [chainlab](labs/chainlab/index.md) reads chains through nodes you run yourself, and [explorerlab](labs/explorerlab/index.md) is a block explorer built on chainlab that reads nothing else.
 
-**Chain infrastructure.** [registry-lab](labs/registry-lab/index.md) is the one table of chain IDs, genesis hashes, endpoints, tokens and ABIs the other labs can share, with a pinned source quoted for every fact. [rpc-mesh](labs/rpc-mesh/index.md) turns several nodes you run into one dependable endpoint, with fallback, health checks and quorum. [indexer-lab](labs/indexer-lab/index.md) builds each address's history on EVM chains, Bitcoin, Litecoin, Dogecoin and Solana from your own nodes, checking every block before it stores it.
+**Chain infrastructure.** [registry-lab](labs/registry-lab/index.md) is the one table of chain IDs, genesis hashes, endpoints, tokens and ABIs the other labs can share, with a pinned source quoted for every fact. [rpc-mesh](labs/rpc-mesh/index.md) turns several nodes you run into one dependable endpoint, with fallback, health checks and quorum. [indexer-lab](labs/indexer-lab/index.md) builds each address's history on EVM chains, Bitcoin, Litecoin, Dogecoin and Solana from your own nodes, checking every block before it stores it. [orchestra-lab](labs/orchestra-lab/index.md) starts Bitcoin Core, geth, a Solana validator, rpc-mesh and indexer-lab with one command, on Docker Compose or Kubernetes, then sends transactions on every chain and checks that the nodes, the mesh and the index all agree.
 
 ## The links between them
 
@@ -32,6 +32,9 @@ The map draws a solid arrow only where one lab's package declares another as a d
 | [indexer-lab](labs/indexer-lab/index.md) | [registry-lab](labs/registry-lab/index.md) | depends on | indexer-lab pins registry-lab at a commit for chain identities and token ABIs (at [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb)) |
 | [indexer-lab](labs/indexer-lab/index.md) | [rpc-mesh](labs/rpc-mesh/index.md) | depends on | indexer-lab pins rpc-mesh at a commit and reads every node through it (at [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb)) |
 | [indexer-lab](labs/indexer-lab/index.md) | [explorerlab](labs/explorerlab/index.md) | planned | indexer-lab docs/explorerlab.md describes the API explorerlab could use; explorerlab does not use it yet (at [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb)) |
+| [orchestra-lab](labs/orchestra-lab/index.md) | [indexer-lab](labs/indexer-lab/index.md) | depends on | orchestra-lab pins indexer-lab at a commit and runs it against the nodes it starts (at [`e5cf102`](https://github.com/simomistralii/orchestra-lab/tree/e5cf1024cf76c93e6eaf483c138157c006a56952)) |
+| [orchestra-lab](labs/orchestra-lab/index.md) | [rpc-mesh](labs/rpc-mesh/index.md) | depends on | orchestra-lab pins rpc-mesh at the commit indexer-lab pins and puts it in front of the nodes (at [`e5cf102`](https://github.com/simomistralii/orchestra-lab/tree/e5cf1024cf76c93e6eaf483c138157c006a56952)) |
+| [orchestra-lab](labs/orchestra-lab/index.md) | [registry-lab](labs/registry-lab/index.md) | depends on | orchestra-lab pins registry-lab at the commit indexer-lab pins and uses it to check each node's chain identity (at [`e5cf102`](https://github.com/simomistralii/orchestra-lab/tree/e5cf1024cf76c93e6eaf483c138157c006a56952)) |
 <!-- links:end -->
 
 Every other pair of labs is independent: each installs and runs on its own.
