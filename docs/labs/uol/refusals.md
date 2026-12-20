@@ -1,18 +1,32 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/refusals.md"
-commit: "13f580532c7c9f730892474c29c64639854866b1"
+source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/refusals.md"
+commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
 The language's selling point is what it refuses, so this list is generated from the
-code (`python tools/refusals.py`) and a test fails if it is stale.
+code (`python tools/refusals.py`) and a test fails if it is stale. The same test
+compares the page with the whole repository in both directions: a code raised in a
+binding or an example that is missing here, and a page that names a code nothing
+raises, both fail the build.
 
-115 codes in 24 groups.
+157 codes in 27 groups.
+
+## ADDR
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-ADDR-001` | {:?} is not a valid Bech32 or Bech32m string (bad checksum, case or character) | `crates/uol-core/src/address.rs` |
+| `UOL-ADDR-002` | {:?} is an address for the {:?} network prefix, not {:?} | `crates/uol-core/src/address.rs` |
+| `UOL-ADDR-003` | {:?} carries no EIP-55 checksum, and a destination must; write {} | `crates/uol-core/src/address.rs` |
+| `UOL-ADDR-004` | {:?} fails its EIP-55 checksum (one character is wrong somewhere) | `crates/uol-core/src/address.rs` |
+| `UOL-ADDR-005` | {:?} is witness version {}: a valid encoding, but nothing spends it today, so UOL will not pay it | `crates/uol-core/src/address.rs` |
+| `UOL-ADDR-006` | _(message assembled at run time)_ | `sidecar/uol_tx.py` |
 
 ## AGENT
 
@@ -25,6 +39,8 @@ code (`python tools/refusals.py`) and a test fails if it is stale.
 | `UOL-AGENT-005` | agent {:?} takes {} argument(s), got {} | `crates/uol-core/src/interp.rs` |
 | `UOL-AGENT-006` | agent body reads {:?}, which is @secret outside it | `crates/uol-core/src/sema.rs` |
 | `UOL-AGENT-007` | an agent needs a budget above zero | `crates/uol-core/src/sema.rs` |
+| `UOL-AGENT-008` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-AGENT-009` | _(message assembled at run time)_ | `crates/uol-core/src/interp.rs` |
 
 ## AIRGAP
 
@@ -37,6 +53,18 @@ code (`python tools/refusals.py`) and a test fails if it is stale.
 | code | message | raised in |
 | --- | --- | --- |
 | `UOL-ARITY-001` | function {:?} takes {} argument(s), got {} | `crates/uol-core/src/sema.rs` |
+
+## BIND
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-BIND-000` | _(message assembled at run time)_ | `crates/uol-abi/src/lib.rs` |
+| `UOL-BIND-001` | a number that is not finite has no UOL value | `crates/uol-abi/src/lib.rs` |
+| `UOL-BIND-002` | uol_module_functions got a null module | `crates/uol-abi/src/lib.rs` |
+| `UOL-BIND-003` | a module-level statement runs when the module is imported, and this one has an effect: {} | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-BIND-004` | mode sign programs sign and broadcast; a bindings module is mode read or mode audit | `crates/uol-abi/src/lib.rs` |
+| `UOL-BIND-005` | this module calls {:?}, which needs the sidecar; the bindings do not start one | `crates/uol-abi/src/lib.rs` |
+| `UOL-BIND-006` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 
 ## CAP
 
@@ -62,6 +90,36 @@ code (`python tools/refusals.py`) and a test fails if it is stale.
 | `UOL-CHAIN-004` | rpc-mesh has no chain identity for %s on %s; add it to the registry rather than guessing | `sidecar/uol_mesh.py` |
 | `UOL-CHAIN-005` | chain %r names no network; a chain is a family plus a network (for example %s-regtest) | `sidecar/uol_mesh.py` |
 | `UOL-CHAIN-006` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
+
+## CODEGEN
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-CODEGEN-000` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-CODEGEN-001` | node {:?} needs a chain: this backend compiles programs with no node and no network | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-CODEGEN-002` | {} needs the sidecar, a node or a key, so it has no JavaScript form | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-CODEGEN-003` | spawn {:?} runs an agent, and this backend emits no sandbox | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-004` | a secure zone holds key material, which this backend never sees | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-005` | mode sign programs sign and broadcast, and this backend has no key and no chain; \
+             compile a mode read or mode audit program instead | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-006` | this statement has no WebAssembly form yet: {:?} | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-011` | fn {:?} needs a function type and a frame this backend does not emit | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-012` | a float would change the value's type; this backend is 64-bit integers only | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-013` | {} is assigned but never declared here | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-014` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-CODEGEN-021` | fn {:?} parameter {:?} has no C type; C needs one declared | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-022` | a map lookup answers Null for a missing key, and this backend has no value that \
+                     is either a value or null; a tagged value model is what would unlock maps | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-023` | continue outside a loop has no C form | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-024` | fn {:?} is declared twice, and C has one definition per name | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-025` | let {:?} is declared {:?} but its value is {:?}; C cannot widen that silently | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-026` | {} takes {} argument(s) and is called with {} | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-027` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-CODEGEN-029` | an empty list has no element type, and C needs one before the list exists; \
+                         write at least one element or annotate the binding | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-030` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-CODEGEN-031` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-CODEGEN-032` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_wasm.rs` |
 
 ## ENTROPY
 
@@ -112,8 +170,8 @@ code (`python tools/refusals.py`) and a test fails if it is stale.
 
 | code | message | raised in |
 | --- | --- | --- |
-| `UOL-LOOP-001` | the loop invariant does not hold after an iteration | `crates/uol-core/src/interp.rs` |
-| `UOL-LOOP-002` | a loop variant must be an Int, got a {} | `crates/uol-core/src/interp.rs` |
+| `UOL-LOOP-001` | the loop invariant does not hold after an iteration | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-LOOP-002` | a loop variant must be an Int, got a {} | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-LOOP-003` | the loop variant did not decrease ({} then {}) | `crates/uol-core/src/interp.rs` |
 
 ## MODE
@@ -206,6 +264,10 @@ code (`python tools/refusals.py`) and a test fails if it is stale.
 | `UOL-RPC-012` | rpc-mesh is not available in this build | `sidecar/uol_mesh.py` |
 | `UOL-RPC-013` | no endpoint configured for %s | `sidecar/uol_mesh.py` |
 | `UOL-RPC-014` | registry-lab is not available in this build | `sidecar/uol_mesh.py` |
+| `UOL-RPC-020` | {:?} is not in node {:?}'s allowlist | `crates/uol-core/src/interp.rs` |
+| `UOL-RPC-021` | {:?} is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
+| `UOL-RPC-022` | key material is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
+| `UOL-RPC-023` | agent {:?} is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
 
 ## RUN
 
@@ -224,7 +286,8 @@ code (`python tools/refusals.py`) and a test fails if it is stale.
 | `UOL-RUN-011` | raw_rpc's third argument must be a list of parameters, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-012` | history's third argument must be a limit, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-013` | division by zero | `crates/uol-core/src/interp.rs` |
-| `UOL-RUN-014` | operator {:?} does not apply to {} and {} | `crates/uol-core/src/interp.rs` |
+| `UOL-RUN-014` | operator {:?} does not apply to {} and {} | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-RUN-020` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_c.rs` |
 
 ## SEC
 

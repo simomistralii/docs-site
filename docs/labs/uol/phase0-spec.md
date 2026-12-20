@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/phase0-spec.md"
-commit: "13f580532c7c9f730892474c29c64639854866b1"
+source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/phase0-spec.md"
+commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -113,23 +113,6 @@ type        = IDENT ;
 | END | end | fin | نهاية |
 | WHILE | while | tantque | طالما |
 
-### A chain is a family plus a network
-
-`chain` never names a bare family. `btc`, `eth`, `sol` are refused with
-`UOL-CHAIN-005`, because "bitcoin" with no network is exactly how someone signs
-on mainnet by accident. The accepted keys are:
-
-`btc-mainnet|testnet|regtest`, `ltc-mainnet|testnet|regtest`,
-`doge-mainnet|testnet|regtest`, `eth-mainnet|sepolia|devnet`,
-`bnb-mainnet|testnet|devnet`, `polygon-mainnet|amoy|devnet`,
-`arbitrum-mainnet|testnet|devnet`, `optimism-mainnet|testnet|devnet`,
-`base-mainnet|testnet|devnet`, `avalanche-mainnet|fuji|testnet|devnet`,
-`sol-mainnet|testnet|devnet`.
-
-A node's `network` clause must agree with the network in its chain key
-(`UOL-NET-004`); the key is the authority. `*-mainnet` is a valid key that the
-runtime refuses, so mainnet is a thing a program can name and still not do.
-
 | INVARIANT | invariant | invariant | ثابت / باقٍ |
 | VARIANT | variant | variant | متناقص / متغيّر |
 | DO | do | faire | افعل |
@@ -194,7 +177,7 @@ provenance, not about representation.
 | `Proof`, `Certificate` | PCC artefacts | *(designed, Phase 3)* |
 | `AuditReport` | output of `audit` | map |
 | `Node` | an RPC endpoint set with a chain | interpreter value |
-| `Chain` | `btc`, `eth`, `bnb`, `polygon`, `sol` | string, validated |
+| `Chain` | a family plus a network: `btc-regtest`, `eth-devnet`, `sol-devnet`, ... | string, validated |
 | `Balance` | amount plus provenance | map |
 
 A `Node` is a value the compiler knows about, not a string: `balance(eth, addr)`
@@ -203,9 +186,32 @@ is not.
 
 ## 5. Chain semantics
 
+### 5.1 A chain is a family plus a network
+
+`chain` never names a bare family. `btc`, `eth`, `sol` are refused with
+`UOL-CHAIN-005`, because "bitcoin" with no network is exactly how someone signs
+on mainnet by accident. The accepted keys are:
+
+`btc-mainnet|testnet|regtest`, `ltc-mainnet|testnet|regtest`,
+`doge-mainnet|testnet|regtest`, `eth-mainnet|sepolia|devnet`,
+`bnb-mainnet|testnet|devnet`, `polygon-mainnet|amoy|devnet`,
+`arbitrum-mainnet|testnet|devnet`, `optimism-mainnet|testnet|devnet`,
+`base-mainnet|testnet|devnet`, `avalanche-mainnet|fuji|testnet|devnet`,
+`sol-mainnet|testnet|devnet`.
+
+A node's `network` clause must agree with the network in its chain key
+(`UOL-NET-004`); the key is the authority. `*-mainnet` is a valid key that the
+runtime refuses, so mainnet is a thing a program can name and still not do.
+
+### 5.2 Families
+
+The rows below are families. A program never names one bare: it names a family
+plus a network (5.1), and the network decides the address encoding (`bcrt1...`
+on Bitcoin regtest, `tb1...` on testnet, `bc1...` on mainnet).
+
 | chain | family | derivation path | address | balance call |
 | --- | --- | --- | --- | --- |
-| `btc` | secp256k1 | `m/84'/0'/0'/0/0` | bech32 P2WPKH (`bc1...`) | `scantxoutset start ["addr(...)"]` |
+| `btc` | secp256k1 | `m/84'/0'/0'/0/0` | bech32 P2WPKH (`bc1...`, `tb1...`, `bcrt1...`) | `scantxoutset start ["addr(...)"]` |
 | `eth` | secp256k1 | `m/44'/60'/0'/0/0` | EIP-55 `0x...` | `eth_getBalance` |
 | `bnb` | secp256k1 | `m/44'/60'/0'/0/0` | EIP-55 `0x...` | `eth_getBalance` |
 | `polygon` | secp256k1 | `m/44'/60'/0'/0/0` | EIP-55 `0x...` | `eth_getBalance` |
@@ -215,8 +221,18 @@ Ethereum, BNB and Polygon share one account by design: same seed, same path,
 same key, different network. The demo shows that, and a reader who expects three
 different addresses learns something true.
 
-Testnet support is a chain string extension (`btc` with a `tb` hrp, EVM chain
-ids), not a separate language feature. *(designed: Phase 2)*
+Testnet support is the network half of the chain key (5.1), not a separate
+language feature.
+
+### 5.3 Addresses are checked before they are used
+
+Every address is decoded in full before anything is signed or read: Bech32 and
+Bech32m with the network's prefix, Base58Check with the network's version byte
+(P2PKH and P2SH are told apart and paid with their own scripts), EIP-55 for EVM
+(required on the destination of a signature), 32 bytes for Solana. A literal
+address is refused by the compiler; a computed one by the interpreter and the
+sidecar, with the same codes (`UOL-ADDR-001` to `-006`). See
+`docs/deviations.md` section 40.
 
 ## 6. Direct-to-node model
 

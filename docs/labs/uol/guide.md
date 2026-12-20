@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/guide.md"
-commit: "13f580532c7c9f730892474c29c64639854866b1"
+source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/guide.md"
+commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -53,7 +53,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/ROADMAP.md).
 
 ## Chains
 
@@ -95,18 +95,27 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 
 | command | what it does |
 | --- | --- |
-| `uol run <file>` | check and execute; `--json` for machine-readable output |
-| `uol check <file>` | parse and run the semantic checks, execute nothing |
+| `uol run <file>` | check and execute; `--json` gives one JSON object, including on failure and including the agent lifecycle |
+| `uol check <file>` | parse and run the semantic checks, execute nothing; `--json` reports a refusal as JSON too |
 | `uol ast <file>` | print the canonical AST as JSON |
 | `uol describe <file>` | the program as a machine-readable description (language, nodes, functions, AST) |
 | `uol tokens <file>` | the token stream, which is how you see the lexer is language-blind |
 | `uol keywords` | the keyword table in every supported language |
 | `uol doctor --nodes nodes.toml` | ask each configured node what it is |
 | `uol audit verify <file>` | recompute a hash-chained audit log written by `--audit-log` |
+| `uol sbom <path>` | write a deterministic software bill of materials for the tree |
 | `uol certify <file>` | translate the program into `pcc-lab` and write `<file>.proof.json` |
 | `uol verify <proof.json>` | re-check a certificate against its source, independently of the run |
 | `uol fmt <file>` | print the program in canonical form, in the language it was written in; `--check` reports, `--write` rewrites, `--lang en` translates |
-| `uol dbg <file>` | run and print every binding with its line, then the program's output |
+| `uol dbg <file>` | run and print every binding with its line, the program's output, then the agent lifecycle record |
+| `uol build <file> --target js` | compile a program with no chain to an ES module that runs under `node` |
+| `uol build <file> --target wasm --out <path>` | compile the numeric subset to a WebAssembly module |
+| `uol build <file> --target c --out <path>` | compile to one C11 translation unit, which you build with `cc` |
+| `uol build <module> --target js --exports` | compile a module whose functions a host imports (the JavaScript binding) |
+| `uol lsp` | the language server, over stdio |
+| `uol agents --record <file>` | read back the agent runs a previous `uol run --agent-record <file>` wrote |
+| `uol run <file> --agent-steps <n>` | cap the steps every agent in the run may use together; a spawn past it is `skipped` with a code |
+| `uol run <file> --read-only` | refuse every builtin, agent and RPC method that is not a read (see `docs/deviations.md` 34) |
 | `uol pkg sign <dir>` | hash every file into a manifest and sign it with Ed25519 |
 | `uol pkg verify <dir> --trust <keys>` | check the signature against a key you trust, then every file hash |
 | `uol pkg install <dir> --trust <keys> --store <dir>` | verify first, then copy; there is no flag that skips verification |
@@ -133,9 +142,19 @@ agent double(n: int) budget 20
   return d
 end
 
-let report = spawn double(21)   // {agent, steps, output, value}
+let report = spawn double(21)   // {agent, status, steps, output, value, error}
+print(report["status"])         // "finished"
 print(report["value"])          // 42
 ```
+
+An agent ends `finished` or `failed`, and a failure is a value rather than an end
+to the program: a runaway agent stops at its `budget` with `UOL-AGENT-001`, an
+assertion inside the body reports `UOL-RUN-001`, and the caller branches on
+`report["status"]`. `uol dbg` prints one line per run, and
+`uol run file.uol --agent-record agents.jsonl` appends one JSON object per run -
+name, status, steps, code, message, what it printed and what it returned - which
+`uol agents --record agents.jsonl` reads back. That is a record, not resumption:
+nothing continues a half-finished agent.
 
 ## What the language has
 
@@ -145,6 +164,30 @@ boolean operators, `assert`, and `secure { ... }` blocks.
 
 Builtins: `mnemonic`, `derive`, `sign`, `broadcast`, `balance`, `watch`,
 `audit`, `address`, `len`, `str`, `int`, `range`, `keys`, `type`.
+
+A node may declare what a program is allowed to ask it, and a run may be
+read-only:
+
+```
+node eth = rpc("http://127.0.0.1:8545") chain "eth" network "devnet" allow "eth_getBalance", "eth_call"
+```
+
+Both halves are opt-in while RFC 0001 is in Discussion: a node with no `allow`
+clause behaves as it always has, and `--read-only` is off unless asked for.
+
+## Other ways to run the same program
+
+| what | how |
+| --- | --- |
+| interpreted | `uol run program.uol` |
+| native | `uol build program.uol --target c --out program.c && cc -O2 -o program program.c` |
+| JavaScript | `uol build program.uol --target js --out program.mjs && node program.mjs` |
+| WebAssembly (numbers) | `uol build program.uol --target wasm --out program.wasm`, instantiated by your host |
+| from Python | `import uol; uol.load("program.uol").my_fn(2, 3)` (see `docs/bindings.md`) |
+| from JavaScript | `uol build module.uol --target js --exports --out module.mjs`, then `import { my_fn }` |
+
+Each compiled target is executed in CI and diffed against the interpreter, and the
+2x performance claim is measured in [`benchmarks.md`](benchmarks.md).
 
 ```
 secure {
