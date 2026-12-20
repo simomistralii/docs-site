@@ -5,7 +5,6 @@ max_retries = 3
 retry_wait_time = 4
 timeout = 30
 accept = ["200..=206", "429"]
-include_fragments = false
 exclude_path = ["site/assets/vendor", "site/assets/javascripts", "site/search"]
 exclude = [
   # local endpoints named in the labs' docs, which only exist on your machine
