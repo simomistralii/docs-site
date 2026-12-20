@@ -1,11 +1,11 @@
 ---
 title: "Security"
 lab: "walletlab"
-source: "https://github.com/simomistralii/walletlab/blob/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8/docs/SECURITY.md"
-commit: "b2f4399cc491657ffa8dedac6f65e7c443c2b6d8"
+source: "https://github.com/simomistralii/walletlab/blob/35dd199dff33c9496fb87538cceea34dca28753d/docs/SECURITY.md"
+commit: "35dd199dff33c9496fb87538cceea34dca28753d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/walletlab/blob/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8/docs/SECURITY.md"><code>simomistralii/walletlab/docs/SECURITY.md</code></a> at commit <a href="https://github.com/simomistralii/walletlab/tree/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8"><code>b2f4399</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/walletlab/blob/35dd199dff33c9496fb87538cceea34dca28753d/docs/SECURITY.md"><code>simomistralii/walletlab/docs/SECURITY.md</code></a> at commit <a href="https://github.com/simomistralii/walletlab/tree/35dd199dff33c9496fb87538cceea34dca28753d"><code>35dd199</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Security
 
 ## What this is
@@ -59,8 +59,8 @@ The app reduces the first by showing the endpoint that answered and the chain ch
 ## Reporting a vulnerability
 
 Use GitHub's private vulnerability reporting: the **Security** tab of this repository,
-then **Report a vulnerability**. If that button is not shown, email **iamsimoka@gmail.com** with the
-subject `[security] walletlab`. Please do not open a public issue for a vulnerability.
+then **Report a vulnerability**. That button is the only reporting channel: there is no security
+email address. Please do not open a public issue for a vulnerability.
 This is a personal project; there is no bug bounty. Never include a real seed phrase or a
 proof of concept that puts funds at risk.
 

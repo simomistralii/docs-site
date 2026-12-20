@@ -191,5 +191,20 @@ nav:
               - labs/indexer-lab/explorerlab.md
           - orchestra-lab:
               - labs/orchestra-lab/index.md
+          - uol:
+              - labs/uol/index.md
+              - labs/uol/PROVENANCE.md
+              - labs/uol/SPEC.md
+              - labs/uol/ar/index.md
+              - labs/uol/ar/refusals.md
+              - labs/uol/changes.md
+              - labs/uol/deviations.md
+              - labs/uol/fr/index.md
+              - labs/uol/fr/refusals.md
+              - labs/uol/guide.md
+              - labs/uol/limits.md
+              - labs/uol/orchestra.md
+              - labs/uol/phase0-spec.md
+              - labs/uol/refusals.md
   - About this site: about.md
 # nav:end

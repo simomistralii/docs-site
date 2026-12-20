@@ -1,11 +1,11 @@
 ---
 title: "explorerlab"
 lab: "explorerlab"
-source: "https://github.com/simomistralii/explorerlab/blob/079357ef6160563a2ef96ed65e7034da011989d7/README.md"
-commit: "079357ef6160563a2ef96ed65e7034da011989d7"
+source: "https://github.com/simomistralii/explorerlab/blob/c32899bbf37db37f720b3593acef08eb2c5dd2d5/README.md"
+commit: "c32899bbf37db37f720b3593acef08eb2c5dd2d5"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/explorerlab/blob/079357ef6160563a2ef96ed65e7034da011989d7/README.md"><code>simomistralii/explorerlab/README.md</code></a> at commit <a href="https://github.com/simomistralii/explorerlab/tree/079357ef6160563a2ef96ed65e7034da011989d7"><code>079357e</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/explorerlab/blob/c32899bbf37db37f720b3593acef08eb2c5dd2d5/README.md"><code>simomistralii/explorerlab/README.md</code></a> at commit <a href="https://github.com/simomistralii/explorerlab/tree/c32899bbf37db37f720b3593acef08eb2c5dd2d5"><code>c32899b</code></a>. This page is a copy: the repository is the source of truth.</div>
 <div align="center" markdown="1">
 
 <img src="_files/assets/banner.svg" alt="explorerlab: a trustless multi-chain block explorer that reads only from your own nodes" width="100%">

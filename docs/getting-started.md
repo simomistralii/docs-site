@@ -50,6 +50,7 @@ The Python labs need Python 3.10 or newer; walletlab needs Node.js, and orchestr
 | [rpc-mesh](labs/rpc-mesh/index.md) | `pip install git+https://github.com/simomistralii/rpc-mesh` | Python 3.10+ |
 | [indexer-lab](labs/indexer-lab/index.md) | `pip install git+https://github.com/simomistralii/indexer-lab` | Python 3.10+ |
 | [orchestra-lab](labs/orchestra-lab/index.md) | `./orchestra demo` (from a clone) | Docker with Compose v2, x86-64 |
+| [uol](labs/uol/index.md) | `cargo build --release` (Rust 1.75+ and Python 3.10+; no network access needed to build) | Python 3.10+ |
 <!-- install:end -->
 
 ## 3. Follow the lab's own quick start

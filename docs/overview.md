@@ -27,7 +27,7 @@ The map draws a solid arrow only where one lab's package declares another as a d
 <!-- links:start -->
 | From | To | Kind | Why |
 | --- | --- | --- | --- |
-| [explorerlab](labs/explorerlab/index.md) | [chainlab](labs/chainlab/index.md) | depends on | explorerlab declares chainlab>=0.3.0 as its runtime dependency (at [`079357e`](https://github.com/simomistralii/explorerlab/tree/079357ef6160563a2ef96ed65e7034da011989d7)) |
+| [explorerlab](labs/explorerlab/index.md) | [chainlab](labs/chainlab/index.md) | depends on | explorerlab declares chainlab>=0.3.0 as its runtime dependency (at [`c32899b`](https://github.com/simomistralii/explorerlab/tree/c32899bbf37db37f720b3593acef08eb2c5dd2d5)) |
 | [rpc-mesh](labs/rpc-mesh/index.md) | [chainlab](labs/chainlab/index.md) | planned | rpc-mesh docs/chainlab-migration.md lists what chainlab would swap; chainlab is unchanged so far (at [`20583d2`](https://github.com/simomistralii/rpc-mesh/tree/20583d264b7b5fe32d250f83d67ae63b7eb9341e)) |
 | [indexer-lab](labs/indexer-lab/index.md) | [registry-lab](labs/registry-lab/index.md) | depends on | indexer-lab pins registry-lab at a commit for chain identities and token ABIs (at [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb)) |
 | [indexer-lab](labs/indexer-lab/index.md) | [rpc-mesh](labs/rpc-mesh/index.md) | depends on | indexer-lab pins rpc-mesh at a commit and reads every node through it (at [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb)) |

@@ -1,11 +1,11 @@
 ---
 title: "Implementation plan and status"
 lab: "walletlab"
-source: "https://github.com/simomistralii/walletlab/blob/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8/docs/PLAN.md"
-commit: "b2f4399cc491657ffa8dedac6f65e7c443c2b6d8"
+source: "https://github.com/simomistralii/walletlab/blob/35dd199dff33c9496fb87538cceea34dca28753d/docs/PLAN.md"
+commit: "35dd199dff33c9496fb87538cceea34dca28753d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/walletlab/blob/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8/docs/PLAN.md"><code>simomistralii/walletlab/docs/PLAN.md</code></a> at commit <a href="https://github.com/simomistralii/walletlab/tree/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8"><code>b2f4399</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/walletlab/blob/35dd199dff33c9496fb87538cceea34dca28753d/docs/PLAN.md"><code>simomistralii/walletlab/docs/PLAN.md</code></a> at commit <a href="https://github.com/simomistralii/walletlab/tree/35dd199dff33c9496fb87538cceea34dca28753d"><code>35dd199</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Implementation plan and status
 
 ## Milestones

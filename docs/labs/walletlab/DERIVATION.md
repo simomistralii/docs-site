@@ -1,11 +1,11 @@
 ---
 title: "Derivation, paths and vectors"
 lab: "walletlab"
-source: "https://github.com/simomistralii/walletlab/blob/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8/docs/DERIVATION.md"
-commit: "b2f4399cc491657ffa8dedac6f65e7c443c2b6d8"
+source: "https://github.com/simomistralii/walletlab/blob/35dd199dff33c9496fb87538cceea34dca28753d/docs/DERIVATION.md"
+commit: "35dd199dff33c9496fb87538cceea34dca28753d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/walletlab/blob/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8/docs/DERIVATION.md"><code>simomistralii/walletlab/docs/DERIVATION.md</code></a> at commit <a href="https://github.com/simomistralii/walletlab/tree/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8"><code>b2f4399</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/walletlab/blob/35dd199dff33c9496fb87538cceea34dca28753d/docs/DERIVATION.md"><code>simomistralii/walletlab/docs/DERIVATION.md</code></a> at commit <a href="https://github.com/simomistralii/walletlab/tree/35dd199dff33c9496fb87538cceea34dca28753d"><code>35dd199</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Derivation, paths and vectors
 
 One seed, five chains. The paths below are what this wallet uses; changing them changes every address a user has, so they are pinned in `src/core/chains/defs.ts` and covered by tests.

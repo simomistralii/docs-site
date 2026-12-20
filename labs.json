@@ -50,7 +50,7 @@
       "repo": "ecdlp-lab",
       "commit": "53aa5e0b5b656dfbb672978fe0d10ac480e10b30",
       "group": "curves",
-      "tagline": "Q = k·P: easy one way, 2^128 the other.",
+      "tagline": "Q = k\u00b7P: easy one way, 2^128 the other.",
       "accent": "#ff5ec8",
       "summary": "Elliptic curve scalar multiplication, and the measured cost of reversing it",
       "install": "pip install ecdlp-lab",
@@ -81,7 +81,7 @@
     },
     {
       "repo": "walletlab",
-      "commit": "b2f4399cc491657ffa8dedac6f65e7c443c2b6d8",
+      "commit": "35dd199dff33c9496fb87538cceea34dca28753d",
       "group": "keys",
       "tagline": "A wallet that talks only to your nodes.",
       "accent": "#ffe14d",
@@ -115,7 +115,7 @@
     },
     {
       "repo": "explorerlab",
-      "commit": "079357ef6160563a2ef96ed65e7034da011989d7",
+      "commit": "c32899bbf37db37f720b3593acef08eb2c5dd2d5",
       "group": "chains",
       "tagline": "A block explorer that reads only your nodes.",
       "accent": "#ff7a59",
@@ -212,6 +212,17 @@
         }
       ],
       "needs": "Docker with Compose v2, x86-64"
+    },
+    {
+      "repo": "uol",
+      "commit": "28129928bc41cd4215aaa4d53e22ab32ffae99f5",
+      "group": "infra",
+      "tagline": "One language, eleven chains, and a refusal for every way to get it wrong.",
+      "accent": "#2ee6d6",
+      "summary": "A wallet language with one canonical AST across English, French and Arabic, and 115 refusal codes",
+      "install": "cargo build --release",
+      "install_note": "Rust 1.75+ and Python 3.10+; no network access needed to build",
+      "links": []
     }
   ]
 }

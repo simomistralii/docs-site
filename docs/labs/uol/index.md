@@ -1,0 +1,88 @@
+---
+title: "uol"
+lab: "uol"
+source: "https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/README.md"
+commit: "28129928bc41cd4215aaa4d53e22ab32ffae99f5"
+---
+
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/28129928bc41cd4215aaa4d53e22ab32ffae99f5"><code>2812992</code></a>. This page is a copy: the repository is the source of truth.</div>
+# UOL: Universal One Language
+
+One source file, readable by a person and executable by a machine, for wallets,
+nodes and chains. Written in English, French, Arabic or any mix of them, it
+parses to **one canonical AST** and runs the same way.
+
+This is **v0.2.0**. All five phases of the specification are implemented to the
+depth [`docs/deviations.md`](deviations.md) records, which is where the gaps
+are written down one by one: a Rust lexer, parser, canonical AST, semantic
+checker and interpreter, real raw transactions on regtest, anvil and a Solana
+validator, PCC certificates, agents, and the `fmt`/`dbg`/`pkg` tooling, with a
+Python sidecar for everything that touches a key or a socket. What is *not* built
+is listed in [`docs/limits.md`](limits.md), and nothing here
+claims mainnet readiness: mainnet is refused by chain ID, network name and
+genesis hash.
+
+```
+$ uol run examples/wallet.en.uol --nodes nodes.toml
+UOL wallet demo: one mnemonic, five chains
+btc bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu m/84'/0'/0'/0/0
+eth 0x9858EfFD232B4033E47d90003D41EC34EcaEda94 m/44'/60'/0'/0/0
+bnb 0x9858EfFD232B4033E47d90003D41EC34EcaEda94 m/44'/60'/0'/0/0
+polygon 0x9858EfFD232B4033E47d90003D41EC34EcaEda94 m/44'/60'/0'/0/0
+sol HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk m/44'/501'/0'/0'
+btc 4.8003945 BTC regtest/rooted via http://127.0.0.1:8332
+eth 9.494146505859544889 ETH devnet/unfinalized via http://127.0.0.1:8545
+bnb 9.494146505859544889 BNB devnet/unfinalized via http://127.0.0.1:8547
+polygon 9.494146505859544889 POL devnet/unfinalized via http://127.0.0.1:8548
+sol 4.02964449 SOL devnet/finalized via http://127.0.0.1:8899
+```
+
+The same program in French (`examples/wallet.fr.uol`) and Arabic
+(`examples/wallet.ar.uol`) prints exactly the same lines, and `uol ast` prints
+byte-identical JSON for all three. A test asserts both.
+
+## Start here
+
+```console
+$ cargo build --release
+$ ./target/release/uol run examples/wallet.en.uol --nodes nodes.toml
+```
+
+The nodes are local: `bitcoind` in regtest, `anvil`, `solana-test-validator`. No
+hosted RPC provider is accepted (`SEC-001`). To bring the whole stack up with one
+command, [orchestra-lab](../orchestra-lab/index.md) starts
+Bitcoin Core, geth, a Solana validator, rpc-mesh and indexer-lab; see
+[`docs/orchestra.md`](orchestra.md).
+
+## The eleven chains, and what that is worth
+
+Bitcoin (regtest), Litecoin, Dogecoin, Ethereum, BNB, Polygon, Arbitrum,
+Optimism, Base, Avalanche, Solana. Every node's identity is checked before the
+first read: genesis hash, chain ID or network name, from `registry-lab`, with a
+pinned citation for each.
+
+What that proves, exactly: three families have been run against a real node
+(`bitcoind` regtest, `anvil`, `solana-test-validator`); the rest are exercised
+against stub nodes that answer their own identity. [`docs/PROVENANCE.md`](PROVENANCE.md)
+says which is which, line by line. Nothing here claims mainnet readiness: mainnet
+is refused by chain ID, by network name, by genesis hash, and for history.
+
+## Read further
+
+| document | what it holds |
+| --- | --- |
+| [`docs/guide.md`](guide.md) | build, every command, the language today, architecture |
+| [`docs/limits.md`](limits.md) | what does not work yet, and what the tests prove |
+| [`docs/SPEC.md`](SPEC.md) | the specification and its addenda |
+| [`docs/deviations.md`](deviations.md) | every deviation, and why |
+| [`docs/PROVENANCE.md`](PROVENANCE.md) | who decides each chain's identity, who carries it, what was proven |
+| [`docs/refusals.md`](refusals.md) | all 115 refusal codes, generated from the code |
+| [`docs/orchestra.md`](orchestra.md) | the demo stack in one command |
+| [`docs/fr/index.md`](fr/index.md) · [`docs/ar/index.md`](ar/index.md) | the essentials in French and Arabic |
+| [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/CHANGELOG.md) | what changed in each release |
+
+## License
+
+MIT. See [`LICENSE`](https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/LICENSE).

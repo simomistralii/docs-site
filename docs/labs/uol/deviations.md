@@ -1,0 +1,767 @@
+---
+title: "Deviations from the specification, and why"
+lab: "uol"
+source: "https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/deviations.md"
+commit: "28129928bc41cd4215aaa4d53e22ab32ffae99f5"
+---
+
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/28129928bc41cd4215aaa4d53e22ab32ffae99f5"><code>2812992</code></a>. This page is a copy: the repository is the source of truth.</div>
+# Deviations from the specification, and why
+
+Every place this build departs from the UOL specification the project was given.
+None of these are silent: each one is also visible in the README or in the code.
+
+## 1. The labs are wired through the package index, with a built-in fallback
+
+The specification says the existing repositories become stdlib backends:
+`np-lab` for algorithmic foundations, `ecdlp-lab` for curve primitives,
+`hd-wallet-lab` for derivation, `chainlab` for nodes, `watchlab` for read-only
+watch, `curvecheck` for curve audit.
+
+**What happens now.** `requirements.lock` pins the published packages and
+`sidecar/uol_labs.py` imports them. `wallet.derive` runs through
+`hd-wallet-lab`; when the package is installed the built-in derivation runs too
+and a disagreement between the two is an **error**, not a tie-break. Every
+chain agrees today. One encoding difference had to be normalised: `hd-wallet-lab`
+returns uncompressed public keys without the leading `04` byte, while the
+built-in returns them prefixed, so the comparison strips the prefix before
+comparing. The addresses themselves never differed. `chainlab` supplies chain parameters. `np-hard-lab`,
+`ecdlp-lab`, `watchlab` and `pcc-lab` are imported and their presence is
+reported by `sidecar health`, but the language builtins that use them are Phase
+4 work. `curvecheck` is not published on PyPI (404), so `audit.curve` stays in
+`sidecar/uol_audit.py`.
+
+The built-in implementations of BIP-39/32/44/84, SLIP-0010, secp256k1,
+ed25519, keccak-256, RIPEMD-160, base58, bech32, EIP-55 and the node client
+remain as the fallback for a machine with no packages installed.
+
+**Why it is acceptable for Phase 1.** The sidecar's method names are the seam:
+`wallet.derive`, `crypto.sign`, `node.balance`, `node.watch`, `audit.curve`,
+`node.probe`. Wiring a lab in means implementing those methods against it; no
+language feature, no AST node and no program changes.
+
+**What it costs.** Two implementations of the same derivation exist until the
+swap happens, and the README says so. The vectors that guard the swap are
+published ones (BIP-39, BIP-32, BIP-84, SLIP-0010, RFC 8032), so a replacement
+can be checked against the same tests.
+
+## 2. `broadcast` sends EVM and Bitcoin transactions; Solana still refuses
+
+The specification lists `broadcast(node, tx)` as a Phase 1 primitive. This build
+parses it, type-checks it, requires the argument to be a local signature, and
+then returns:
+
+```
+broadcast: false
+reason: Phase 1 signs locally and does not assemble or transmit raw transactions; transmission is Phase 2
+```
+
+EIP-1559 is now real: `sign(phrase, "eth", {to, value, data})` builds and signs
+a transaction locally, `broadcast` sends it, and a test requires anvil to mine
+it. Mainnet is refused by chain id inside the sidecar.
+
+Bitcoin P2WPKH spends are implemented (`sidecar/uol_btc.py`): BIP-143
+signatures, change back to the same address, and a regtest test that requires
+`bitcoind` to accept and mine the transaction and the local txid to match the
+node's. Two things were learned the hard way and are worth writing down: a DER
+signature needs its length byte after each `0x02` tag, and the txid is computed
+over the witness-free serialization while the wtxid includes the witness.
+
+Solana construction is **not implemented**. `sign` raises
+`not implemented in this release` rather than returning a transaction that
+cannot be sent, and a test asserts that refusal.
+
+## 3. No PCC at all
+
+The specification's Phase 3 introduces `certify` and `verify`. They do not exist
+here, not even as stubs. A `certify` that returned a proof-shaped object would
+be the single most misleading thing this repository could contain.
+
+## 4. Code generation is absent
+
+WASM/JS, Kotlin, Swift, C and OCI backends are Phase 2 and Phase 5 work. The
+interpreter is the only execution path.
+
+## 5. Call targets must be names
+
+`postfix` calls resolve a plain identifier: `derive(...)`, `myfn(...)`. Calling a
+value returned by an expression (`get_wallet().address(...)`) is rejected with
+`UOL-PARSE-007` and a hint. Method-call syntax needs a receiver model that the
+Phase 1 type system does not have.
+
+## 6. Keywords are reserved in every language simultaneously
+
+This is a consequence of code-switching without markers, not an accident. It
+means a French program cannot use `fin` as a variable name. The alternative (a
+per-file language pragma) would break mixed-language files, which the
+specification explicitly requires.
+
+## 7. Only the Phase 1 subset of the type model is enforced
+
+`Int`, `Float`, `Str`, `Bool`, `List` and `Map` annotations are checked at
+binding time. Nominal crypto types (`Mnemonic`, `Signature`, `Address`, ...) are
+accepted as annotations but not enforced at runtime, because a nominal type is a
+claim about provenance, not representation. The real enforcement for those is
+the security pass (`UOL-SEC-002`), not the type checker.
+
+## 8. The end-to-end demo runs against a stub node
+
+`scripts/mocknode.py` answers the exact RPC methods UOL calls. The specification
+asks for a reproducible demo on Bitcoin Core, Geth/Anvil and
+`solana-test-validator`; those binaries are not available here. The stub is
+labelled as a stub everywhere it appears, and the RPC calls are the real ones, so
+pointing at a real node is a `nodes.toml` change with no code change.
+
+## 9. `--lang` is metadata
+
+`uol run --lang auto` detects the source language and reports it in `--json`
+output and in diagnostics. It does not select a grammar, because there is only
+one grammar. `--lang fr` on an English file does not fail: it relabels.
+
+## 10. Execution modes are new, and the syntax is this build's
+
+The addendum requires a declared mode. The spelling `mode read | sign | audit` as
+the first statement is **designed-not-specified**: the owner named the modes, not
+the syntax. `UOL-MODE-001` (no mode), `UOL-MODE-002` (unknown mode) and
+`UOL-MODE-003` (builtin outside the mode) are enforced in the semantic pass and
+tested. Every example declares one, including the deliberately broken ones.
+
+## 11. Type names that exist only to be refused
+
+`PSBT`, `KeyHandle`, `Finality`, `ZKProof`, `SBOM` and the rest of the owner's
+list are recognised by the type checker and refused with `UOL-TYPE-002` rather
+than failing to parse. That is a documented refusal, not an implementation: the
+README and ROADMAP say which of them do anything yet (none, at this commit).
+
+## 12. `@secret`: what is enforced, and what is not
+
+**Enforced, with tests:** binding the result of `mnemonic()` without `@secret`
+is refused (`UOL-SECRET-003`); a `@secret` name in an `if`, `while` or `assert`
+condition is refused (`UOL-SECRET-001`); a `@secret` name used as an index is
+refused (`UOL-SECRET-002`); `@capability(wallet.sign)` in a program that is not
+`mode sign` is refused (`UOL-CAP-001`).
+
+**Not enforced, and said plainly:** there is no optimiser in this build, so
+there is no constant folding or dead-code elimination that could run across a
+secret path. That is a structural property, not a pass that can be switched off,
+and it will stop being free the day an optimiser exists. Secret-dependent
+control flow is caught only when the secret name appears syntactically in the
+condition: a secret passed into a function that branches on it is not caught.
+Timing is not modelled, and the sidecar is not constant-time. `@zone(secure)` is
+parsed and recorded but not enforced beyond the existing `secure { ... }` block.
+
+## 13. Entropy: declared, never implicit
+
+`entropy hardware`, `entropy seed_file("path")` and `@test-only entropy
+deterministic("seed")` are the only ways to produce randomness. A program that
+calls `mnemonic()` without one is refused at check time (`UOL-ENTROPY-001`), and
+the sidecar refuses the call again at runtime. `deterministic` without
+`@test-only` is refused (`UOL-ENTROPY-002`); an unknown source is refused
+(`UOL-ENTROPY-003`).
+
+`hardware` means the operating system's CSPRNG. There is no HSM, no secure
+element and no hardware RNG in this build, and the docs say so rather than
+letting the word imply one. `seed_file` hashes the file's bytes, so a short or
+unreadable file is an error, not a silent weak key.
+
+## 14. Network and finality: the mapping is this build's
+
+The addendum requires `Finality` (unfinalized | finalized | rooted) and
+`Chain.network` (mainnet | testnet | regtest | devnet) as real types. This build
+enforces the network at the node boundary and returns both fields on every read.
+
+**Enforced:** a node must declare `network "..."` (`UOL-NET-003`); an unknown
+network name is refused (`UOL-NET-002`); the sidecar asks the node what network
+it is on and refuses a mismatch; mainnet is refused at runtime even when the
+program declares it, because a declared value cannot make a mainnet node
+acceptable.
+
+**The finality mapping, which the owner did not specify:** an EVM read is
+`finalized` when the latest block is at or below the node's own `finalized` tag,
+otherwise `unfinalized`; a Bitcoin balance is read from the tip, so it is
+`rooted` once the chain is deeper than six blocks and `unfinalized` before that;
+a Solana read asks for `finalized` commitment and reports `finalized`. This is
+**designed-not-specified** and is the first thing to revisit if his intent
+differs.
+
+**Not done:** finality is a field on a read result, not yet a type that a
+program can branch on, and no `Reorg`, `SyncState` or `NodeHealth` value exists.
+Those names are still refused with `UOL-TYPE-002`.
+
+## 15. KeyHandle: the type exists, the adapter does not
+
+`key_handle("device", "label")` produces an opaque value. It cannot be printed
+or serialised (`UOL-KEY-002`), and `software_export(...)` is refused at check
+time with the same code. Signing through one is refused with `UOL-KEY-001`
+because there is no device adapter in this build: the refusal names the device
+so the message is useful rather than generic.
+
+That is the honest shape of it: a program can be written for a hardware key
+today, and it will fail at the one call that needs the device, with a code that
+says so. The type graduated out of `UOL-TYPE-002`; the adapters have not.
+
+## 16. Audit log: what is chained, and what it cannot tell you
+
+Every key access (mnemonic generation, derivation), every signature, every
+broadcast and every RPC call appends an entry to a hash-chained log:
+`seq`, `ts`, `kind`, `detail`, `prev`, `hash`, where `hash` is
+`sha256(prev || canonical_json(entry without hash))`. With `--audit-log PATH`
+(or `UOL_AUDIT_LOG`) each entry is written as it happens, so a crash does not
+lose the record of what the process had already done, and the file is created
+`0600`.
+
+`uol audit verify <file>` recomputes the chain in Rust, independently of the
+sidecar that wrote it, and names the first line that does not add up. A tampered
+entry is reported as a hash mismatch, a reordered or removed entry as a broken
+chain.
+
+**What it cannot tell you:** it records what this process did, not what the
+machine did. It cannot prove the log was not truncated at the end (only that
+what is present is intact), it does not include a witness or a signature, and it
+does not yet record the program's hash or the mode. Those are the next things to
+add, and until they exist the log is evidence of activity, not proof of
+completeness.
+
+## 17. Reproducible build, SBOM, and the flags that are refusals
+
+`scripts/reproducible.sh` builds the tree twice into separate target
+directories with the absolute paths remapped, and compares the two binaries. It
+prints REPRODUCIBLE today (both builds hash to the same value), which is the
+only honest way to say it.
+
+`scripts/sbom.py` (also `uol sbom`) writes a CycloneDX JSON with the Rust crates
+from `Cargo.lock`, the Python packages from `requirements.lock`, the toolchain
+versions and a SHA-256 for every tracked source file, all sorted. CI generates
+it twice and diffs it, so a nondeterministic SBOM fails the build.
+
+**The flags from the specification:** `--airgap` is real and refuses every node
+call (`UOL-AIRGAP-001`). `--strict-pqc`, `--fuzz`, `--locale` and
+`--require-proof` are **documented refusals**: passing one exits with a message
+saying it is not a feature of this build. A flag that silently does nothing
+would be worse than one that says no. `--lang` is implemented as a report of the
+source language.
+
+## 18. Solana: proven on a real validator
+
+`sidecar/uol_sol.py` compiles a single-signer System Program transfer, signs the
+message with ed25519 locally, submits it base64-encoded and waits for a
+confirmed status. Mainnet is refused by genesis hash, which is the only honest
+way to know which cluster a node is on; an unknown genesis is treated as devnet.
+
+**Proof:** `solana-test-validator` 4.4.2 accepted the transfer, the signature
+reached `confirmed`, and the recipient's balance went up by exactly the
+transferred lamports. A transaction from an unfunded payer is refused by the
+validator and the refusal is surfaced with the validator's own message.
+
+One bug worth recording: the first version treated any confirmed status as
+success, so a *failed* transaction could have been reported as mined. The error
+field is now checked before the status, and a test covers it.
+
+**Scope:** one instruction, one signer, no versioned messages, no address lookup
+tables, no SPL tokens.
+
+## 19. The chain set: eleven named, six whose identity is checked
+
+Amended by entry 28: with registry-backed identities, six of these eleven are
+provable against a local node and the other five refuse with `UOL-CHAIN-004`.
+
+The chain list comes from `explorerlab` at commit `210993c1` (`src/explorerlab/chains.py`,
+`DEFAULT_NETWORKS`): bitcoin, litecoin, dogecoin, ethereum, bnb, polygon, arbitrum,
+optimism, base, avalanche, solana. UOL uses the short names below.
+
+| chain | reads | writes | what proves it | refused |
+| --- | --- | --- | --- | --- |
+| `btc` | yes | yes (regtest) | `bitcoind` 27.1 regtest accepted, mined, txid matched | mainnet; `btc` and `btc-testnet` writes are `UOL-CHAIN-002` |
+| `ltc` | yes (stub node) | no | no litecoind ran here | `UOL-CHAIN-002` |
+| `doge` | yes (stub node) | no | no dogecoind ran here | `UOL-CHAIN-002` |
+| `eth` | yes (anvil and stub) | yes | anvil chain id 31337 mined the transaction | mainnet by chain id |
+| `bnb` | yes (stub node) | no | no BSC node ran here | `UOL-CHAIN-002`; mainnet id 56 |
+| `polygon` | yes (stub node) | no | no bor node ran here | `UOL-CHAIN-002`; mainnet id 137 |
+| `arbitrum` | yes (stub node) | no | no nitro node ran here | `UOL-CHAIN-002`; mainnet id 42161 |
+| `optimism` | yes (stub node) | no | no op-geth ran here | `UOL-CHAIN-002`; mainnet id 10 |
+| `base` | yes (stub node) | no | no OP Stack node ran here | `UOL-CHAIN-002`; mainnet id 8453 |
+| `avalanche` | yes (stub node) | no | no avalanchego ran here | `UOL-CHAIN-002`; mainnet id 43114 |
+| `sol` | yes | yes | `solana-test-validator` 4.4.2 confirmed, recipient credited | mainnet by genesis hash |
+
+"Stub node" means `scripts/mocknode.py`, which answers the exact RPC methods UOL
+calls. A read proven only against the stub is a proven code path, not a proven
+chain: the README says so and this table is the reason it can.
+
+`WRITE_PROVEN` in `sidecar/uol_tx.py` and `sidecar/uol_btc.py` is the gate. Adding
+a chain there without a test that runs against a real node of that chain would
+turn a table into a claim.
+
+## 20. Phase 3: what `certify` proves, and what it refuses
+
+`uol certify` translates a UOL program into `pcc-lab` 0.2.0's language, asks it
+to generate verification conditions and prove the linear-arithmetic ones with
+Farkas certificates, and writes the certificate to `<file>.proof.json`.
+`uol verify` re-checks that certificate against the source file: the proof
+records the sha256 of the source it was made for, so a certificate cannot be
+carried over to a program that changed after certification. `uol run
+--require-proof` does the same check before executing and refuses with
+`UOL-PROOF-003` when the certificate is missing or does not verify.
+
+**Inside the fragment** (translated, therefore proved): `Int` and `Bool`
+bindings, integer arithmetic, comparisons, boolean `and`/`or`/`not`,
+assignment, `if`/`else`, `assert`, `print` of an integer expression, `return`,
+and functions with `int` parameters.
+
+**Outside the fragment, refused with `UOL-PROOF-002` and the line number:**
+strings, lists, maps, every builtin call (`sign`, `broadcast`, `mnemonic`,
+`key_handle`, hashing, RPC), `node`, `secure` and `entropy` declarations, `for`
+loops, and `while` loops.
+
+Two of those refusals deserve their reason in writing:
+
+- **`while` loops.** `pcc-lab` requires an invariant per loop, and UOL has no
+  syntax for one. Inventing `while ... invariant e do` is a language change with
+  its own design cost (where the invariant may mention which variables, what
+  the checker does when it is wrong), so the bridge refuses instead of
+  certifying a loop against an invariant it made up.
+- **Calls to user functions.** The call itself translates, but `pcc-lab` treats
+  a call's result as an uninterpreted value, so an assertion that only holds
+  because of what the function computes does not prove. `certify` reports the
+  failing verification condition rather than passing the program. A function
+  that only reads its arguments is fine; an assertion that depends on the
+  function's arithmetic is not, and the fix is inlining, which is a decision for
+  the language, not for the bridge.
+
+**What this is not.** It is not Coq, not Lean, and not a proof that a program
+does what its author meant. It proves that the program's `assert`s hold for
+every input in the fragment's semantics. A program with no `assert` certifies
+trivially, which is honest and nearly useless, and `examples/proof.uol` is
+written to assert something real (`doubled == 42` and two more) so the
+certificate has content.
+
+**Without the lab.** If `pcc-lab` is not installed, `certify` and `verify`
+refuse with `UOL-PROOF-001`. They do not fall back to a built-in prover,
+because a second prover would be a second thing to trust and the point of a
+certificate is that it can be checked independently.
+
+## 21. Phase 4: what the agent sandbox actually enforces
+
+`agent name(params) mode M budget N <body> end` declares a body; `spawn
+name(args)` runs it once and returns a map: `{agent, steps, output, value}`.
+
+Enforced, each with a test:
+
+| rule | refusal |
+| --- | --- |
+| the body gets a fresh scope: it sees its parameters, never the caller's variables | `UOL-NAME-003` |
+| it may not read a `@secret` that lives outside it | `UOL-AGENT-006` |
+| its mode may not exceed the program's (`read`/`audit` < `sign`) | `UOL-AGENT-002` |
+| it stops after `budget` statements (default 200) | `UOL-AGENT-001` |
+| it may not declare or spawn another agent | `UOL-AGENT-003` |
+| the agent must exist, with that arity | `UOL-AGENT-004`, `UOL-AGENT-005` |
+| its prints are captured into the report, not written to the program's output | behaviour |
+
+What this is: a deterministic, in-process sandbox. The step budget bounds work,
+the fresh scope bounds data, the mode ceiling bounds authority, and the
+no-nesting rule stops an agent turning into a fork bomb or a self-replicating
+one.
+
+What this is not:
+
+- **Not a process, not a thread, not a separate machine.** It runs in the same
+  interpreter, so a bug in the interpreter is a bug in the sandbox.
+- **No wall-clock limit.** Only steps are counted. A single sidecar call inside
+  an agent can still block for as long as the node takes; the budget does not
+  interrupt it.
+- **No scheduling, persistence, memory or inter-agent messaging.** The
+  specification's lifecycle (`plan`, `act`, `memory`) is design, not code, and
+  the README says so.
+- **No self-modification.** `propose_patch` in the spec would need code
+  generation and a second semantic pass; neither exists.
+- **Agents are outside the certified fragment.** `uol certify` refuses an agent
+  or a spawn with `UOL-PROOF-002`, because a budget and a scope are runtime
+  facts the arithmetic fragment cannot express.
+
+## 22. Loops you can prove, and every construct's proof status
+
+UOL's loop carries two clauses:
+
+```
+while i < 3 invariant total == i * 2 and i <= 3 variant 3 - i do
+  i = i + 1
+  total = total + 2
+end
+```
+
+- `invariant <expr>` is the induction hypothesis: what holds on entry, after
+  every iteration, and at exit. Several invariants are written as one expression
+  joined with `and` (or `&&`), which is what `pcc-lab` receives.
+- `variant <expr>` is the decreasing measure: a non-negative integer that
+  strictly decreases on every iteration, which is how termination is discharged.
+
+Both are optional for ordinary execution and required for certification.
+`pcc-lab` refuses a loop without them, and so does this bridge, with the syntax
+to add rather than a bare refusal:
+
+```
+UOL-PROOF-002: a while loop with no invariant (write: while cond invariant <expr> variant <expr> do)
+UOL-PROOF-002: a while loop with no variant (write: while cond invariant <expr> variant <expr> do)
+```
+
+The interpreter does not take the clauses on trust. It evaluates the invariant
+on entry and after each iteration (`UOL-LOOP-001`), requires the variant to be an
+`Int` (`UOL-LOOP-002`) and to decrease strictly while staying non-negative
+(`UOL-LOOP-003`). A loop that lies about its invariant fails at run time, not
+only at proof time. This is a deliberate departure from languages where an
+invariant is a comment for a tool: here it is a checked claim in both worlds.
+
+The keywords are localized like every other: `invariant` / `ثابت` / `باقٍ`,
+`variant` / `متناقص` / `متغيّر`. French shares the English words for both, which
+is why the table has two Arabic surfaces rather than one per language.
+
+**Every construct, and where it stands:**
+
+| construct | status |
+| --- | --- |
+| `Int`, `Bool` bindings, arithmetic, comparisons, `and`/`or`/`not` | proved |
+| assignment, `if`/`else`, `assert`, `print` of an integer, `return` | proved |
+| `while` with `invariant` and `variant` | proved (entry, preservation, exit, termination, variant non-negative) |
+| a call to a function whose body is a pure computation | proved, by inlining at the call site |
+| `int(x)` | proved (identity in the fragment) |
+| `len(<list literal>)` | proved (a constant) |
+| `while` without an invariant or without a variant | refused, `UOL-PROOF-002`, with the syntax to add |
+| a call to a function that prints, branches or loops | refused by name, `UOL-PROOF-002` |
+| a call nested deeper than 8 levels (recursion) | refused by name |
+| `str(...)`, `sign`, `broadcast`, `mnemonic`, `key_handle`, `balance`, `watch`, `audit`, `derive`, `range`, `keys`, `type` | refused by name, `UOL-PROOF-002` |
+| string literals, list literals, map literals (outside `len`) | refused by name |
+| `node`, `secure`, `entropy`, `agent`, `spawn`, `for ... in` | refused by name |
+| float literals | refused by name (the prover's arithmetic is over integers) |
+
+Nothing on that list is silently dropped from the proof. A construct that is
+refused stops certification with its name and its line; a construct that is
+proved has a verification condition that a stranger can re-check with
+`uol verify`.
+
+What is still out of reach, honestly: strings and collections cannot be *proved*
+because `pcc-lab`'s logic has no theory for them, so widening there means
+extending the prover, not the bridge. Recursion is refused rather than
+approximated, because unrolling it would prove something about a bounded
+version of the program rather than the program. Interprocedural reasoning
+without inlining (pre/post contracts) is not implemented.
+
+**Interpreter completeness for loops.** `while`, `for ... in`, `break`,
+`continue`, nested function definitions, recursion, `return` from inside a loop,
+and the new `invariant`/`variant` clauses all execute and are covered by tests.
+The one thing the interpreter does not do is bound a loop that has no variant:
+an ordinary `while` can run forever, which is the same contract every mainstream
+language offers.
+
+## 23. Phase 5, first tool: `uol fmt`
+
+`uol fmt <file>` prints the program in canonical form (two-space indents, one
+statement per line, minimal parentheses, English surface). `--check` says whether
+a file is already canonical and exits non-zero if not; `--write` rewrites it.
+
+Three properties are checked on every invocation, not only in tests:
+
+1. **Meaning is preserved.** The printed text is parsed again and must produce
+   the same canonical AST, or the command refuses to write (`UOL-FMT-001`). Line
+   numbers are excluded, because formatting moves code.
+2. **Comments are preserved.** The lexer keeps comments as trivia attached to
+   the line they were on, and the printer puts each one back: a comment on its
+   own line above the next statement, a comment that followed code at the end of
+   that statement's first line, and comments before the first statement as the
+   file header. The formatted text is lexed again and the comment sequence (text
+   and trailing flag, in order) must match the original, or the command refuses
+   to write (`UOL-FMT-003`). A formatter that silently deletes comments is worse
+   than none, so this is a refusal rather than a warning.
+3. **Printing is idempotent**: formatting formatted output changes nothing.
+
+**The language.** The canonical AST carries no trace of the human language a
+file was written in, and it must not: `uol ast` has to print the same JSON for
+the English, French and Arabic surfaces, which is the property the conformance
+test pins. So the surface language travels beside the AST, not inside it: the
+lexer records every keyword as `(line, canonical, surface)` and the printer looks
+up, for each construct, the form the author actually wrote, falling back to the
+language of the line. A French file formats as French (`nœud`, `soit`,
+`afficher`, `sécurisé`, `fin`), an Arabic file as Arabic (`عقدة`, `ليكن`, `آمن`),
+and a file that mixes them keeps each construct in its own language, which is the
+code-switching property the spec promises. `--lang en` is an explicit
+translate-to-English mode; it is never the only way to format a program.
+
+**What it does not do:** reflow long lines, align anything, or sort imports
+(there are no imports yet). It does not format the examples in this repository
+either: they are hand-written, they carry long explanatory comments, and the
+three wallet examples exist precisely to be French and Arabic.
+
+**Not started in Phase 5:** `uol-lsp` (a language server needs incremental
+parsing and position mapping, neither of which exists), `uol-dbg` (a debugger
+needs breakpoints and a pause/resume protocol in the interpreter), and `uolpkg`
+(a package manager needs a registry, signature verification, a pinned lockfile
+and an SBOM story). They are listed as absent, not as partial.
+
+## 24. Phase 5, second tool: `uol dbg`
+
+`uol dbg <file>` runs the program and prints the sequence of bindings with their
+lines, then the program's own output prefixed with `out:`. Example:
+
+```
+line 11: let d = 42
+line 16: let report = {agent: double, steps: 3, output: 42, value: 42}
+out: agent: double
+```
+
+The trace is produced by the interpreter itself (`Interp::trace`), so it is the
+same execution as `uol run`, not a simulation: every `let`, every assignment and
+every `while` test that the program actually performed appears, in order, with
+the value it actually had. That is what answers "why is this variable that
+value" without editing the program.
+
+**What it is not:** a debugger. There are no breakpoints, no stepping, no pause
+or resume, no expression evaluation at a stop, and no way to inspect a running
+program from outside. Those need a pause/resume protocol in the interpreter and
+a client to drive it; neither exists.
+
+## 25. Phase 5, third tool: `uol pkg`
+
+A package is a directory with `uolpkg.json` (format, name, exact version, entry,
+registry, and the sha256 of every payload file) and `uolpkg.sig` (Ed25519 public
+key and signature over the manifest's canonical bytes: sorted keys, no
+whitespace, UTF-8).
+
+`uol pkg sign <dir> --key-file <seed> --name --version --entry [--registry local]`
+builds the manifest and signs it. `uol pkg verify <dir> --trust <keys>` checks the
+signature against a key the caller lists, then re-hashes every file.
+`uol pkg install <dir> --trust <keys> --store <dir>` verifies and only then
+copies. There is no flag that skips verification, and no code path that installs
+an unverified package.
+
+**Why the trust file is separate from the package.** A public key shipped inside
+the package proves only that whoever built the package also signed it, which is
+exactly the attacker's position. So verification requires a trust anchor the
+caller supplies, and a package signed by any other key is refused.
+
+Refusals, each with a test:
+
+| case | code |
+| --- | --- |
+| no manifest or no signature | `UOL-PKG-001` |
+| a file changed, missing or added after signing | `UOL-PKG-002` |
+| the manifest was edited after signing, or the signature is malformed | `UOL-PKG-003` |
+| signed by a key that is not in the trust file, or no trust file given | `UOL-PKG-004` |
+| an unknown registry | `UOL-PKG-005` |
+| a floating version (`^1.0.0`, `~1.0.0`, `*`, `latest`) | `UOL-PKG-006` |
+| the entry file is not in the package | `UOL-PKG-007` |
+| the package has no files | `UOL-PKG-008` |
+| a signing seed that is not 32 bytes | `UOL-PKG-009` |
+
+**Ed25519 verification is now implemented**, in `sidecar/uol_crypto.py`, on the
+same curve code the signer uses: decode the point, reject `S >= L`, and check
+`[S]B == R + [k]A`. It is tested against the RFC 8032 test vector (public key,
+signature and verification) and against a tampered message, a tampered signature
+and the wrong key.
+
+**Not built, and refused rather than faked:** a registry client (there is no
+fetch, no HTTP, no mirror), dependency resolution and a version solver, and
+transitive trust (a package cannot vouch for another package). The local store is
+a directory copy of the verified files; it is not a content-addressed cache.
+
+**What this does not protect against:** a compromised signer key, a trust file
+that lists a key it should not, and the fact that the sidecar's crypto is pure
+Python and not constant-time. Those are stated here because a package manager
+that overstates its guarantees is worse than one with a small honest one.
+
+## 26. A chain is a family plus a network
+
+Decided by the owner, taken fully. A bare family name is not a chain:
+`chain "btc"` is refused with `UOL-CHAIN-005` and a hint naming the networks it
+could have meant. The reason is in the code comment and in the spec: "bitcoin"
+with no network is exactly how someone signs on mainnet by accident, so the
+phrase should not exist.
+
+- The accepted keys are family-network pairs; `uol keywords` and `uol health`
+  list them from one table, so the compiler and the sidecar cannot disagree.
+- A node whose chain key disagrees with its own `network` clause is `UOL-NET-004`.
+  Two places naming the network is how they drift apart; the key is the
+  authority.
+- The sidecar derives by family plus network: the family carries the derivation
+  path, the network carries the encoding (`bc`/`tb`/`bcrt` for Bitcoin,
+  `ltc`/`tltc`/`rltc` for Litecoin), so a regtest address is `bcrt1q...` and the
+  published BIP-84 mainnet vector is checked on `btc-mainnet`.
+- The mock nodes now answer the identity of the network they claim: block 0 of
+  `btc-regtest` is the real regtest genesis `0f9188f1...`, the Litecoin and
+  Dogecoin stubs answer their own regtest genesis, and the Solana stub answers
+  the devnet genesis hash. A stub that cannot answer its own identity does not
+  get to be called a chain.
+- `*-mainnet` keys exist and are refused at runtime, by chain id for EVM, by the
+  node's own chain field for Bitcoin, by genesis hash for Solana.
+
+## 27. History reads come from a local indexer, and say so
+
+`sidecar/uol_indexer.py` reads an address's history from the SQLite database
+indexer-lab builds from your own nodes. It is read-only: UOL never starts a sync,
+never indexes anything itself, and never writes to that file.
+
+The result is shaped to keep the provenance honest. A history is a local file
+read, not a node call, so it returns `source: "indexer:<path>"` and the indexer's
+own `coverage` window instead of a per-node provenance array. A history that
+looked like a node answer would be worse than no history.
+
+Refusals, each with a test:
+
+| case | code |
+| --- | --- |
+| a non-EVM family (btc, ltc, doge, sol): indexer-lab does not index it | `UOL-HIST-001` |
+| no database configured, or the file does not exist | `UOL-HIST-002` |
+| `*-mainnet` | `UOL-HIST-004` |
+| the vendored indexer-lab is missing | `UOL-HIST-005` |
+| an unknown kind filter | `UOL-HIST-006` |
+| a malformed `before` cursor | `UOL-HIST-007` |
+| the index is bound to a different chain, or says nothing about which chain it holds | `UOL-HIST-003` |
+| the store rejects the query | `UOL-HIST-008` |
+
+**No SQL of our own.** Every read goes through indexer-lab's `Store` API
+(`history`, `coverage`, `meta`). When their schema changes, the break happens at
+that boundary as a loud error rather than as a query of ours that quietly means
+something else. The identity check works the same way: the store is asked what
+chain it holds through its own API, and that answer is compared with the chain
+identity from registry-lab (or, for a local devnet registry-lab does not carry,
+from rpc-mesh's builtin registry). Nothing is inferred from a table name or a row.
+
+An address with no entries returns an empty list, which is the one case where an
+empty answer is the answer: the database covers that window and has nothing for
+that address. Coverage is reported alongside, so a gap is visible rather than
+implied.
+
+**Scope, updated.** indexer-lab indexes the EVM chains, the Bitcoin family
+(Bitcoin, Litecoin, Dogecoin) and Solana, so UOL's history read covers all three
+families. `UOL-HIST-001` now means only "this family is not one indexer-lab
+covers", and its message names the families that are. Asking an EVM index for a
+bitcoin address is `UOL-HIST-003` (the store holds a different family), not an
+empty list, because "no transactions" and "not indexed" must never look the
+same.
+
+**Identity, for every family.** The store is asked what chain it is bound to
+through its own `meta()` and `coverage()`, and that answer is compared with
+registry-lab's key for the chain the program named: `chain` for every family,
+`chain_id` where the registry has one. Nothing is inferred from a table name or
+a row.
+
+**Not built:** starting or scheduling a sync, querying the indexer's HTTP server
+(the store is read directly), and any dependency resolution between an index and
+a transaction UOL is about to sign.
+
+## 28. One fallback implementation: rpc-mesh, and registry-checked chain identities
+
+The sidecar used to carry its own sequential fallback, its own provenance list and
+its own health logic. Two fallback implementations can disagree about which node
+answered, so the sidecar's own is gone: `sidecar/uol_mesh.py` delegates every
+read, quorum and broadcast to `rpcmesh.Mesh`, and `uol_rpc.call_with_fallback`
+keeps only what is UOL's: the egress rule, the wording, and the code-shaped
+refusals.
+
+What the mesh does now, and the sidecar no longer does: endpoint health, circuit
+breaking, quorum with liars quarantined, and a broadcast that is never re-sent
+after an ambiguous failure (`Mesh.send`). A transaction is sent through `Mesh.send`
+on purpose; routing it through `Mesh.call` is refused by rpc-mesh, because a call
+may be retried and a send may not.
+
+**The strategy is `priority`, not rpc-mesh's default `fastest`.** UOL's promise is
+that the same program prints the same provenance twice; two identical local nodes
+racing under `fastest` made the printed source alternate between runs. `priority`
+is the first healthy endpoint in the order the operator wrote it, which is what
+the sidecar's own fallback did, so this is not a behaviour change.
+
+**Chain identity comes from registry-lab, not from rpc-mesh's built-in list.**
+rpc-mesh ships a short hard-coded chain list of its own; reading that would mean
+two registries again. `sidecar/uol_mesh.py` builds each `ChainInfo` from the
+vendored registry-lab entry through rpc-mesh's own `chain_from`, so the identity
+checks (genesis hash, chain ID, network name) are registry-lab's cited facts.
+rpc-mesh's list is not consulted at all.
+
+**Eleven chains, every one of them checked.** The chain key is a family plus a
+network. For each, the identity that is checked against a local node:
+
+| chain | identity checked | where the fact comes from |
+| --- | --- | --- |
+| `btc-regtest` | genesis hash `0f9188f1…2206`, network name `regtest` | bitcoin/bitcoin `fa1cd87f` |
+| `ltc-testnet` | genesis hash `4966625a…29a0`, network name `test` | litecoin-project/litecoin `817a1574` |
+| `doge-testnet` | genesis hash `bb0a7826…559e`, network name `test` | dogecoin/dogecoin `13ab626e` |
+| `eth-devnet` | chain ID 31337 | UOL's devnet overlay, see below |
+| `bnb-testnet` | chain ID 97, genesis hash | ethereum-lists/chains `9208aeea` |
+| `polygon-amoy` | chain ID 80002, genesis hash | ethereum-lists/chains `9208aeea` |
+| `arbitrum-testnet` | chain ID 421614 | ethereum-lists/chains `9208aeea` |
+| `optimism-testnet` | chain ID 11155420 | ethereum-lists/chains `9208aeea` |
+| `base-testnet` | chain ID 84532 | ethereum-lists/chains `9208aeea` |
+| `avalanche-fuji` | chain ID 43113, genesis hash | ethereum-lists/chains `9208aeea` |
+| `sol-devnet` | UOL's own check, see below | registry-lab solana-devnet |
+
+The five testnet entries (litecoin, dogecoin, arbitrum, optimism, base) were added
+to registry-lab for this, each with a pinned citation like every other entry: the
+Bitcoin-family ones from `chainparams.cpp` and `chainparamsbase.cpp` at the
+commits above (the validator re-hashes each genesis header and lands on the
+recorded hash), the three L2s from `ethereum-lists/chains` at `9208aeea`. The L2s
+report their parent's block 0, so `genesis.hash` is listed there as unverified
+rather than invented, and their identity check is the chain ID alone.
+
+**The local devnet is an overlay, not a silent exception.** registry-lab carries
+no anvil, and a devnet you started yourself has nothing to cite, which is exactly
+the case that repository documents an overlay for. UOL ships
+`sidecar/registry-overlay/chains/anvil.json` and loads it with
+`registrylab.load(overlay, strict=False)`; the identity is the chain ID anvil is
+started with, which is what the mesh checks.
+
+**Solana's identity check is UOL's, not the mesh's.** The registry identifies
+Solana by genesis hash, and a local `solana-test-validator` has a genesis of its
+own that no registry can pin. So for the sol family UOL asks the node for its
+genesis and refuses the one hash that means mainnet
+(`uol_rpc.SOLANA_MAINNET_GENESIS`); every other genesis is a cluster UOL may
+touch. This is a documented weakening relative to the registry check and it is
+the only family where it happens.
+
+**A chain key and the node must name the same network.** `UOL-NET-004` refuses a
+chain key whose network the node contradicts, and it runs before the node is
+asked anything else. The language names some testnets by their own name
+(`polygon-amoy`, `avalanche-fuji`, `eth-sepolia`); those are testnets, and the
+network clause may say either.
+
+**Refusals, each with a test:**
+
+| case | code |
+| --- | --- |
+| a bare family name (`btc`, `eth`, `sol`): a chain is a family plus a network | `UOL-CHAIN-005` |
+| a chain key registry-lab does not carry | `UOL-CHAIN-004` |
+| a node whose identity contradicts the chain key | `UOL-CHAIN-004` / `UOL-NET-004` |
+| a node call with no chain named | `UOL-RPC-011` |
+| rpc-mesh missing from the build | `UOL-RPC-012` |
+| registry-lab missing from the build | `UOL-RPC-014` |
+| no endpoint configured | `UOL-RPC-013` |
+
+**What the demo proves and what it does not.** `examples/chains.uol` reads all
+eleven chains from stub nodes whose identities the registry checks, and
+`tests/test_sidecar.py` asserts each one answers with the source it was
+configured with. A stub is still a stub: this proves the code path and the
+identity check, not that the chain works. Only three families have been run
+against a real node (bitcoind regtest, anvil, solana-test-validator).
+
+## 29. `raw_rpc`: the escape hatch, and what it costs
+
+`raw_rpc(node, method, params)` sends one JSON-RPC call and returns the node's
+answer with its provenance. The owner's addendum named it `raw_rpc`, so that is
+the spelling; `rpc_brut` and `استدعاء_خام` are the other two.
+
+It is deliberately weaker than every other builtin, and this is the list of what
+a program gives up by using it:
+
+* the method name is not checked against a list, so a typo is a node error at
+  runtime rather than a compile error;
+* the result is whatever the node returned: no `network`, no `finality`, no type;
+* a method that changes state is not refused by the compiler. `raw_rpc` is
+  network access, and `mode sign` may broadcast, so a `sign` program can send a
+  raw transaction through it. It is still UOL's broadcast path that checks the
+  chain ID and refuses mainnet, but the *method* is the programmer's choice.
+
+What it does not give up, because those are properties of the call path rather
+than of the builtin: it names its chain (its first argument is a node), the
+node's identity is checked against registry-lab, the egress rule refuses a
+hosted endpoint, mainnet is refused by the chain key, and `mode audit` refuses
+the builtin outright (`UOL-MODE-003`).
+
+**Not built:** a per-method allowlist, a read-only variant, and any way to
+declare a raw call's expected shape. Those are the obvious next steps and none
+of them is claimed here.

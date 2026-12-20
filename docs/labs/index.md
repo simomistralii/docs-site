@@ -26,7 +26,7 @@ Every lab, grouped the way the [overview](../overview.md) groups them. The commi
 | Lab | What it is | Install | Pinned commit |
 | --- | --- | --- | --- |
 | [hd-wallet-lab](hd-wallet-lab/index.md) | BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors | `pip install hd-wallet-lab` | [`5678028`](https://github.com/simomistralii/hd-wallet-lab/tree/5678028f56494d2d6a5c99066816d1617e213c9a) |
-| [walletlab](walletlab/index.md) | A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure | `npm install && npm run dev` (from a clone) | [`b2f4399`](https://github.com/simomistralii/walletlab/tree/b2f4399cc491657ffa8dedac6f65e7c443c2b6d8) |
+| [walletlab](walletlab/index.md) | A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure | `npm install && npm run dev` (from a clone) | [`35dd199`](https://github.com/simomistralii/walletlab/tree/35dd199dff33c9496fb87538cceea34dca28753d) |
 
 ## Reading chains
 
@@ -34,7 +34,7 @@ Every lab, grouped the way the [overview](../overview.md) groups them. The commi
 | --- | --- | --- | --- |
 | [watchlab](watchlab/index.md) | Read-only balances for public addresses, with key material refused | `pip install watchlab` | [`43046b3`](https://github.com/simomistralii/watchlab/tree/43046b37c1586b34529dfedec100ac2fde4463b6) |
 | [chainlab](chainlab/index.md) | Multi-chain reads, indexing and analysis through nodes you run yourself | `pip install chainlab` | [`4f5c711`](https://github.com/simomistralii/chainlab/tree/4f5c7118def3fecde174c08f2451af2106465e2d) |
-| [explorerlab](explorerlab/index.md) | A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) | [`079357e`](https://github.com/simomistralii/explorerlab/tree/079357ef6160563a2ef96ed65e7034da011989d7) |
+| [explorerlab](explorerlab/index.md) | A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) | [`c32899b`](https://github.com/simomistralii/explorerlab/tree/c32899bbf37db37f720b3593acef08eb2c5dd2d5) |
 
 ## Chain infrastructure
 
@@ -44,4 +44,5 @@ Every lab, grouped the way the [overview](../overview.md) groups them. The commi
 | [rpc-mesh](rpc-mesh/index.md) | Fallback, rotation, health checks and quorum over several nodes you run, as a library, a CLI and a local endpoint | `pip install git+https://github.com/simomistralii/rpc-mesh` | [`20583d2`](https://github.com/simomistralii/rpc-mesh/tree/20583d264b7b5fe32d250f83d67ae63b7eb9341e) |
 | [indexer-lab](indexer-lab/index.md) | A self-hosted indexer for EVM chains, Bitcoin, Litecoin, Dogecoin and Solana: transfers, UTXO spends and balance changes by address, every block checked before it is stored, reorgs rolled back, a local query API | `pip install git+https://github.com/simomistralii/indexer-lab` | [`de973c3`](https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb) |
 | [orchestra-lab](orchestra-lab/index.md) | Docker Compose and Kubernetes for Bitcoin Core (regtest), geth (dev), a Solana test validator, rpc-mesh and indexer-lab: pinned official images, nodes with no route out, and a demo that checks everything end to end | `./orchestra demo` (from a clone) | [`e5cf102`](https://github.com/simomistralii/orchestra-lab/tree/e5cf1024cf76c93e6eaf483c138157c006a56952) |
+| [uol](uol/index.md) | A wallet language with one canonical AST across English, French and Arabic, and 115 refusal codes | `cargo build --release` (Rust 1.75+ and Python 3.10+; no network access needed to build) | [`2812992`](https://github.com/simomistralii/uol/tree/28129928bc41cd4215aaa4d53e22ab32ffae99f5) |
 <!-- labs:end -->
