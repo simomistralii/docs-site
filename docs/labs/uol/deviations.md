@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/deviations.md"
-commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
+source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/deviations.md"
+commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -1385,3 +1385,112 @@ per code with its arguments in place, for 160-odd codes in two languages, and a
 second source of truth that can drift from the English. The code and the group
 explanation are what a reader acts on; the per-code templates are the next step,
 and they belong in the same table so the same test can hold them complete.
+
+## 45. Every derivation and signature goes to `uol-signer`, in Rust
+
+**What the specification asks.** Constant time on secrets, no variable-time
+operation on a private key, mnemonic or seed, and an FFI to the audited crates
+`k256`, `ed25519-dalek`, `bitcoin` and `solana-sdk` (requirements 13 and 23;
+amendment 0.1 of [`spec-v1.1.md`](spec-v1.1.md)).
+
+**What this build does.** A new workspace crate, `crates/uol-signer`, does
+BIP-32 and SLIP-0010 derivation, ECDSA (RFC 6979, low-s, with the recovery id)
+and Ed25519, with RustCrypto `k256` 0.13 and `ed25519-dalek` 2.1. Its secrets
+sit in `Zeroizing` buffers. It runs as a small process that answers one JSON
+line per request, opens no file and no socket, and never echoes an input in an
+error. The `uol` CLI tells the sidecar where it is (`UOL_SIGNER`, the binary
+built next to `uol`); the sidecar starts it once and sends it every secret
+operation. Python keeps only what is public: address encodings and transaction
+serialisation.
+
+It is held to published vectors (BIP-32 vector 1, SLIP-0010 vector 1, RFC 8032
+test 1, the RFC 6979 "Satoshi Nakamoto" signature, the anvil account) and to the
+Python reference: `tests/test_signer.py` asks both for the same derivations and
+signatures and requires the same bytes, recovery id included. The real-node
+proofs sign through it.
+
+**What it is not.**
+- The private key still crosses into the Python process, as bytes it cannot
+  wipe: the transaction builders hold it between derivation and signature. The
+  next step is a key handle, so the key stays inside `uol-signer`.
+- The seed is computed in Python with `hashlib.pbkdf2_hmac` (OpenSSL), because
+  BIP-39 needs Unicode NFKD, which the Rust standard library does not have.
+- When `uol-signer` is not built, the Python reference answers, and every
+  account and signature says so in its `signer` field
+  ("python reference (not constant time)"). `UOL_SIGNER=python` forces that
+  path; the tests use it to compare the two.
+- `bitcoin` and `solana-sdk` are not used: transactions are still serialised by
+  the sidecar, and the signer signs their digests.
+- No dudect or ctgrind measurement has been run on it yet. The constant-time
+  claim is the crates' own, not one this repository has measured.
+
+## 46. PSBT: built online with no key, signed offline with no node
+
+**What the specification asks.** A minimal PSBT on Bitcoin testnet in Phase 1;
+PSBT as the air-gapped signing primitive (requirements 15 and 19); "uol sign
+--airgap produces a signed artefact that a second, online machine can check".
+
+**What this build does.** Two halves, in the language:
+
+- `psbt(node, from, tx)` (`معاملة_جزئية`) runs on the online machine, in
+  `mode read` and under `--read-only`, with no key. It reads the sender's UTXOs,
+  chooses inputs, pays `tx["to"]` and returns change to the sender, checks the
+  fee bounds of section 41 on an estimated size, and writes an unsigned PSBT
+  (BIP-174, version 0) with each input's witness UTXO and, when the node has
+  `-txindex`, the whole previous transaction.
+- `sign(key, chain, {"psbt": text})` runs on the offline machine, under
+  `--airgap`. It asks no node anything. It decodes the PSBT, refuses an input
+  whose previous transaction does not hash to its txid or disagrees with its
+  witness UTXO (`UOL-PSBT-003`), refuses any sighash type but `SIGHASH_ALL`
+  (`UOL-PSBT-007`), shows every output as an address with its amount and marks
+  the change, applies the fee bounds, signs the inputs that are this key's
+  (P2WPKH, through `uol-signer`), and, when every input is signed, finalises the
+  PSBT and extracts the raw transaction. A PSBT that another wallet built is
+  accepted: inputs that are not this key's stay as they were, and the PSBT comes
+  back partially signed. Unknown keys are kept, as BIP-174 asks.
+
+The proofs: the offline signature produces byte for byte the same transaction
+as a direct send of the same payment; on regtest, bitcoind decodes the PSBT,
+reports the right fee, finalises UOL's signature to the same hex and accepts it
+in `testmempoolaccept`; and UOL signs a PSBT that bitcoind built with
+`createpsbt` and `utxoupdatepsbt`, which bitcoind then finalises and accepts.
+
+**What it is not.**
+- P2WPKH inputs only. Taproot (BIP-86) is the next step; P2SH-wrapped, legacy
+  and multisig inputs are not signed.
+- PSBT version 2 (BIP-370) is not read yet.
+- No BIP-32 derivation paths are written into the PSBT, so a hardware wallet
+  cannot tell which of its keys to use; UOL's own signer matches inputs by
+  script.
+- When the PSBT carries only witness UTXOs, the amounts are asserted rather
+  than proven (BIP-143 signs the amount it is told, the reason hardware wallets
+  ask for the previous transaction). The result says so in `amounts_proven`.
+- The online machine does not yet broadcast, inside the language, a PSBT signed
+  elsewhere: `broadcast` still accepts only what this program signed. The raw
+  transaction can be sent with the node's own tools until a `broadcast` that
+  re-checks every signature against the PSBT's own outputs exists.
+
+## 47. Taproot: BIP-86 accounts, key-path spends signed by `uol-signer`
+
+**What the specification asks.** Bech32m (Taproot) addresses, and Taproot among
+the Bitcoin specifics (requirement 4); MuSig2 on Taproot later (requirement 11).
+
+**What this build does.** A derivation path whose purpose is 86' is a Taproot
+account (BIP-86): the key is tweaked with no script tree (BIP-341), and the
+address is bech32m, witness version 1. `uol-signer` does the tweak and the
+BIP-340 Schnorr signature with `k256`'s `schnorr` module, with fresh auxiliary
+randomness from the operating system for each signature. A direct send names
+the account with `"path": "m/86'/..."` in the transaction; a PSBT is signed with
+`{"psbt": ..., "path": "m/86'/..."}`. Taproot inputs sign `SIGHASH_DEFAULT`,
+which commits to every input's amount and script, so an offline signer of a
+Taproot PSBT is not exposed to the amount lie that section 46 describes.
+
+The proofs: the BIP-340 test vectors 0 and 1 and the BIP-86 vector (internal key,
+output key, address) in Rust and in the Python reference; byte-for-byte equality
+of keys and signatures between the two; on regtest, bitcoind derives the same
+address from `tr(internal key)`, accepts and mines a key-path spend, and
+finalises and accepts a Taproot PSBT that UOL signed.
+
+**What it is not.** Key path only: no script tree, no script-path spend, no
+MuSig2. A Taproot account and a segwit v0 account are different keys of the
+same mnemonic; a PSBT is signed by one of them per call.

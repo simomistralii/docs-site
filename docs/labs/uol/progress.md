@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/progress.md"
-commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
+source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/progress.md"
+commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,11 +17,11 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 20 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, and `--locale` explanations.
+Measured on 20 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, and Taproot (BIP-86).
 
 ## The answer
 
-About **35 to 40 %**: 35 % as the plain average of the 27 requirements, 37 % over
+About **35 to 40 %**: 38 % as the plain average of the 27 requirements, 40 % over
 the seven phases weighted by how much work each phase is. The core is strong
 (the language, the modes, the refusals, signed writes on three families of test
 networks); what is missing is the heavy part (native mobile and embedded targets,
@@ -33,9 +33,9 @@ hardening).
 | phase | weight | covered | what exists | what is missing |
 | --- | --- | --- | --- | --- |
 | 0. Specification | 5 % | 85 % | `phase0-spec.md`, `SPEC.md`, the EN/FR/AR keyword table, the security model | the corrections below; no PQC, ZK or threshold model |
-| 1. MVP | 15 % | 90 % | lexer, parser, AST, interpreter, identical AST in three languages, modes, declared entropy, five-chain demo, address validation | PSBT (a raw P2WPKH transaction is built instead); `--locale` explains each refusal group, not yet each message |
-| 2. Multi-chain and UI | 25 % | 30 % | logged fallback through rpc-mesh, EIP-1559, P2WPKH and Solana transfers proven on real nodes, each simulated before it is sent, with bounded fees | wallet UI and explorer generated from `.uol`, SPV, EIP-1186, a reorg on regtest |
-| 3. Verification | 15 % | 40 % | `certify`/`verify` (linear arithmetic), `--require-proof`, reproducible build and SBOM, the `@secret` rules | Z3/CVC5, TLA+, a real curvecheck call, dudect/ctgrind, constant-time crypto |
+| 1. MVP | 15 % | 95 % | lexer, parser, AST, interpreter, identical AST in three languages, modes, declared entropy, five-chain demo, address validation, PSBT (BIP-174) built online and signed offline | `--locale` explains each refusal group, not yet each message |
+| 2. Multi-chain and UI | 25 % | 30 % | logged fallback through rpc-mesh, EIP-1559, P2WPKH, Taproot and Solana transfers proven on real nodes, each simulated before it is sent, with bounded fees | wallet UI and explorer generated from `.uol`, SPV, EIP-1186, a reorg on regtest |
+| 3. Verification | 15 % | 45 % | `certify`/`verify` (linear arithmetic), `--require-proof`, reproducible build and SBOM, the `@secret` rules, secrets handled by `k256` and `ed25519-dalek` | Z3/CVC5, TLA+, a real curvecheck call, dudect/ctgrind, a key handle that keeps the key out of Python |
 | 4. Agents | 10 % | 15 % | `agent` + `spawn` in a sandbox, budgets, a run record | none of the seven crypto agents, `plan`/`act`/`memory` |
 | 5. Tooling | 10 % | 45 % | `fmt`, `dbg` (a trace), `pkg` (signed, local), `lsp`, Python and JS bindings | a package registry, a real debugger, a localised LSP, Go bindings |
 | 6. Hardening | 20 % | 5 % | the differential fuzz of the compiled targets | parser fuzzing, deep reorgs, PQC, threshold, an external audit, SLSA 3 |
@@ -46,8 +46,8 @@ hardening).
 | --- | --- | --- |
 | 1 | multilingual syntax | 75 % |
 | 2 | human and AI execution | 15 % |
-| 3 | crypto types and operators | 35 % |
-| 4 | native multi-chain | 55 % |
+| 3 | crypto types and operators | 40 % |
+| 4 | native multi-chain | 65 % |
 | 5 | direct-to-node | 80 % |
 | 6 | multi-target | 15 % |
 | 7 | formal verification and audit | 45 % |
@@ -56,17 +56,17 @@ hardening).
 | 10 | post-quantum | 0 % |
 | 11 | threshold and multisig | 0 % |
 | 12 | zero knowledge | 0 % |
-| 13 | constant time | 25 % |
+| 13 | constant time | 40 % |
 | 14 | entropy | 85 % |
-| 15 | hardware wallets, HSM | 10 % |
+| 15 | hardware wallets, HSM | 15 % |
 | 16 | light clients | 0 % |
 | 17 | contracts without an explorer | 5 % |
 | 18 | capabilities | 50 % |
-| 19 | air-gapped workflow | 25 % |
+| 19 | air-gapped workflow | 50 % |
 | 20 | audit log | 90 % |
 | 21 | supply chain | 50 % |
 | 22 | scam detection | 0 % |
-| 23 | bindings | 35 % |
+| 23 | bindings | 45 % |
 | 24 | async, streaming, errors | 15 % |
 | 25 | execution modes | 100 % |
 | 26 | recovery and rotation | 30 % |
@@ -75,8 +75,10 @@ hardening).
 ## What the specification itself needs corrected
 
 Building against the specification surfaced places where it is wrong or cannot
-be built as written. Each is a proposed amendment, to be decided through the RFC
-process in [`changes.md`](changes.md); none is applied to the language yet.
+be built as written. The owner approved these corrections on 20 December 2026;
+they are applied in [`spec-v1.1.md`](spec-v1.1.md), with the order of work that
+follows from them. The licence (Apache-2.0 and MIT in the specification, MIT in
+this repository) is still the owner's to decide.
 
 **Technically wrong**
 
@@ -92,7 +94,7 @@ process in [`changes.md`](changes.md); none is applied to the language yet.
   them) or from recompiling verified source.
 - EIP-4844 blobs rest on the KZG ceremony, which is a trusted setup; that
   contradicts "no hidden trusted setup" unless it is stated.
-- `rooted` is Solana's word; Bitcoin finality is probabilistic. Proposed:
+- `rooted` is Solana's word; Bitcoin finality is probabilistic. In v1.1:
   `Finality = pending | confirmed(n) | safe | finalized`.
 - MuSig2 (BIP-327) and FROST (RFC 9591) are Schnorr schemes; EVM chains need a
   contract multisig or threshold ECDSA. Shamir sharing (SLIP-39) reassembles a
@@ -116,7 +118,7 @@ process in [`changes.md`](changes.md); none is applied to the language yet.
 - The multilingual example `signer(tx)` / `diffuser(tx)` passes no key and no
   node, against `sign(key, tx)` and `broadcast(node, tx)` in section 3.
 - "Static linking" of the labs, which are Python, alongside a Rust host and a
-  required FFI to k256, ed25519-dalek, bitcoin and solana-sdk. Proposed: the labs
+  required FFI to k256, ed25519-dalek, bitcoin and solana-sdk. In v1.1: the labs
   are test oracles and references; production crypto comes from audited crates.
 - Dotted constructors (`Node.rpc`, `EntropySource.hardware()`,
   `Wallet.from_mnemonic`) against the grammar, which has no method calls
@@ -125,19 +127,19 @@ process in [`changes.md`](changes.md); none is applied to the language yet.
   mnemonic inside `secure` until it gained `watch(address, nodes)` as a read
   (deviations section 42). Both forms now exist.
 - Constant time "by construction" cannot hold on JIT targets (JavaScript, JVM).
-  Proposed: constant time inside the native crypto primitives, and `@secret`
+  In v1.1: constant time inside the native crypto primitives, and `@secret`
   values usable only through them.
 
 **Not realistic, or unsafe, as written**
 
 - "Any human language": each language needs its own keyword table and adds
   collisions; Arabic attaches the conjunction و to the next word, and وقّع
-  (sign) starts with the same letter. Proposed: a closed set (EN, FR, AR),
+  (sign) starts with the same letter. In v1.1: a closed set (EN, FR, AR),
   extended by RFC.
 - LLM, vision, audio and video primitives "without an external library" need a
-  model runtime, and a hosted model breaks "no third-party API". Proposed: a
+  model runtime, and a hosted model breaks "no third-party API". In v1.1: a
   local model declared like a node.
-- Agents in `sign` mode. Proposed: agents limited to `read` and `audit`; any
+- Agents in `sign` mode. In v1.1: agents limited to `read` and `audit`; any
   signature needs a human confirmation outside the agent.
 - Generated hardware-wallet firmware. Ledger and Trezor run only their own
   signed apps; the host speaks their protocol (APDU over HID, WebUSB).
