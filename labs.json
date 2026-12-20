@@ -187,7 +187,7 @@
     },
     {
       "repo": "orchestra-lab",
-      "commit": "e5cf1024cf76c93e6eaf483c138157c006a56952",
+      "commit": "283c0c82065927bbc7dffd478ee107178c4a1f35",
       "group": "infra",
       "tagline": "Every node and every lab, with one command.",
       "accent": "#fb923c",
