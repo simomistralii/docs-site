@@ -1,11 +1,11 @@
 ---
 title: "Spécification UOL v1.1 : la spécification d'origine, corrigée"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/fr/spec-v1.1.md"
-commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
+source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/fr/spec-v1.1.md"
+commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Spécification UOL v1.1 : la spécification d'origine, corrigée
 
 La version 1.0 est la spécification d'origine du propriétaire du projet (en
@@ -77,7 +77,7 @@ déclaré comme un nœud**, et c'est un module ultérieur.
 
 **§3 Types et opérateurs.** `Finality` devient
 `pending | confirmed(n) | safe | finalized` (`rooted` n'est que le mot de
-Solana). `sign(clé, tx)` et `broadcast(nœud, tx)` sont les formes canoniques ;
+Solana). *Fait* sous le nom `finality_detail`, à côté de l'ancien champ. `sign(clé, tx)` et `broadcast(nœud, tx)` sont les formes canoniques ;
 les constructeurs pointés (`Node.rpc`, `Wallet.from_mnemonic`) n'en sont que du
 sucre (issue #6).
 
