@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/guide.md"
-commit: "28129928bc41cd4215aaa4d53e22ab32ffae99f5"
+source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/guide.md"
+commit: "13f580532c7c9f730892474c29c64639854866b1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/28129928bc41cd4215aaa4d53e22ab32ffae99f5"><code>2812992</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -53,7 +53,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`docs/SPEC.md`](https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/docs/SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/ROADMAP.md).
 
 ## Chains
 
@@ -63,7 +63,7 @@ all of them. Writes are proven for three families only (Ethereum on anvil,
 Bitcoin on regtest, Solana on a local validator); every other chain refuses a
 write with `UOL-CHAIN-002` and says which chains are proven. The per-chain
 table, including what was actually run, is in
-[`docs/deviations.md`](https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/docs/deviations.md) section 19.
+[`deviations.md`](deviations.md) section 19.
 
 ## Build and run
 

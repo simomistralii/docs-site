@@ -1,11 +1,11 @@
 ---
 title: "What runs what, and what proves it"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/PROVENANCE.md"
-commit: "28129928bc41cd4215aaa4d53e22ab32ffae99f5"
+source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/PROVENANCE.md"
+commit: "13f580532c7c9f730892474c29c64639854866b1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/28129928bc41cd4215aaa4d53e22ab32ffae99f5/docs/PROVENANCE.md"><code>simomistralii/uol/docs/PROVENANCE.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/28129928bc41cd4215aaa4d53e22ab32ffae99f5"><code>2812992</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/PROVENANCE.md"><code>simomistralii/uol/docs/PROVENANCE.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
 # What runs what, and what proves it
 
 Two tables. The first says, for every chain UOL accepts, who decides what that
@@ -73,7 +73,7 @@ Notes:
 
 | component | role | pinned at | license |
 | --- | --- | --- | --- |
-| `rpc-mesh` | node transport: fallback, rotation, health, circuit breaker, quorum, safe send | `20583d264b7b5fe32d250f83d67ae63b7eb9341e` | MIT |
+| `rpc-mesh` | node transport: fallback, rotation, health, circuit breaker, quorum, safe send; and `from_registrylab`, the adapter that reads registry-lab's data | `0d33a55ef0d871eac98d6b9ab6de78e82b114f22` | MIT |
 | `registry-lab` | chain identity: genesis hashes, chain IDs, network names, each with a pinned citation | `18df3e9e` | MIT |
 | `indexer-lab` | history reads: address history and coverage from a local index, for the EVM chains, the Bitcoin family and Solana | `ecd789c33b032fc768613e7c9c405c04be936ec6` | MIT |
 
