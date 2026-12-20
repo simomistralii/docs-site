@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/refusals.md"
-commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
+source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/refusals.md"
+commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-176 codes in 30 groups.
+180 codes in 32 groups.
 
 ## ADDR
 
@@ -274,6 +274,13 @@ raises, both fail the build.
 | `UOL-PSBT-007` | input %d asks for sighash type %d; UOL signs %s only | `sidecar/uol_psbt.py` |
 | `UOL-PSBT-008` | the psbt field given to sign must be the PSBT's base64 text | `crates/uol-core/src/interp.rs` |
 
+## REORG
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-REORG-001` | _(message assembled at run time)_ | `sidecar/uol_chainstate.py` |
+| `UOL-REORG-002` | reorg needs a record returned by tip(node) | `crates/uol-core/src/interp.rs` |
+
 ## RPC
 
 | code | message | raised in |
@@ -311,9 +318,16 @@ raises, both fail the build.
 | `UOL-RUN-010` | cannot convert a {} to Int | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-011` | raw_rpc's third argument must be a list of parameters, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-012` | history's third argument must be a limit, got a {} | `crates/uol-core/src/interp.rs` |
-| `UOL-RUN-013` | division by zero | `crates/uol-core/src/interp.rs` |
+| `UOL-RUN-013` | lookalike's second argument must be a list of addresses, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-014` | operator {:?} does not apply to {} and {} | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-RUN-020` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_c.rs` |
+
+## SCAM
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-SCAM-001` | {} is not in the known addresses, and it resembles {} (same first {} and last {} characters, {} edits apart) | `crates/uol-core/src/interp.rs` |
+| `UOL-SCAM-002` | inspect reads EVM contract code, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
 
 ## SEC
 
