@@ -1,11 +1,11 @@
 ---
 title: "Notes on the solver families"
 lab: "np-lab"
-source: "https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/docs/algorithms.md"
-commit: "846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"
+source: "https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/docs/algorithms.md"
+commit: "2ad434826e76e89e0cbbe29c4c0be51d3c68236e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/docs/algorithms.md"><code>simomistralii/np-lab/docs/algorithms.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"><code>846922b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/docs/algorithms.md"><code>simomistralii/np-lab/docs/algorithms.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e"><code>2ad4348</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Notes on the solver families
 
 Short orientation for each problem in np-lab: what the algorithms are, and

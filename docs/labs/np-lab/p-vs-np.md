@@ -1,11 +1,11 @@
 ---
 title: "P vs NP, precisely"
 lab: "np-lab"
-source: "https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/docs/p-vs-np.md"
-commit: "846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"
+source: "https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/docs/p-vs-np.md"
+commit: "2ad434826e76e89e0cbbe29c4c0be51d3c68236e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/docs/p-vs-np.md"><code>simomistralii/np-lab/docs/p-vs-np.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"><code>846922b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/docs/p-vs-np.md"><code>simomistralii/np-lab/docs/p-vs-np.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e"><code>2ad4348</code></a>. This page is a copy: the repository is the source of truth.</div>
 # P vs NP, precisely
 
 This page is the short, careful version. np-lab is a laboratory for this
@@ -70,3 +70,18 @@ can watch a reduction preserve the answer on real instances.
 
 Until someone does one of those, the honest label on this repo stays:
 **np-lab does not solve P vs NP.**
+
+## Attacking it anyway
+
+Three pages carry on from here:
+
+- [research.md](research.md): the bench. Hard instance families with known
+  answers, a claim checker that runs a candidate algorithm over them and fits
+  its growth, exact circuit complexity, and checked resolution proofs.
+- [barriers.md](barriers.md): relativization, natural proofs and algebrization,
+  what each one rules out, and what escaping it would take.
+- [known-results.md](known-results.md): what is settled, what is partial
+  progress, and where each result stops.
+
+The statement itself is written down in Lean 4 in [`formal/`](https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/formal), with
+the provable part proved and the open part labelled as open.

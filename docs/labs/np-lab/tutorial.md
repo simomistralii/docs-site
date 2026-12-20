@@ -1,18 +1,18 @@
 ---
 title: "np-lab in twenty minutes"
 lab: "np-lab"
-source: "https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/docs/tutorial.md"
-commit: "846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"
+source: "https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/docs/tutorial.md"
+commit: "2ad434826e76e89e0cbbe29c4c0be51d3c68236e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/docs/tutorial.md"><code>simomistralii/np-lab/docs/tutorial.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"><code>846922b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/docs/tutorial.md"><code>simomistralii/np-lab/docs/tutorial.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e"><code>2ad4348</code></a>. This page is a copy: the repository is the source of truth.</div>
 # np-lab in twenty minutes
 
 A walkthrough of np-lab 0.8.0 for someone who writes Python and has not used a SAT solver before. In twenty minutes you will build a small instance, solve it two ways, load the two file formats the field uses, and read the project's benchmark table.
 
 Every command and every output below is real: the commands were run in a fresh virtual environment with `np-hard-lab` installed from PyPI, and the outputs are what they printed. The timings come from one machine, so expect different numbers on yours, in the same order of magnitude.
 
-There is a notebook version of this walkthrough at [examples/tutorial.ipynb](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/examples/tutorial.ipynb), with the same steps and the outputs saved, if you would rather read it in a browser or run it cell by cell.
+There is a notebook version of this walkthrough at [examples/tutorial.ipynb](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/examples/tutorial.ipynb), with the same steps and the outputs saved, if you would rather read it in a browser or run it cell by cell.
 
 ## Install and check
 
@@ -332,4 +332,4 @@ The published table in [docs/benchmarks.md](benchmarks.md) runs the same harness
 
 - **The benchmarks page**: [docs/benchmarks.md](benchmarks.md) has the full table, what it says about pure-Python solvers against compiled ones, and how to regenerate it on your own machine.
 - **Something to work on**: the [good first issues](https://github.com/simomistralii/np-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are small and self-contained.
-- **Contributing**: [CONTRIBUTING.md](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/CONTRIBUTING.md) covers the development setup, the test suite and what a good pull request looks like. If you are not sure where to start, open an issue and ask.
+- **Contributing**: [CONTRIBUTING.md](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/CONTRIBUTING.md) covers the development setup, the test suite and what a good pull request looks like. If you are not sure where to start, open an issue and ask.
