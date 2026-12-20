@@ -11,7 +11,7 @@ Every lab, grouped the way the [overview](../overview.md) groups them. The commi
 
 | Lab | What it is | Install | Pinned commit |
 | --- | --- | --- | --- |
-| [np-lab](np-lab/index.md) | Ten NP-hard problems, solvers, reductions and benchmarks | `pip install np-hard-lab` | [`846922b`](https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a) |
+| [np-lab](np-lab/index.md) | A P vs NP research bench (hard instances, a claim checker, circuit complexity, checked proofs, Lean) on top of solvers for ten NP-hard problems | `pip install np-hard-lab` | [`2ad4348`](https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e) |
 | [pcc-lab](pcc-lab/index.md) | A tiny language whose verifier writes certificates a small checker re-checks | `pip install pcc-lab` | [`3d651db`](https://github.com/simomistralii/pcc-lab/tree/3d651dbbf315cc17f163595169c1de77090aeead) |
 
 ## Elliptic curves

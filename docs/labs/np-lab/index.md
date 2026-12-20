@@ -1,28 +1,30 @@
 ---
 title: "np-lab"
 lab: "np-lab"
-source: "https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/README.md"
-commit: "846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"
+source: "https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/README.md"
+commit: "2ad434826e76e89e0cbbe29c4c0be51d3c68236e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/README.md"><code>simomistralii/np-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a"><code>846922b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/README.md"><code>simomistralii/np-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e"><code>2ad4348</code></a>. This page is a copy: the repository is the source of truth.</div>
 <div align="center" markdown="1">
 
-<img src="assets/hero.svg" alt="np-lab: tested solvers, reductions and honest benchmarks for NP-hard problems" width="100%">
+<img src="assets/hero.svg" alt="np-lab: a workbench for attacking P vs NP, with tested solvers, hard instances and checked proofs" width="100%">
 
 [![tests](https://img.shields.io/github/actions/workflow/status/simomistralii/np-lab/ci.yml?branch=main&style=for-the-badge&label=tests&labelColor=0b1030&logo=githubactions&logoColor=5ef2ff)](https://github.com/simomistralii/np-lab/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/np-hard-lab?style=for-the-badge&labelColor=0b1030&color=8b7bff&logo=pypi&logoColor=white)](https://pypi.org/project/np-hard-lab/)
 [![Python](https://img.shields.io/pypi/pyversions/np-hard-lab?style=for-the-badge&labelColor=0b1030&color=5ef2ff&logo=python&logoColor=white)](https://pypi.org/project/np-hard-lab/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff5ec8?style=for-the-badge&labelColor=0b1030)](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff5ec8?style=for-the-badge&labelColor=0b1030)](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/LICENSE)
 <br>
 [![Ruff](https://img.shields.io/badge/lint-ruff-8b7bff?style=for-the-badge&labelColor=0b1030&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
 [![mypy](https://img.shields.io/badge/types-mypy-5ef2ff?style=for-the-badge&labelColor=0b1030)](https://mypy-lang.org/)
 [![P vs NP](https://img.shields.io/badge/P%20vs%20NP-still%20open-ff5ec8?style=for-the-badge&labelColor=0b1030)](p-vs-np.md)
+[![Lean 4](https://img.shields.io/badge/stated%20in-Lean%204-5ef2ff?style=for-the-badge&labelColor=0b1030)](https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/formal)
 
-**Watch brute force hit the exponential wall, then see how far smarter algorithms push it back.**<br>
-Ten NP-hard problems, an exact solver for every one, heuristics where a heuristic is the honest choice, reductions between them, and benchmarks that say what backs every answer.
+**A workbench for attacking P vs NP, and for refuting the attacks that do not work.**<br>
+Ten NP-hard problems with exact solvers and honest benchmarks, plus a research bench: hard instances with known answers, a claim checker that breaks a candidate algorithm and says where, exact circuit complexity, checked resolution proofs, the three barriers as a checklist, and the statement itself in Lean 4.
 
 [Quick start](#-quick-start) ·
+[Research bench](#-the-research-bench) ·
 [Why np-lab](#-why-np-lab) ·
 [How it fits together](#-how-it-fits-together) ·
 [Solvers](#-problems-and-solvers) ·
@@ -33,7 +35,7 @@ Ten NP-hard problems, an exact solver for every one, heuristics where a heuristi
 </div>
 
 > [!IMPORTANT]
-> **np-lab does not solve P vs NP.** It is an open problem (Clay Millennium Prize, 1 million USD). This repo shows *why* it is hard, with code you can run. [IMPACT.md](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/IMPACT.md) records what the project has measured so far, including what it has not achieved.
+> **np-lab does not solve P vs NP, and nothing in it claims to.** It is open (Clay Millennium Prize, 1 million USD). What np-lab is for: running the experiments a serious attempt has to survive, computing the quantities a proof would have to bound, and refuting a wrong claim in seconds instead of months. [IMPACT.md](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/IMPACT.md) records what the project has measured, including what it has not achieved.
 
 ## ⚡ Quick start
 
@@ -68,6 +70,50 @@ From Python. The Python examples below are run by the test suite (`tests/test_re
 
 New here? [docs/tutorial.md](tutorial.md) is a twenty-minute walkthrough: one instance, two solvers, the two interchange formats and the benchmark table, with every command and its real output. The [API reference](api.md) lists the public signatures and runnable examples.
 
+## 🔬 The research bench
+
+`nplab.research` is the part aimed at the problem itself rather than at explaining it. Four tools, each answering a different question about a claim.
+
+```console
+$ nplab research attack --solver cdcl --family pigeonhole --max-size 7 --seeds 1
+candidate: cdcl
+verdict: exponential
+
+  pigeonhole     sizes 2-7       exponential
+                  work ~ 2^(2.277 n) in steps
+
+Every answer checked out. That is not a proof of anything: the families
+are finite, and a fit over a handful of sizes cannot tell n^20 from 2^n.
+See docs/barriers.md for what a real proof would have to do.
+```
+
+Work is counted in the solver's own decisions and conflicts, not in seconds, so that run repeats exactly on any machine.
+
+**1. Hard instances whose answers are known.** Seven families, deterministic in their seed. Four have answers that follow from the construction, so a wrong answer is caught without trusting any solver: `planted-3sat` (satisfiable by construction), `pigeonhole` (exponential for resolution, Haken 1985), `tseitin` (exponential for resolution, Urquhart 1987, but easy for Gaussian elimination), `ordering` (polynomial proofs, wide ones), `factoring` (satisfiable exactly when N has a non-trivial factorisation). `random-3sat` at the threshold ratio is there because it is hard for everything, and `random-2sat` is the control that any honest algorithm has to look polynomial on.
+
+**2. A claim checker.** Give `attack` a function from a CNF to a model or `None`. Every claimed model is evaluated against the formula, every answer is held against the family's known answer, every UNSAT on an unknown instance is cross-checked against complete CDCL, and the work at each size is fitted against both growth models. The report names the smallest instance that broke the claim and the one-line command to reproduce it.
+
+**3. The quantities a proof would have to bound.** Exact circuit complexity of small functions, computed by asking a SAT solver for size 0, 1, 2, ... in turn, so every "no" is an UNSAT verdict rather than a guess, and cross-checked against an independent search. Resolution refutations that are checked step by step, searched by width, or built from a DPLL tree.
+
+```console
+$ nplab research minimize --function majority --n 3
+function: majority on 3 inputs (truth table 0xe8)
+exact circuit complexity over the full binary basis: 4 gates
+  gate 3: nor(node 0, node 2)
+  gate 4: op1101(node 1, node 3)
+  gate 5: nand(node 0, node 2)
+  gate 6: nand(node 4, node 5)
+counting says some 3-input function needs at least 2 gates
+```
+
+That one line is the whole problem in miniature: counting shows almost every function needs about 2^n / n gates, and the best lower bound known for an explicit function in NP is about 3.1n (Li and Yang, 2022).
+
+**4. The barriers, as a checklist.** `nplab research barriers` asks the questions a proof sketch has to answer about relativization (Baker, Gill and Solovay 1975), natural proofs (Razborov and Rudich 1994) and algebrization (Aaronson and Wigderson 2008), plus the errors that sink most attempts before the barriers do. `review()` takes the answers and says what the sketch is still behind.
+
+**And the statement itself, in Lean 4.** [`formal/`](https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/formal) defines P, NP, NP-hardness and NP-completeness over an explicit machine model, with no dependencies, and proves the provable part: P is contained in NP, the two answers are exclusive, and one polynomial-time algorithm for an NP-complete language collapses the classes. Cook-Levin, `PEqNP` and `PNeNP` are stated and not proved. `lake build` takes seconds and runs in CI.
+
+[docs/research.md](research.md) is the full tour; [docs/barriers.md](barriers.md) explains each barrier; [docs/known-results.md](known-results.md) maps what is actually known, with dates.
+
 ## 🧭 Why np-lab
 
 |  |  |
@@ -77,6 +123,7 @@ New here? [docs/tutorial.md](tutorial.md) is a twenty-minute walkthrough: one in
 | 🔁 **Reductions you can run** | Vertex cover ↔ independent set and 3-SAT → independent set, with tests that the answer is preserved. |
 | 🔌 **Real formats, real rivals** | Reads and writes DIMACS CNF and TSPLIB, and times its own solvers next to MiniSat, Glucose and OR-tools CP-SAT through one interface. |
 | 🧩 **Bring your own solver** | Register a solver in a few lines, or ship an `nplab.solvers` entry point, and it joins the same table on the same instances. |
+| 🔬 **A bench, not just a demo** | Hard families with known answers, a claim checker that refutes a candidate and hands back the instance, exact circuit complexity, checked resolution proofs, the barriers as a checklist, and P vs NP stated in Lean. |
 | 🤖 **Learned heuristics, honestly scored** | Two small numpy models (SAT solver selection, TSP edge scoring) compared against classical baselines on held-out instances, with the results reported as they came out. |
 
 ## 🛰️ How it fits together
@@ -98,6 +145,13 @@ flowchart LR
         S4["Adapters<br/>PySAT · OR-tools CP-SAT"]
         S5["Your plugin<br/>nplab.solvers entry point"]
     end
+    subgraph RB["Research bench"]
+        direction TB
+        R1["Hard families<br/>pigeonhole · tseitin · ordering · factoring · planted"]
+        R2["Claim checker<br/>answers verified · growth fitted"]
+        R3["Lower-bound experiments<br/>exact circuit size · checked resolution proofs"]
+        R4["Barrier checklist<br/>relativization · natural proofs · algebrization"]
+    end
     subgraph EV["Evidence"]
         direction TB
         E1["witness verified"]
@@ -111,6 +165,9 @@ flowchart LR
         O3["CLI text and --json"]
     end
     IN --> SOLVE --> EV --> OUT
+    IN --> RB
+    SOLVE --> RB
+    RB --> OUT
 ```
 
 ## 🧮 Problems and solvers
@@ -335,11 +392,13 @@ Each result includes `problem`, `status`, `solver`, `answer`, `objective` and `e
 - **"An approximation solves the problem."** The vertex cover 2-approximation never returns the wrong kind of answer, but it is not exact; a 2x answer is not the optimum.
 - **"NP-hard means unsolvable."** It means no known polynomial algorithm. Small and structured instances solve fine, as this repo shows.
 - **"AI changes complexity classes."** A learned model that picks a solver or ranks edges is a heuristic. It does not change what is computable or any worst-case bound.
+- **"My algorithm passed every test, so P = NP."** Run it through `nplab research attack`. A clean run rules out the usual errors and proves nothing: the families are finite, and no fit over a handful of sizes can tell n^20 from 2^n.
+- **"A proof just needs to be clever enough."** It needs to escape relativization, natural proofs and algebrization at once. One known argument does. See [docs/barriers.md](barriers.md).
 - **"WalkSAT proving UNSAT."** It cannot. `None` from `walksat` means "found nothing in the flip budget", never "unsatisfiable".
 
 </details>
 
-More depth: [docs/p-vs-np.md](p-vs-np.md), [docs/algorithms.md](algorithms.md).
+More depth: [docs/p-vs-np.md](p-vs-np.md), [docs/algorithms.md](algorithms.md), [docs/known-results.md](known-results.md). Attacking it: [docs/research.md](research.md), [docs/barriers.md](barriers.md).
 
 ## ✅ Tests, verification and benchmarks
 
@@ -354,11 +413,13 @@ python benchmarks/families_benchmark.py   # structured SAT families, cross-check
 python benchmarks/verify.py    # backtest: exact solvers agree, solutions are valid, heuristics stay in bounds
 python benchmarks/ai_benchmark.py   # learned components vs classical baselines (add --quick for a fast run)
 python benchmarks/bench.py     # regenerates docs/benchmarks.md: instances, solvers, times, proofs (--quick for a few seconds)
+python benchmarks/research_benchmark.py   # the research bench: known answers, claim checking, circuit complexity, checked proofs
+cd formal && lake build        # the Lean statement of P and NP
 ```
 
 `benchmarks/verify.py` runs every solver on hundreds of random instances and fails if exact solvers disagree, a returned solution is invalid, a heuristic beats the true optimum, a proven approximation bound (2x for vertex cover, 1/2 for knapsack greedy, ln(n)+1 for set cover greedy) is broken, or the 3-SAT to independent set reduction changes the answer. On 100 instances per problem, nearest neighbor averages about 6% above optimal on small random TSP, and 2-opt about 0.1%. These are small instances, so treat them as sanity checks, not a study.
 
-CI runs lint, types, tests with coverage (the summary is written to the 3.12 job's page and shows on the workflow run), the backtest, the benchmarks and a package build on Python 3.10 to 3.14, plus a separate job on 3.12 that installs the optional adapters and runs their tests.
+CI runs lint, types, tests with coverage (the summary is written to the 3.12 job's page and shows on the workflow run), the backtest, the benchmarks and a package build on Python 3.10 to 3.14, plus a job on 3.12 that installs the optional adapters and runs their tests, and a job that builds the Lean development and fails if anything in it is proved by `sorry`.
 
 ## 📚 Documentation map
 
@@ -368,17 +429,21 @@ CI runs lint, types, tests with coverage (the summary is written to the 3.12 job
 | [docs/api.md](api.md) | look up a public function and its signature |
 | [docs/algorithms.md](algorithms.md) | understand how each solver works |
 | [docs/p-vs-np.md](p-vs-np.md) | get the theory behind the code |
+| [docs/research.md](research.md) | attack the problem: hard instances, claim checking, lower-bound experiments |
+| [docs/barriers.md](barriers.md) | learn why most proof attempts are refutable without being read |
+| [docs/known-results.md](known-results.md) | see what is settled, what is partial, and where each result stops |
+| [formal/](https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/formal) | read P and NP written down in Lean 4 |
 | [docs/reductions.md](reductions.md) | follow each reduction step by step |
 | [docs/interop.md](interop.md) | move instances in and out with DIMACS and TSPLIB |
 | [docs/benchmarks.md](benchmarks.md) | see the full comparison table |
 | [docs/plugins.md](plugins.md) | add your own solver to the comparison |
-| [examples/](https://github.com/simomistralii/np-lab/tree/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/examples) | run scripts and notebooks (`01_sat_tour.py` to `04_interop.py`, `tour.ipynb`, `tutorial.ipynb`); the tests run all of them |
-| [IMPACT.md](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/IMPACT.md) | see what the project has measured, and what it has not achieved |
-| [CHANGELOG.md](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/CHANGELOG.md) | see what changed in each release |
+| [examples/](https://github.com/simomistralii/np-lab/tree/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/examples) | run scripts and notebooks (`01_sat_tour.py` to `04_interop.py`, `tour.ipynb`, `tutorial.ipynb`); the tests run all of them |
+| [IMPACT.md](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/IMPACT.md) | see what the project has measured, and what it has not achieved |
+| [CHANGELOG.md](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/CHANGELOG.md) | see what changed in each release |
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. [CONTRIBUTING.md](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/CONTRIBUTING.md) lists the checks CI runs, how to report a bug and how to propose a change; [CODE_OF_CONDUCT.md](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/CODE_OF_CONDUCT.md) applies to every space this project uses. Open issues labelled `good first issue` are scoped for a first contribution.
+Issues and pull requests are welcome. [CONTRIBUTING.md](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/CONTRIBUTING.md) lists the checks CI runs, how to report a bug and how to propose a change; [CODE_OF_CONDUCT.md](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/CODE_OF_CONDUCT.md) applies to every space this project uses. Open issues labelled `good first issue` are scoped for a first contribution.
 
 ```bash
 pip install -e ".[dev]"
@@ -388,4 +453,4 @@ python -m build && twine check dist/*   # packaging check; published on PyPI as 
 
 ## 📎 Cite and license
 
-If you use np-lab in teaching, research or a benchmark, GitHub's **Cite this repository** button reads [CITATION.cff](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/CITATION.cff). MIT licensed, see [LICENSE](https://github.com/simomistralii/np-lab/blob/846922ba3e3d0ac672cbdb5999a783aa15cdcc2a/LICENSE).
+If you use np-lab in teaching, research or a benchmark, GitHub's **Cite this repository** button reads [CITATION.cff](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/CITATION.cff). MIT licensed, see [LICENSE](https://github.com/simomistralii/np-lab/blob/2ad434826e76e89e0cbbe29c4c0be51d3c68236e/LICENSE).

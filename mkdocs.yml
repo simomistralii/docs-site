@@ -110,11 +110,14 @@ nav:
               - labs/np-lab/index.md
               - labs/np-lab/algorithms.md
               - labs/np-lab/api.md
+              - labs/np-lab/barriers.md
               - labs/np-lab/benchmarks.md
               - labs/np-lab/interop.md
+              - labs/np-lab/known-results.md
               - labs/np-lab/p-vs-np.md
               - labs/np-lab/plugins.md
               - labs/np-lab/reductions.md
+              - labs/np-lab/research.md
               - labs/np-lab/tutorial.md
           - pcc-lab:
               - labs/pcc-lab/index.md

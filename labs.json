@@ -26,11 +26,11 @@
   "labs": [
     {
       "repo": "np-lab",
-      "commit": "846922ba3e3d0ac672cbdb5999a783aa15cdcc2a",
+      "commit": "2ad434826e76e89e0cbbe29c4c0be51d3c68236e",
       "group": "complexity",
-      "tagline": "Where brute force hits the exponential wall.",
+      "tagline": "A workbench for attacking P vs NP.",
       "accent": "#5ef2ff",
-      "summary": "Ten NP-hard problems, solvers, reductions and benchmarks",
+      "summary": "A P vs NP research bench (hard instances, a claim checker, circuit complexity, checked proofs, Lean) on top of solvers for ten NP-hard problems",
       "install": "pip install np-hard-lab",
       "install_note": "",
       "links": []
@@ -50,7 +50,7 @@
       "repo": "ecdlp-lab",
       "commit": "53aa5e0b5b656dfbb672978fe0d10ac480e10b30",
       "group": "curves",
-      "tagline": "Q = k\u00b7P: easy one way, 2^128 the other.",
+      "tagline": "Q = k·P: easy one way, 2^128 the other.",
       "accent": "#ff5ec8",
       "summary": "Elliptic curve scalar multiplication, and the measured cost of reversing it",
       "install": "pip install ecdlp-lab",

@@ -20,7 +20,7 @@ Every lab page on this site is a copy of that lab's own README and docs, taken f
 <!-- labs:start -->
 <h3 class="ss-group">Complexity and proof</h3>
 <div class="ss-cards">
-<a class="ss-card" href="labs/np-lab/index.html" style="--lab: #5ef2ff"><span class="ss-card__name">np-lab</span><span class="ss-card__tag">Where brute force hits the exponential wall.</span><span class="ss-card__sum">Ten NP-hard problems, solvers, reductions and benchmarks</span></a>
+<a class="ss-card" href="labs/np-lab/index.html" style="--lab: #5ef2ff"><span class="ss-card__name">np-lab</span><span class="ss-card__tag">A workbench for attacking P vs NP.</span><span class="ss-card__sum">A P vs NP research bench (hard instances, a claim checker, circuit complexity, checked proofs, Lean) on top of solvers for ten NP-hard problems</span></a>
 <a class="ss-card" href="labs/pcc-lab/index.html" style="--lab: #8b7bff"><span class="ss-card__name">pcc-lab</span><span class="ss-card__tag">Proof-carrying code in miniature.</span><span class="ss-card__sum">A tiny language whose verifier writes certificates a small checker re-checks</span></a>
 </div>
 <h3 class="ss-group">Elliptic curves</h3>
