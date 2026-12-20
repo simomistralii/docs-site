@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/phase0-spec.md"
-commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
+source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/phase0-spec.md"
+commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -144,6 +144,7 @@ Builtin names are localized by the same mechanism:
 | SIGN | sign | signer | وقّع |
 | BROADCAST | broadcast | diffuser | بثّ |
 | WATCH | watch | surveiller | راقب |
+| QUORUM | quorum | quorum | إجماع |
 | AUDIT | audit | auditer | دقّق |
 | MNEMONIC | mnemonic | mnémonique | عبارة |
 | ADDRESS | address | adresse | عنوان |

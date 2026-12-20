@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/guide.md"
-commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
+source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/guide.md"
+commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -27,8 +27,9 @@ arriving as `Kw("NODE")`.
   is refused at check time. A node is something you run.
 - `UOL-SEC-002`: `broadcast` refuses a value that was not signed locally by
   `sign(...)` in this same program.
-- `UOL-SEC-003`: `mnemonic`, `sign` and `watch` are refused outside a
-  `secure { ... }` block.
+- `UOL-SEC-003`: `mnemonic`, `sign` and `watch` with a mnemonic are refused
+  outside a `secure { ... }` block. `watch` with an address is a read and needs
+  none.
 
 ```
 $ uol run examples/refused/third-party-endpoint.uol
@@ -53,7 +54,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/ROADMAP.md).
 
 ## Chains
 
@@ -162,7 +163,7 @@ Variables with optional type annotations, `if`/`then`/`else`, `while`, `for ...
 in`, functions with `return`, lists, maps, string concatenation, comparison and
 boolean operators, `assert`, and `secure { ... }` blocks.
 
-Builtins: `mnemonic`, `derive`, `sign`, `broadcast`, `balance`, `watch`,
+Builtins: `mnemonic`, `derive`, `sign`, `broadcast`, `balance`, `watch`, `quorum`,
 `audit`, `address`, `len`, `str`, `int`, `range`, `keys`, `type`.
 
 A node may declare what a program is allowed to ask it, and a run may be

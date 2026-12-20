@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/refusals.md"
-commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
+source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/refusals.md"
+commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-157 codes in 27 groups.
+165 codes in 29 groups.
 
 ## ADDR
 
@@ -128,6 +128,15 @@ raises, both fail the build.
 | `UOL-ENTROPY-001` | this program generates key material without declaring an entropy source | `crates/uol-core/src/interp.rs` |
 | `UOL-ENTROPY-002` | deterministic entropy must be marked @test-only | `crates/uol-core/src/sema.rs` |
 | `UOL-ENTROPY-003` | unknown entropy source {:?} | `crates/uol-core/src/sema.rs` |
+
+## FEE
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-FEE-001` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
+| `UOL-FEE-002` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
+| `UOL-FEE-003` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
+| `UOL-FEE-004` | _(message assembled at run time)_ | `sidecar/uol_tx.py` |
 
 ## FMT
 
@@ -266,8 +275,9 @@ raises, both fail the build.
 | `UOL-RPC-014` | registry-lab is not available in this build | `sidecar/uol_mesh.py` |
 | `UOL-RPC-020` | {:?} is not in node {:?}'s allowlist | `crates/uol-core/src/interp.rs` |
 | `UOL-RPC-021` | {:?} is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
-| `UOL-RPC-022` | key material is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
-| `UOL-RPC-023` | agent {:?} is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
+| `UOL-RPC-022` | watch with a mnemonic is not a read, and this run is --read-only | `crates/uol-core/src/interp.rs` |
+| `UOL-RPC-023` | quorum asks only reads, and {:?} is not on the read table | `crates/uol-core/src/interp.rs` |
+| `UOL-RPC-024` | node {:?} has {} endpoint(s); a quorum needs at least two | `crates/uol-core/src/interp.rs` |
 
 ## RUN
 
@@ -304,6 +314,14 @@ raises, both fail the build.
 | `UOL-SECRET-001` | a conditional branch | `crates/uol-core/src/sema.rs` |
 | `UOL-SECRET-002` | an array index | `crates/uol-core/src/sema.rs` |
 | `UOL-SECRET-003` | {:?} receives key material and must be annotated @secret | `crates/uol-core/src/sema.rs` |
+
+## SIM
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-SIM-001` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
+| `UOL-SIM-002` | _(message assembled at run time)_ | `sidecar/uol_sol.py` |
+| `UOL-SIM-003` | _(message assembled at run time)_ | `sidecar/uol_tx.py` |
 
 ## TYPE
 
