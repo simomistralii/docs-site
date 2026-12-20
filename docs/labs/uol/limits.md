@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/limits.md"
-commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
+source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/limits.md"
+commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -95,6 +95,22 @@ Read this before believing anything above.
   prefix or version byte, EIP-55 on EVM destinations, 32 bytes for Solana.
   Solana addresses carry no checksum, so a changed character that still decodes
   to 32 bytes is a different valid key, and nothing here can tell.
+- **`--locale fr|ar` explains, it does not translate every word.** Under each
+  refusal it adds what that refusal group means in French or Arabic; the
+  generated detail stays in English (`docs/deviations.md` section 44).
+- **`quorum` is a vote among your own nodes.** `quorum(node, method, params)`
+  asks every endpoint of a node the same read and reports who agreed; it refuses
+  writes and nodes with one endpoint (`docs/deviations.md` section 43). Nodes
+  that share a snapshot can agree on the same mistake.
+- **`watch` reads an address with no key.** `watch("0x...", [eth, bnb])` is a
+  read that runs in `mode read` and under `--read-only`; `watch` with a mnemonic
+  still needs `secure { }` (`docs/deviations.md` section 42).
+- **Every send is simulated first, and fees are bounded.** Bitcoin asks the node
+  `testmempoolaccept`, Solana `simulateTransaction`, EVM simulates the call
+  before signing; a fee rate outside 1 to 1000 sat/vB, a fee not smaller than
+  the amount, or more than 0.1 of the native unit in EVM fees is refused unless
+  the program says so (`docs/deviations.md` section 41). A simulation is only
+  true for the state the node saw at that moment.
 - **The sidecar's crypto is pure Python.** It is correct against published
   vectors and it is not constant-time. Do not sign real funds with it.
 - **The labs are wired through the index, not vendored.** `requirements.lock`
@@ -107,7 +123,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 75 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 82 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -117,7 +133,7 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 294 Python tests: the demo in three languages, the chain table, the
+- 305 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

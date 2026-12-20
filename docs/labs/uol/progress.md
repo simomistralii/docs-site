@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/progress.md"
-commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
+source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/progress.md"
+commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,7 +17,7 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 20 December 2026, at v0.2.0 plus the address-validation change.
+Measured on 20 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, and `--locale` explanations.
 
 ## The answer
 
@@ -33,8 +33,8 @@ hardening).
 | phase | weight | covered | what exists | what is missing |
 | --- | --- | --- | --- | --- |
 | 0. Specification | 5 % | 85 % | `phase0-spec.md`, `SPEC.md`, the EN/FR/AR keyword table, the security model | the corrections below; no PQC, ZK or threshold model |
-| 1. MVP | 15 % | 85 % | lexer, parser, AST, interpreter, identical AST in three languages, modes, declared entropy, five-chain demo, address validation | PSBT (a raw P2WPKH transaction is built instead), `--locale` |
-| 2. Multi-chain and UI | 25 % | 30 % | logged fallback through rpc-mesh, EIP-1559, P2WPKH and Solana transfers proven on real nodes | wallet UI and explorer generated from `.uol`, SPV, EIP-1186, a reorg on regtest |
+| 1. MVP | 15 % | 90 % | lexer, parser, AST, interpreter, identical AST in three languages, modes, declared entropy, five-chain demo, address validation | PSBT (a raw P2WPKH transaction is built instead); `--locale` explains each refusal group, not yet each message |
+| 2. Multi-chain and UI | 25 % | 30 % | logged fallback through rpc-mesh, EIP-1559, P2WPKH and Solana transfers proven on real nodes, each simulated before it is sent, with bounded fees | wallet UI and explorer generated from `.uol`, SPV, EIP-1186, a reorg on regtest |
 | 3. Verification | 15 % | 40 % | `certify`/`verify` (linear arithmetic), `--require-proof`, reproducible build and SBOM, the `@secret` rules | Z3/CVC5, TLA+, a real curvecheck call, dudect/ctgrind, constant-time crypto |
 | 4. Agents | 10 % | 15 % | `agent` + `spawn` in a sandbox, budgets, a run record | none of the seven crypto agents, `plan`/`act`/`memory` |
 | 5. Tooling | 10 % | 45 % | `fmt`, `dbg` (a trace), `pkg` (signed, local), `lsp`, Python and JS bindings | a package registry, a real debugger, a localised LSP, Go bindings |
@@ -44,11 +44,11 @@ hardening).
 
 | § | requirement | covered |
 | --- | --- | --- |
-| 1 | multilingual syntax | 70 % |
+| 1 | multilingual syntax | 75 % |
 | 2 | human and AI execution | 15 % |
 | 3 | crypto types and operators | 35 % |
-| 4 | native multi-chain | 50 % |
-| 5 | direct-to-node | 70 % |
+| 4 | native multi-chain | 55 % |
+| 5 | direct-to-node | 80 % |
 | 6 | multi-target | 15 % |
 | 7 | formal verification and audit | 45 % |
 | 8 | declarative and imperative | 50 % |
@@ -68,7 +68,7 @@ hardening).
 | 22 | scam detection | 0 % |
 | 23 | bindings | 35 % |
 | 24 | async, streaming, errors | 15 % |
-| 25 | execution modes | 95 % |
+| 25 | execution modes | 100 % |
 | 26 | recovery and rotation | 30 % |
 | 27 | governance and licence | 55 % |
 
@@ -121,8 +121,9 @@ process in [`changes.md`](changes.md); none is applied to the language yet.
 - Dotted constructors (`Node.rpc`, `EntropySource.hardware()`,
   `Wallet.from_mnemonic`) against the grammar, which has no method calls
   (issue #6). One spelling should be canonical.
-- `watch(address, chains)` is read-only in the specification; here it takes a
-  mnemonic inside `secure`. A read should never need a mnemonic.
+- `watch(address, chains)` is read-only in the specification; this build took a
+  mnemonic inside `secure` until it gained `watch(address, nodes)` as a read
+  (deviations section 42). Both forms now exist.
 - Constant time "by construction" cannot hold on JIT targets (JavaScript, JVM).
   Proposed: constant time inside the native crypto primitives, and `@secret`
   values usable only through them.
@@ -152,7 +153,8 @@ process in [`changes.md`](changes.md); none is applied to the language yet.
   the scam detector must cover.
 - Polygon's token is POL and its testnet is Amoy.
 - Simulation before broadcast (`eth_call`, `testmempoolaccept`,
-  `simulateTransaction`), fee caps and spending limits.
+  `simulateTransaction`) and fee caps; this build now does both (deviations
+  section 41). Spending limits per program are still missing.
 - Taproot derivation (BIP-86), testnet coin type `1'` (SLIP-44), FN-DSA (FIPS 206).
 - The np-lab row of the integration table is cut off (`solve(sat`), and no lab
   exposes the primitive names the table gives: np-lab has `cdcl`, `dpll`,

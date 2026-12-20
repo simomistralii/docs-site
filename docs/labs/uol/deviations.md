@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/deviations.md"
-commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
+source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/deviations.md"
+commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -1296,3 +1296,92 @@ specification describes for scam detection and is not built yet.
 **Derivation follows the network too.** Dogecoin testnet and regtest addresses
 were encoded with the mainnet version byte (`D...`); they now use their own
 (`n...`, `m...`), like Bitcoin and Litecoin already did.
+
+## 41. A transaction is simulated before it is sent, and its fee is bounded
+
+**What was missing.** The specification asks for no transaction to leave without
+a local signature; it does not ask that the node be consulted first, or that the
+fee be sane. A fee typed in the wrong unit (ether instead of gwei, an amount in
+the fee field) was signed and sent as written, and a transaction the node would
+reject was only found out after broadcast. Bitcoin change below the dust limit
+was silently added to the fee, and the result still reported the requested fee.
+
+**What happens now.**
+
+| chain | before signing | before sending |
+| --- | --- | --- |
+| EVM | `eth_estimateGas` (or `eth_call` when the program gives `gas`) must not revert (`UOL-SIM-003`); gas x max fee must stay under 0.1 of the native unit unless the program says `"max_fee_total"` (`UOL-FEE-004`) | the chain id is checked, as before |
+| Bitcoin | the fee rate must be at least 1 sat/vB (`UOL-FEE-001`) and at most 1000 sat/vB unless the program says `"max_fee_rate"` (`UOL-FEE-002`); the fee must be smaller than the amount unless `"allow_fee_above_amount": true` (`UOL-FEE-003`) | `testmempoolaccept` must allow it, or nothing is sent (`UOL-SIM-001`) |
+| Solana | | `simulateTransaction` with signature verification must succeed, or nothing is sent (`UOL-SIM-002`) |
+
+The Bitcoin result now reports the fee actually paid, including any change too
+small to keep, with the fee rate and the virtual size.
+
+**What it cannot do.** A simulation is a statement about the state the node saw
+at that moment; a transaction can still fail if the state changes before it is
+mined. The ceilings catch a unit mistake, not a bad price: a fee inside them can
+still be more than the market needs.
+
+## 42. `watch` reads an address, with no key
+
+**What was wrong.** The specification's `watch(address, chains)` is a read-only
+call: the explorer's mode, watchlab's job. This build only had
+`watch(mnemonic, nodes)`, which derives each chain's address from the phrase, so
+the one read the specification names needed key material and a `secure` block,
+and could not run under `--read-only`.
+
+**What happens now.** `watch` takes either:
+
+- an **address**: a read. No `secure` block, allowed in `mode read` and under
+  `--read-only`. The address is checked against every node's chain before any
+  node is asked (`UOL-ADDR-*`), so an EVM address on a Bitcoin node is refused,
+  not read as zero. The sidecar receives the address and never a mnemonic.
+- a **mnemonic**: as before, inside `secure { }` only, never under `--read-only`.
+
+The checker decides from the argument: a literal with no space is an address; a
+literal phrase, a `mnemonic()` call or a name marked `@secret` is key material
+and needs `secure`. A name the checker cannot see into is checked again when the
+program runs: a value with spaces outside `secure` is refused with `UOL-SEC-003`
+before anything is sent.
+
+## 43. `quorum(node, method, params)`: the quorum, in the language
+
+**What was missing.** The specification asks for an optional quorum mode on EVM
+reads: ask several nodes in parallel and detect one that lags or lies. The
+sidecar had it (rpc-mesh's quorum), but no program could ask for it (issue #4).
+
+**What happens now.** `quorum(node, method, params)` (`إجماع` in Arabic) sends
+the same read to every endpoint of the node, its first URL and its fallbacks,
+after each endpoint's identity is checked against the registry. rpc-mesh pins
+"latest" to one height so the nodes answer the same question, groups the
+answers by digest and believes the majority. The result is the value and the
+vote: `quorum.agreed`, `quorum.asked`, `quorum.ok`, who agreed and who did not.
+
+**What it refuses.** A method that is not on the read table (`UOL-RPC-023`),
+because a write sent to several nodes is sent several times; a node with one
+endpoint (`UOL-RPC-024`), because a quorum of one is a single node; an audit
+program, which has no network. A node's `allow` clause applies as for
+`raw_rpc`.
+
+**What it is not.** Agreement is evidence, not proof: nodes you run from the
+same snapshot can agree on the same mistake. The vote is only as independent as
+the nodes are.
+
+## 44. `--locale fr|ar`: what a refusal means, in the reader's language
+
+**What the specification asks.** Compiler and runtime messages localised in
+English, French and Arabic, chosen with `--locale`.
+
+**What this build does.** `--locale fr` or `--locale ar` keeps every refusal
+exactly as it was (code, English detail, hint) and adds one line under it: what
+that family of refusals means and what to do, in French or Arabic. The line is
+written for each refusal group (address, fee, mode, secret, network, ...), and a
+test fails if a group appears in `docs/refusals.md` without its two translations.
+An unknown locale is a usage error (exit 2).
+
+**Why not the whole message.** The detail of a refusal is generated: it names
+the variable, the value, the chain, the line. Translating it means a template
+per code with its arguments in place, for 160-odd codes in two languages, and a
+second source of truth that can drift from the English. The code and the group
+explanation are what a reader acts on; the per-code templates are the next step,
+and they belong in the same table so the same test can hold them complete.
