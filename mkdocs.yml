@@ -206,6 +206,7 @@ nav:
               - labs/uol/deviations.md
               - labs/uol/fr/index.md
               - labs/uol/fr/refusals.md
+              - labs/uol/fr/spec-v1.1.md
               - labs/uol/fuzz.md
               - labs/uol/guide.md
               - labs/uol/limits.md
@@ -214,6 +215,7 @@ nav:
               - labs/uol/progress.md
               - labs/uol/refusals.md
               - labs/uol/roadmap.md
+              - labs/uol/spec-v1.1.md
               - labs/uol/status.md
   - About this site: about.md
 # nav:end

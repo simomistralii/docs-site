@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/refusals.md"
-commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
+source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/refusals.md"
+commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-165 codes in 29 groups.
+176 codes in 30 groups.
 
 ## ADDR
 
@@ -165,6 +165,9 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-KEY-001` | signing with a KeyHandle needs the device adapter for {:?}, which this build does not have | `crates/uol-core/src/interp.rs` |
 | `UOL-KEY-002` | a KeyHandle can never be exported into software: that is the point of the type | `crates/uol-core/src/interp.rs` |
+| `UOL-KEY-010` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
+| `UOL-KEY-011` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
+| `UOL-KEY-012` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
 
 ## LEX
 
@@ -257,6 +260,19 @@ raises, both fail the build.
 | `UOL-PROOF-001` | _(message assembled at run time)_ | `sidecar/uol_pcc.py` |
 | `UOL-PROOF-002` | _(message assembled at run time)_ | `sidecar/uol_pcc.py` |
 | `UOL-PROOF-003` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+
+## PSBT
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-PSBT-001` | the PSBT has no unsigned transaction (version 2 PSBTs are not read yet) | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-002` | the PSBT's transaction must be unsigned | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-003` | input %d: the previous transaction does not hash to the txid it spends | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-004` | input %d says nothing about the output it spends, so its amount is unknown | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-005` | no input of this PSBT spends %s, so there is nothing for this key to sign | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-006` | the sending address must be P2WPKH or Taproot (P2TR) for now | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-007` | input %d asks for sighash type %d; UOL signs %s only | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-008` | the psbt field given to sign must be the PSBT's base64 text | `crates/uol-core/src/interp.rs` |
 
 ## RPC
 

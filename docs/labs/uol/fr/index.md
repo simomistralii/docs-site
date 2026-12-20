@@ -1,11 +1,11 @@
 ---
 title: "UOL en français : l'essentiel"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/fr/index.md"
-commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
+source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/fr/index.md"
+commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/fr/index.md"><code>simomistralii/uol/docs/fr/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/fr/index.md"><code>simomistralii/uol/docs/fr/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL en français : l'essentiel
 
 UOL (Universal One Language) est un langage pour écrire des portefeuilles et des
@@ -54,10 +54,11 @@ pour l'historique.
 
 | document | contenu |
 | --- | --- |
+| [`docs/fr/spec-v1.1.md`](spec-v1.1.md) | la spécification d'origine, corrigée (v1.1), et l'ordre du travail |
 | [`docs/SPEC.md`](../SPEC.md) | la spécification et ses addenda |
 | [`docs/deviations.md`](../deviations.md) | chaque écart, et pourquoi |
 | [`docs/PROVENANCE.md`](../PROVENANCE.md) | qui décide de l'identité, qui transporte, ce qui a été prouvé |
-| [`docs/refusals.md`](../refusals.md) | les 165 codes de refus, générés depuis le code |
+| [`docs/refusals.md`](../refusals.md) | les 176 codes de refus, générés depuis le code |
 | [`docs/fr/refusals.md`](refusals.md) | les familles de refus, expliquées en français |
 | [`docs/orchestra.md`](../orchestra.md) | la pile de démonstration en une commande |
 | [`docs/ar/index.md`](../ar/index.md) | la même page en arabe |

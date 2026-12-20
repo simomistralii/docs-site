@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/limits.md"
-commit: "29b304a2534b2830e0c26dfc6dc5806330daf4b3"
+source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/limits.md"
+commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/29b304a2534b2830e0c26dfc6dc5806330daf4b3/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/29b304a2534b2830e0c26dfc6dc5806330daf4b3"><code>29b304a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -111,8 +111,17 @@ Read this before believing anything above.
   the amount, or more than 0.1 of the native unit in EVM fees is refused unless
   the program says so (`docs/deviations.md` section 41). A simulation is only
   true for the state the node saw at that moment.
-- **The sidecar's crypto is pure Python.** It is correct against published
-  vectors and it is not constant-time. Do not sign real funds with it.
+- **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
+  `psbt(node, from, tx)` builds one online with no key;
+  `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
+  Taproot script paths and an in-language broadcast of a PSBT signed on another
+  machine are not built (`docs/deviations.md` sections 46 and 47).
+- **Secrets are handled by `uol-signer`, in Rust.** Derivation and signatures
+  go to RustCrypto `k256` and `ed25519-dalek`; the Python crypto stays as a
+  reference that tests compare against. The private key still passes through
+  the Python process, and no constant-time measurement has been run yet
+  (`docs/deviations.md` section 45). Without `uol-signer` built, the Python
+  reference signs and says so. Do not sign real funds with this build.
 - **The labs are wired through the index, not vendored.** `requirements.lock`
   pins `hd-wallet-lab`, `chainlab`, `watchlab`, `np-hard-lab`, `ecdlp-lab` and
   `pcc-lab`. Derivation runs through `hd-wallet-lab` and, when it is installed,
@@ -123,17 +132,21 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 82 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 86 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
+- 8 signer tests in Rust (BIP-32 vector 1, SLIP-0010 vector 1, RFC 8032, the
+  RFC 6979 known answer, the anvil account, low-s with recovery) and 8 Python
+  tests that require `uol-signer` and the Python reference to give the same
+  bytes.
 - 40 crypto tests: BIP-39 Trezor vector, BIP-32 vector 1 (five paths), BIP-84
   address vector, SLIP-0010 vector 1, RFC 8032 ed25519 vector 1, ECDSA
   signatures verified against their own public key, RFC 6979 determinism and
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 305 Python tests: the demo in three languages, the chain table, the
+- 336 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
