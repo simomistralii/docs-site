@@ -215,11 +215,11 @@
     },
     {
       "repo": "uol",
-      "commit": "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9",
+      "commit": "817e6a5fa4430521c7a65a7cf16bd87cd87072e8",
       "group": "infra",
       "tagline": "One language, eleven chains, and a refusal for every way to get it wrong.",
       "accent": "#2ee6d6",
-      "summary": "A wallet language with one canonical AST across English, French and Arabic, every address checked, every secret handled by a Rust signer, every transaction simulated before it is sent, and 176 refusal codes",
+      "summary": "A wallet language with one canonical AST across English, French and Arabic, every address checked, every secret handled by a Rust signer, every transaction simulated before it is sent, and 180 refusal codes",
       "install": "cargo build --release",
       "install_note": "Rust 1.75+ and Python 3.10+; no network access needed to build",
       "links": []

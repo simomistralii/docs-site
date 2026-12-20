@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/limits.md"
-commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
+source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/limits.md"
+commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -111,6 +111,16 @@ Read this before believing anything above.
   the amount, or more than 0.1 of the native unit in EVM fees is refused unless
   the program says so (`docs/deviations.md` section 41). A simulation is only
   true for the state the node saw at that moment.
+- **Reorgs are measured within twelve blocks.** `tip(node)` keeps the last
+  twelve hashes; `reorg(node, earlier)` gives the depth inside that window and
+  says when the fork is deeper. Solana is refused by `reorg`, and `health(node)`
+  compares Solana endpoints by slot only (`docs/deviations.md` section 48).
+- **Scam detection is local and partial.** `lookalike(address, known)` and a
+  transaction's `"known"` list catch address poisoning against the user's own
+  list; `inspect(node, address)` flags what EVM code can do (selfdestruct,
+  delegatecall, upgradeable, owner controls, EIP-7702 delegation). Neither
+  recompiles source, and the flags inform a program rather than stop a send
+  (`docs/deviations.md` sections 49 and 50).
 - **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
   `psbt(node, from, tx)` builds one online with no key;
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
@@ -132,7 +142,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 86 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 93 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -146,7 +156,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 336 Python tests: the demo in three languages, the chain table, the
+- 357 Python tests: the demo in three languages, the chain table, the
+- 357 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

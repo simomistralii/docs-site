@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/progress.md"
-commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
+source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/progress.md"
+commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,11 +17,11 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 20 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, and Taproot (BIP-86).
+Measured on 20 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, and contract code inspection.
 
 ## The answer
 
-About **35 to 40 %**: 38 % as the plain average of the 27 requirements, 40 % over
+About **40 %**: 41 % as the plain average of the 27 requirements, 42 % over
 the seven phases weighted by how much work each phase is. The core is strong
 (the language, the modes, the refusals, signed writes on three families of test
 networks); what is missing is the heavy part (native mobile and embedded targets,
@@ -34,11 +34,11 @@ hardening).
 | --- | --- | --- | --- | --- |
 | 0. Specification | 5 % | 85 % | `phase0-spec.md`, `SPEC.md`, the EN/FR/AR keyword table, the security model | the corrections below; no PQC, ZK or threshold model |
 | 1. MVP | 15 % | 95 % | lexer, parser, AST, interpreter, identical AST in three languages, modes, declared entropy, five-chain demo, address validation, PSBT (BIP-174) built online and signed offline | `--locale` explains each refusal group, not yet each message |
-| 2. Multi-chain and UI | 25 % | 30 % | logged fallback through rpc-mesh, EIP-1559, P2WPKH, Taproot and Solana transfers proven on real nodes, each simulated before it is sent, with bounded fees | wallet UI and explorer generated from `.uol`, SPV, EIP-1186, a reorg on regtest |
+| 2. Multi-chain and UI | 25 % | 35 % | logged fallback through rpc-mesh, EIP-1559, P2WPKH, Taproot and Solana transfers proven on real nodes, each simulated before it is sent, with bounded fees; reorgs measured on regtest | wallet UI and explorer generated from `.uol`, SPV, EIP-1186 |
 | 3. Verification | 15 % | 45 % | `certify`/`verify` (linear arithmetic), `--require-proof`, reproducible build and SBOM, the `@secret` rules, secrets handled by `k256` and `ed25519-dalek` | Z3/CVC5, TLA+, a real curvecheck call, dudect/ctgrind, a key handle that keeps the key out of Python |
-| 4. Agents | 10 % | 15 % | `agent` + `spawn` in a sandbox, budgets, a run record | none of the seven crypto agents, `plan`/`act`/`memory` |
+| 4. Agents | 10 % | 20 % | `agent` + `spawn` in a sandbox, budgets, a run record, the look-alike check a `scam_detector` would run | none of the seven crypto agents, `plan`/`act`/`memory` |
 | 5. Tooling | 10 % | 45 % | `fmt`, `dbg` (a trace), `pkg` (signed, local), `lsp`, Python and JS bindings | a package registry, a real debugger, a localised LSP, Go bindings |
-| 6. Hardening | 20 % | 5 % | the differential fuzz of the compiled targets | parser fuzzing, deep reorgs, PQC, threshold, an external audit, SLSA 3 |
+| 6. Hardening | 20 % | 10 % | the differential fuzz of the compiled targets, an 11-block reorg on regtest, an offline-signed PSBT accepted by bitcoind | parser fuzzing, PQC, threshold, an external audit, SLSA 3 |
 
 ## By requirement
 
@@ -46,9 +46,9 @@ hardening).
 | --- | --- | --- |
 | 1 | multilingual syntax | 75 % |
 | 2 | human and AI execution | 15 % |
-| 3 | crypto types and operators | 40 % |
-| 4 | native multi-chain | 65 % |
-| 5 | direct-to-node | 80 % |
+| 3 | crypto types and operators | 45 % |
+| 4 | native multi-chain | 70 % |
+| 5 | direct-to-node | 85 % |
 | 6 | multi-target | 15 % |
 | 7 | formal verification and audit | 45 % |
 | 8 | declarative and imperative | 50 % |
@@ -60,12 +60,12 @@ hardening).
 | 14 | entropy | 85 % |
 | 15 | hardware wallets, HSM | 15 % |
 | 16 | light clients | 0 % |
-| 17 | contracts without an explorer | 5 % |
+| 17 | contracts without an explorer | 10 % |
 | 18 | capabilities | 50 % |
 | 19 | air-gapped workflow | 50 % |
 | 20 | audit log | 90 % |
 | 21 | supply chain | 50 % |
-| 22 | scam detection | 0 % |
+| 22 | scam detection | 60 % |
 | 23 | bindings | 45 % |
 | 24 | async, streaming, errors | 15 % |
 | 25 | execution modes | 100 % |

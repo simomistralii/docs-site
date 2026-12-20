@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/deviations.md"
-commit: "b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"
+source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/deviations.md"
+commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b5383fc831b4f0d5a4c90fa07f74ecf4f7c335c9"><code>b5383fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -1494,3 +1494,95 @@ finalises and accepts a Taproot PSBT that UOL signed.
 **What it is not.** Key path only: no script tree, no script-path spend, no
 MuSig2. A Taproot account and a segwit v0 account are different keys of the
 same mnemonic; a PSBT is signed by one of them per call.
+
+## 48. `tip`, `reorg` and `health`: reorganisations and node health as values
+
+**What the specification asks.** `Reorg` and `NodeHealth (healthy | lagging |
+forked | unreachable)` among the types (requirement 3); finality and reorgs
+shown for every block (requirement 4); detecting badly synchronised or censored
+nodes (requirement 5); a reorg on regtest detected and shown (Phase 2), a
+three-block reorg alert (Phase 4) and reorg tests with forks of 10 blocks or
+more (Phase 6).
+
+**What this build does.** Three reads, in every mode but `audit` and under
+`--read-only`:
+
+- `tip(node)` (`sommet`, `قمة`) returns the height, the hash and the hashes of
+  the eleven blocks below, read from the first endpoint that answers.
+- `reorg(node, earlier)` (`réorganisation`, `إعادة_تنظيم`) compares a `tip`
+  record with what the node says now. It walks the remembered hashes from the
+  top and stops at the first one still on the chain: the depth is how many of
+  the remembered blocks were replaced, `common_height` is the last shared block,
+  and `beyond_window` says the fork is deeper than the twelve hashes kept. A
+  reorg is written to the audit log.
+- `health(node)` (`santé`, `صحة`) asks every endpoint on its own: unreachable
+  when it does not answer, forked when its block at the lowest common height is
+  not the majority's (with no majority, every side is called forked), lagging
+  when it is syncing or more than 2 blocks (Bitcoin), 5 (EVM) or 150 slots
+  (Solana) behind the highest, healthy otherwise.
+
+The proofs: fake chains for each case; on regtest, `invalidateblock` replaces 3
+and then 11 blocks and `reorg` measures exactly 3 and 11 with the right common
+block, and `health` names a dead endpoint.
+
+**What it is not.** Solana is refused by `reorg` (`UOL-REORG-001`): it confirms
+by root, and a rooted slot does not reorganise. The balance `finality` field
+keeps its values (`finalized`, `unfinalized`); the finer type of specification
+v1.1 (`pending | confirmed(n) | safe | finalized`) is not applied to it yet. No
+agent watches for reorgs on its own: `reorg_guardian` is a program that calls
+`reorg` on a schedule, which the agents of Phase 4 do not do yet.
+## 49. `lookalike` and the address book: address poisoning refused
+
+**What the specification asks.** Local scam heuristics (requirement 22):
+look-alike addresses by Hamming distance and shared prefixes and suffixes, and
+a list of addresses the user has verified, never an external API; an agent
+`scam_detector` that identifies a look-alike address (Phase 4).
+
+**What this build does.** `lookalike(address, known)` (`ressemblante`,
+`مشابه`) compares an address with the user's own list, in the process, with no
+node and in any mode, `audit` included. Hex is compared without `0x` and in one
+case, a Bech32 address by its data part, a Base58 address as written (its case
+is part of it). An address resembles a known one when it is not that address and
+either shares at least three characters at each end and seven or more in all
+(the shape of address poisoning, which copies the ends people check), or is
+within two edits of it (a typo, or a poison that changes one character). A
+transaction map, or a `psbt(...)` request, that carries `"known": [...]` is
+refused with `UOL-SCAM-001` before anything is built when its recipient is not
+on the list but resembles an address on it; `"allow_lookalike": true` overrides.
+
+**What it is not.** No bytecode analysis of contracts yet (self-destruct,
+unprotected upgrades, EIP-7702 delegation), and no agent runs it on its own.
+A recipient that resembles nothing on the list passes: the check finds copies of
+known addresses, not every bad address. The thresholds are a judgement; the
+chance that two unrelated hex addresses share three characters at each end is
+about one in sixteen million.
+
+## 50. `inspect(node, address)`: contract code read on the user's node
+
+**What the specification asks.** Static analysis of bytecode for malicious
+contracts (self-destruct, unprotected upgrade, unlimited owner), with no
+external API (requirement 22); EIP-7702 delegation, which specification v1.1
+adds as a phishing vector the scam detector must cover.
+
+**What this build does.** `inspect(node, address)` (`inspecter`, `افحص`)
+asks the user's node for the code at an EVM address (`eth_getCode`) and reads
+it in the sidecar, instruction by instruction, skipping the bytes that PUSH1 to
+PUSH32 carry, so a constant that happens to contain 0xff is not a SELFDESTRUCT.
+It answers `kind` (`account`, `contract`, or `delegated` with the `delegate`
+for an EIP-7702 designator) and `flags`: `selfdestruct`, `delegatecall`
+(DELEGATECALL or CALLCODE), `create2`, `upgradeable` (an EIP-1967 slot or an
+upgrade selector in the code) and `owner_controls` (selectors of ownership
+transfer, mint, pause or blacklist functions), with the `functions` it named.
+It is a read: every mode but `audit`, and `--read-only`. Non-EVM chains are
+refused with `UOL-SCAM-002`.
+
+The proofs: the push-data rule and each flag on hand-written code; on anvil, a
+contract deployed with an owner-transfer selector and SELFDESTRUCT reads as
+exactly that, and an account whose code `anvil_setCode` replaces with a 7702
+designator reads as delegated to that contract.
+
+**What it is not.** Flags are abilities the code has, not proof of intent: a
+proxy needs DELEGATECALL, and most tokens have an owner. Selectors are matched
+against a short built-in list, so a function with another name is not named.
+No source is recompiled and compared with the bytecode, and the flags do not
+yet stop a `sign` on their own: a program decides what to do with them.
