@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/SPEC.md"
-commit: "13f580532c7c9f730892474c29c64639854866b1"
+source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/SPEC.md"
+commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -105,6 +105,49 @@ types are enforced. Types that are recognised but not implemented are refused
 with `UOL-TYPE-002`, whose message says the type exists in the specification and
 is not implemented in this build. `uol types` prints the two lists.
 
+## 5b. Numbers: int and float (designed-not-specified)
+
+UOL has two number types and one rule about mixing them, decided deliberately
+rather than inherited from the first interpreter:
+
+* **Arithmetic widens.** `Int op Float` is `Float`, for `+ - * / %`. `1 + 2.5` is
+  `3.5` and `7.0 / 2` is `3.5`.
+* **Two ints stay integers.** `7 / 2` is `3` and `7 % 3` is `1`. Integer division
+  truncates toward zero, and division or modulo by zero is `UOL-RUN-013`.
+* **Comparisons compare numerically across the two.** `1 == 1.0` is `true`,
+  `1.5 > 1` is `true`. Comparisons are not a place to be clever: a number is a
+  number.
+* **Strings compare with strings, and only with strings.** `"a" < "b"` is `true`;
+  `1 == "1"` is `false`, because two values of different types are never equal.
+* **What has no meaning is refused**, with `UOL-RUN-014`: `true + 1`, `"a" - 1`,
+  `true < false`. Refusing is not the same as being unhelpful: it is the
+  difference between a language and a shrug.
+
+Printing follows section 7b, so `0.5 + 0.5` prints `1` while `type()` still says
+`Float`.
+
+A compiled target has to reach the same answers. C can, because it has both
+types. JavaScript cannot tell `7.0` from `7` at run time, so the JavaScript
+target decides integer versus float division from the inferred type of each side
+(`crates/uol-core/src/typing.rs`); if the source does not settle both types, it
+refuses with `UOL-CODEGEN-027` rather than guessing. WebAssembly compiles
+integers only, so a float is refused there by code.
+
+## 5c. Performance: within 2x of hand-written code (measured)
+
+The requirement, in the owner's words: **native output stays within 2x of
+hand-written code**. It is now measured rather than asserted:
+[`benchmarks.md`](benchmarks.md) has the workloads, the source of every variant,
+the numbers and the command to re-run them.
+
+On the machine that wrote this page, three workloads (integer branches, integer
+division, float arithmetic) compiled through the C target run at **1.00x to 1.01x**
+of hand-written C, and through the JavaScript target at **1.02x to 1.07x** of
+hand-written JavaScript. The worst case is 1.07x against a 2x ceiling.
+
+What the measurement covers and what it does not is written on that page rather
+than summarised here, because a benchmark summarised is a benchmark overstated.
+
 ## 6. The escape hatch: `raw_rpc(node, method, params)` (designed-not-specified)
 
 `raw_rpc` sends one JSON-RPC call to a node and returns `{result, source,
@@ -131,6 +174,15 @@ What it does not give up:
 Spellings in the three shipped languages: `raw_rpc` (en), `rpc_brut` (fr),
 `استدعاء_خام` (ar).
 
+### 6b. What a program may ask a node (proposed, behind a flag)
+
+RFC 0001 in [governance](https://github.com/simomistralii/governance/blob/main/rfcs/0001-node-method-allowlist.md)
+proposes a per-node `allow` clause and a read-only run. Both exist in this build,
+opt-in: a node with no `allow` clause is unchanged, and `--read-only` is off
+unless a run asks for it. This is a proposal implemented behind a flag, not
+shipped protection; `docs/deviations.md` section 34 says what it does and does not
+do, and acceptance of the RFC is what flips the default.
+
 ## 7. `history(node, address, limit?)` (designed-not-specified)
 
 `history` reads one address's history from a local indexer-lab database and
@@ -152,3 +204,112 @@ missing from the build, `UOL-HIST-006` an unknown kind, `UOL-HIST-007` a
 malformed cursor, `UOL-HIST-008` the store rejected the query.
 
 Spellings: `history` (en), `historique` (fr), `سجل` (ar).
+
+## 7b. Number formatting (designed-not-specified)
+
+`print` renders a number the same way on every target: an integer prints as an
+integer (`5`), and a float prints as itself, so an integral float prints without
+a trailing `.0` (`1.5 + 2.5` prints `4`, `7 / 2` prints `3` because integer
+division is integer division). This is one rule for the interpreter and for any
+compiled target, because a language whose output depends on which target you
+chose is not one language. `type()` is unaffected and still reports `Float`,
+which is a question about the value rather than about its rendering.
+
+## 8. Code generation: `uol build --target js|wasm|c` (designed-not-specified)
+
+`uol build <file.uol> --target js` compiles a program to an ES module that runs
+under `node`. The only programs it accepts are ones with **no chain, no key and
+no network**: no node declaration, no secure zone, no entropy, no agent, and no
+builtin that reaches the sidecar. Everything else is refused by code, because a
+backend that silently dropped a `balance(...)` call would be worse than no
+backend:
+
+| refusal | meaning |
+| --- | --- |
+| `UOL-CODEGEN-001` | the program declares a node: this backend has no chain |
+| `UOL-CODEGEN-002` | a builtin needs the sidecar, a node or a key |
+| `UOL-CODEGEN-003` | an agent or `spawn`: the sandbox is not emitted |
+| `UOL-CODEGEN-004` | a secure zone or entropy: key material never reaches this backend |
+| `UOL-CODEGEN-005` | `mode sign`: signing and broadcasting are not compiled |
+| `UOL-CODEGEN-011` | a function: the WebAssembly backend emits no frames |
+| `UOL-CODEGEN-012` | a string, float, list, map or `for`: no memory model |
+| `UOL-CODEGEN-013` | a name with no local slot |
+| `UOL-CODEGEN-014` | `--target wasm` without `--out`: it writes a binary |
+| `UOL-CODEGEN-000` | an unknown target |
+| `UOL-CODEGEN-030` | `--target kotlin`: named refusal, no Kotlin toolchain here to run it with |
+| `UOL-CODEGEN-031` | `--target swift`: named refusal, no Swift toolchain here to run it with |
+| `UOL-CODEGEN-021` | a value with no C type: a function whose return or parameter type is missing or unknown |
+| `UOL-CODEGEN-022` | a construct with no C form: a float, a list, a map, string concatenation, `for`, indexing |
+| `UOL-CODEGEN-023` | `break` or `continue` outside a loop |
+| `UOL-CODEGEN-024` | two functions with the same name |
+| `UOL-CODEGEN-025` | a value whose type does not match the binding it is given |
+| `UOL-CODEGEN-026` | a call to an undeclared function, or with the wrong arguments |
+
+The emitted module carries its own `__display`, `__truthy`, `__len` and
+`__range` helpers so that `print` renders exactly as the interpreter renders it;
+a test runs both and compares the output line for line.
+
+`--target wasm` emits a real WebAssembly module for the **numeric** subset:
+64-bit integers, arithmetic, comparisons, `if`, `while`, assignment, `assert`
+(a failed assertion traps) and `print` through one host import, `env.print(i64)`.
+The module exports `run`. Everything else is refused by code (`UOL-CODEGEN-011`
+to `-014`), because strings and collections need a linear-memory model that does
+not exist yet. A test instantiates the module under node and diffs its output
+against the interpreter's, so the target is executed rather than described.
+
+`--target c` emits one C11 translation unit for a larger subset, because a C
+compiler runs on the machine that builds UOL: integers (`long long`), floats
+(`double`), strings (`const char *`), booleans, functions with declared parameter
+and return types, `if`, `while`, `break`, `continue`, `return`, `assert` (a failed
+assertion writes to stderr and exits 1) and `print`. It compiles the pure builtins
+`len`, `str`, `int` and `type` on those scalars, concatenation with a string
+(the interpreter's display concatenation, so `"a" + 1` is `"a1"`), and lists of
+one element type with indexing and `len`. Built strings and lists live in a fixed
+arena of one megabyte and a program that fills it stops with `UOL-RUN-020` rather
+than writing past the end. A map, a list with no single element type
+(`UOL-CODEGEN-029`), a map (a lookup answers `Null`, and C has no value that is
+either a value or null), looping over a string, a node, a key, an agent and a
+`mode sign` program are refused by code (`UOL-CODEGEN-022`, `-002`, `-003`,
+`-004`, `-005`).
+
+The operators follow section 5b: two ints stay integer arithmetic (`/` and `%`
+with the interpreter's zero check, `UOL-RUN-013`), anything else numeric widens
+to `double`, comparisons compare numerically across the two, and what has no
+meaning is refused with the interpreter's own code (`UOL-RUN-014`). A float
+prints through a generated formatter that reproduces spec 7b exactly: shortest
+round-trip digits, positional notation, and an integral float without a
+fractional part.
+
+Two rules make the C output safe to compile rather than merely plausible. Every
+UOL name is mangled (`uol_fn_add`, `n_2`), so a UOL function called `main` is not
+C's `main` and a shadowed variable is a distinct C variable. And a value whose
+type does not match its binding is an error (`UOL-CODEGEN-025`) rather than a
+silent widening, because the interpreter would have failed on it anyway.
+
+The test compiles `examples/c.uol` with `cc -std=c11 -Wall -Wextra -Werror`,
+runs the binary, and diffs its output against the interpreter's.
+
+## 9. Bindings: a UOL module called from another language (designed-not-specified)
+
+A module is callable from a host language in process. The bindings load a shared
+library that holds the same interpreter `uol run` uses, so the language is not
+reimplemented at the boundary and the error codes are the ones UOL already uses.
+
+The module shape is deliberately narrow: functions and top-level `let`s, no
+node, no key, no sandbox, and nothing with an effect at import time. A module
+that would run something when it is loaded is refused (`UOL-BIND-003`); one that
+needs a chain, a key or a sandbox is refused (`UOL-BIND-004`); one whose function
+reaches the sidecar is refused at the call (`UOL-BIND-005`).
+
+The boundary converts values and refuses what has no UOL counterpart
+(`UOL-BIND-001`). It does not add type checking the language does not have: a
+call is checked exactly as it would be inside a UOL program, because a module
+that runs under `uol run` must not fail under Python.
+
+Two hosts are implemented. Python calls the interpreter through a C ABI, so a
+call is interpreted and there is one implementation of every value. JavaScript
+is `uol build --target js --exports`: an ES module that exports the module's
+functions and checks argument counts with `UOL-ARITY-001`. Both are diffed
+against the interpreter in CI.
+
+See [`docs/bindings.md`](bindings.md) for the API, the ABI and the codes.

@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/limits.md"
-commit: "13f580532c7c9f730892474c29c64639854866b1"
+source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/limits.md"
+commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -23,12 +23,16 @@ Read this before believing anything above.
   indexed" never look the same.
 - **`uol pkg` has no registry.** It signs, verifies and installs from a local
   directory into a local store. There is no fetch, no dependency resolution and
-  no version solver: those are refused with `UOL-PKG-011/012`, not silently
-  skipped. A signature is only accepted from a key listed in the trust file you
+  no version solver: `uol pkg` knows three actions, and any other action is
+  refused with `UOL-PKG-010` naming the three, while a version that floats is
+  `UOL-PKG-006`. Nothing is silently skipped. A signature is only accepted from a key listed in the trust file you
   pass; a key carried inside the package proves nothing and is refused.
-- **The tooling is thin.** `uol fmt`, `uol dbg` and `uol pkg` exist. `uol dbg` is a
-  trace, not a debugger: no breakpoints, no stepping, no pause. There is no LSP
-  or package manager, and no WASM/JS, Kotlin, Swift, C or OCI codegen.
+- **The tooling is thin.** `uol fmt`, `uol dbg`, `uol pkg` and `uol lsp` exist.
+  `uol dbg` is a trace, not a debugger: no breakpoints, no stepping, no pause.
+  There is no package manager with a registry (see the `uol pkg` entry above).
+  Code generation exists for JavaScript, WebAssembly (numbers only) and C, and
+  bindings for Python and JavaScript; Kotlin and Swift refuse by name with the
+  reason, and there is no OCI codegen.
 - **The formatter keeps your language, and your comments.** Comments are kept
   (the lexer carries them as trivia and the printer puts each one back: a comment
   on its own line above the next statement, a trailing comment at the end of its
@@ -39,11 +43,24 @@ Read this before believing anything above.
   written in. The canonical AST stays language-free, so `uol ast` still prints
   the same JSON for all three. `--lang en` is there when you want to translate a
   file to the English surface on purpose.
+- **What is next, and why.** [`roadmap.md`](roadmap.md) lists the decided pieces
+  of work with their reasons; the signing path in C is first.
 - **Agents are one construct, not a runtime.** `agent` + `spawn` give a real
   sandbox (own scope, own output buffer, step budget, mode ceiling, no secrets
-  from outside, no nesting) but there is no scheduling, no persistence, no
-  inter-agent messaging and no self-modification. The lifecycle the
-  specification describes (`plan`, `act`, `memory`) is not implemented.
+  from outside, no nesting) and a lifecycle you can read: every run ends
+  `finished` or `failed`, the report says which with a code and a message, and
+  `uol dbg` prints the record. A failing or runaway agent is a value the caller
+  branches on, not an error that ends the program. A run can leave a record:
+  `uol run file.uol --agent-record agents.jsonl` appends one JSON object per agent
+  - name, status, steps, code, message, what it printed and what it returned - and
+  `uol agents --record agents.jsonl` reads it back after the process is gone. What
+  that is not: there is no scheduler in the sense of a clock or a queue - agents
+  run in the order the program spawns them - nothing resumes a half-finished
+  agent, there is no inter-agent messaging, no concurrency and no self-modification,
+  and the lifecycle the specification describes (`plan`, `act`, `memory`) is not
+  implemented. `--agent-steps N` caps what every agent in a run may use together: a
+  spawn past the cap does not run, returns `status: "skipped"` with
+  `UOL-AGENT-009`, and the program carries on.
 - **PCC is demonstration-grade.** `certify` proves the arithmetic fragment
   (integers, comparisons, assignments, `if`/`else`, `assert`, `print` of an
   integer, calls to functions whose body is a pure computation, and loops with
@@ -62,11 +79,22 @@ Read this before believing anything above.
   transfer, proven on `solana-test-validator` (accepted, confirmed, recipient
   balance checked). Mainnet is refused by chain id (EVM), by the node's own
   `chain` field (Bitcoin) and by genesis hash (Solana) inside the sidecar.
-- **No real chain has been touched by this repository's tests.** The end-to-end
-  demo runs against `scripts/mocknode.py`. The RPC methods are the ones real
-  nodes serve (`eth_getBalance`, `scantxoutset`, `getBalance`), so pointing at a
-  real node is a config change, but it is unproven here and the README will not
-  pretend otherwise.
+- **Three chains have been run against a real node, and not in CI.**
+  `btc-regtest`, `eth-devnet` and `sol-devnet` have tests that start `bitcoind`,
+  `anvil` and `solana-test-validator`, send a real transaction and assert the node
+  accepted and mined it. None of those three binaries is installed on the CI
+  runner, so those tests skip there and the proof was established by hand.
+  [`PROVENANCE.md`](PROVENANCE.md) has a column that says which row is which. The
+  end-to-end demo and every other chain run against `scripts/mocknode.py`; the RPC
+  methods are the ones real nodes serve, so pointing at a real node is a config
+  change, but for those chains it is unproven here and this page will not pretend
+  otherwise.
+- **Addresses are checked, but a Solana typo cannot be.** Every address is
+  decoded in full before it is signed or read (`UOL-ADDR-001` to `-006`,
+  `docs/deviations.md` section 40): Bech32 and Bech32m checksums, the network's
+  prefix or version byte, EIP-55 on EVM destinations, 32 bytes for Solana.
+  Solana addresses carry no checksum, so a changed character that still decodes
+  to 32 bytes is a different valid key, and nothing here can tell.
 - **The sidecar's crypto is pure Python.** It is correct against published
   vectors and it is not constant-time. Do not sign real funds with it.
 - **The labs are wired through the index, not vendored.** `requirements.lock`
@@ -79,7 +107,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 56 Rust tests: the AST equality across the three languages, code-switching in
+- 75 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -89,10 +117,11 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 25 end-to-end tests: the demo in three languages, the chain table, the
+- 294 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
-  certified one.
+  certified one, the code generation targets (each compiled and run, then diffed
+  against the interpreter), the bindings, and the refusals each of them makes.
 - 12 transaction tests and 5 Solana tests: RLP encoding, the mainnet refusal,
   the "not implemented" refusal for chains without a proven writer, and real
   devnet runs that require anvil, `bitcoind -regtest` and
@@ -103,6 +132,62 @@ Read this before believing anything above.
   condition) and none at all (refused with the syntax to add), pure-call
   inlining, and each refusal.
 
+## What a compiled target adds to the limits
+
+The C target allocates built strings from a fixed one-megabyte arena. A program
+that concatenates more than that stops with `UOL-RUN-020` and a non-zero exit;
+the interpreter has no such ceiling, so a program that runs there can stop here.
+That is a resource limit, not a language difference, and it fails loudly rather
+than writing past the end. Everything else the C target cannot compile is refused
+when it is built, with a code, before any binary exists.
+
+The runtime refusals travel with the program too. `1 / 0`, `1 % 0`, an index
+outside a list and a conversion that cannot be made stop the interpreter with
+`UOL-RUN-013`, `UOL-RUN-004` and `UOL-RUN-010`; the C target already did, and the
+JavaScript target answered `Infinity`, `NaN`, `undefined` and `NaN` and kept
+going. JavaScript now checks each one and stops with the same code, and a
+non-finite float prints `inf`, `-inf` and `NaN` there as it does in the
+interpreter instead of `Infinity`.
+
+Every runtime refusal is checked the same way, and the programs nobody wrote by
+hand are checked by a seeded differential sweep ([`fuzz.md`](fuzz.md)). `tests/test_conformance_runtime.py`
+holds the smallest program that makes the interpreter stop with each code the
+compiled targets can reach - the `UOL-RUN-*` family, the loop checks and arity -
+and runs each one through the interpreter, the C binary and node, comparing the
+exit status, the code in the message and the output printed before stopping. A
+target may refuse a program when it is built, and then it has to name a code;
+what it may not do is run it and answer differently. That test is what found the
+loop, division-by-zero, index and conversion divergences rather than a reader.
+
+A loop's checks travel with it. The interpreter checks an invariant on entry
+and after every iteration (`UOL-LOOP-001`) and checks that a variant is an Int
+(`UOL-LOOP-002`) and strictly decreases (`UOL-LOOP-003`); the C and JavaScript
+targets emit the same checks with the same codes and stop the program where the
+interpreter would have stopped it. A `continue` inside a checked loop therefore
+runs the checks too, which is why such a loop is emitted with a small wrapper.
+The WebAssembly target has no string and so cannot report which check failed; it
+refuses a loop that carries an invariant or a variant with `UOL-CODEGEN-032`
+instead of running a program the interpreter would refuse.
+
+The C target refuses maps on purpose, and it is a boundary rather than a debt.
+In the interpreter `m["missing"]` is `Null`, so a map's value type is "a value or
+null"; C has no such type without a tagged value model. A map returning `0` for a
+missing key would be a lie and one that errored would be a divergence, so the
+target refuses with `UOL-CODEGEN-022` and says which of the two it is avoiding.
+Maps, and heterogeneous lists, are what a tagged value model would unlock; that is
+a redesign of this backend's representation, not an increment, and it is not on
+the roadmap because C's reason to exist is the key-and-signature path, not
+collections. See [`roadmap.md`](roadmap.md).
+
+The JavaScript target decides integer versus float division from the types the
+source settles; a division whose sides it cannot type is refused with
+`UOL-CODEGEN-027` rather than guessed, because JavaScript has one number type and
+guessing would make the answer depend on the target.
+
 The addresses in the demo are checked against published vectors: the Bitcoin
-address is the BIP-84 test vector for that mnemonic, and the Ethereum address is
-the well-known first account of the `test ... junk` mnemonic.
+address is the BIP-84 test vector for that mnemonic, encoded for regtest
+(`bcrt1...`; the mainnet form is `bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu`),
+and the Ethereum address is the well-known first account of the `test ... junk`
+mnemonic. Testnet and regtest derivations use the mainnet coin type in their
+paths (`m/84'/0'/...`), not SLIP-44's `1'`; that keeps one address set per seed
+across networks and is a choice, not a standard.

@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/deviations.md"
-commit: "13f580532c7c9f730892474c29c64639854866b1"
+source: "https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/deviations.md"
+commit: "eae94c7edeae1b2f34707e429c9363b36ac44d80"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/13f580532c7c9f730892474c29c64639854866b1/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/13f580532c7c9f730892474c29c64639854866b1"><code>13f5805</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eae94c7edeae1b2f34707e429c9363b36ac44d80/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eae94c7edeae1b2f34707e429c9363b36ac44d80"><code>eae94c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -25,7 +25,14 @@ and a disagreement between the two is an **error**, not a tie-break. Every
 chain agrees today. One encoding difference had to be normalised: `hd-wallet-lab`
 returns uncompressed public keys without the leading `04` byte, while the
 built-in returns them prefixed, so the comparison strips the prefix before
-comparing. The addresses themselves never differed. `chainlab` supplies chain parameters. `np-hard-lab`,
+comparing. The addresses themselves never differed.
+
+*Correction, 20 December 2026.* Once chain keys became a family plus a network
+(`btc-regtest`, section 26), the adapter looked the lab up by the full key and
+found nothing, so the cross-check silently stopped running and every derivation
+reported `uol builtin`. The adapter now maps the family, and the comparison is
+on the public key everywhere and on the address where the lab's encoding
+applies (it encodes Bitcoin-family addresses for mainnet only). `chainlab` supplies chain parameters. `np-hard-lab`,
 `ecdlp-lab`, `watchlab` and `pcc-lab` are imported and their presence is
 reported by `sidecar health`, but the language builtins that use them are Phase
 4 work. `curvecheck` is not published on PyPI (404), so `audit.curve` stays in
@@ -45,7 +52,10 @@ swap happens, and the README says so. The vectors that guard the swap are
 published ones (BIP-39, BIP-32, BIP-84, SLIP-0010, RFC 8032), so a replacement
 can be checked against the same tests.
 
-## 2. `broadcast` sends EVM and Bitcoin transactions; Solana still refuses
+## 2. `broadcast` sends EVM and Bitcoin transactions; Solana still refuses (superseded)
+
+*Superseded by section 18: Solana transfers are built, signed and proven on a
+real validator. The text below is kept as the record of the Phase 1 decision.*
 
 The specification lists `broadcast(node, tx)` as a Phase 1 primitive. This build
 parses it, type-checks it, requires the argument to be a local signature, and
@@ -71,13 +81,19 @@ Solana construction is **not implemented**. `sign` raises
 `not implemented in this release` rather than returning a transaction that
 cannot be sent, and a test asserts that refusal.
 
-## 3. No PCC at all
+## 3. No PCC at all (superseded)
+
+*Superseded by sections 20 and 22: `certify` and `verify` exist for the
+arithmetic fragment. The text below is the Phase 1 record.*
 
 The specification's Phase 3 introduces `certify` and `verify`. They do not exist
 here, not even as stubs. A `certify` that returned a proof-shaped object would
 be the single most misleading thing this repository could contain.
 
-## 4. Code generation is absent
+## 4. Code generation is absent (superseded)
+
+*Superseded by sections 30 and 31: JavaScript, WebAssembly (numbers) and C are
+emitted and diffed against the interpreter. The text below is the Phase 1 record.*
 
 WASM/JS, Kotlin, Swift, C and OCI backends are Phase 2 and Phase 5 work. The
 interpreter is the only execution path.
@@ -178,9 +194,15 @@ acceptable.
 
 **The finality mapping, which the owner did not specify:** an EVM read is
 `finalized` when the latest block is at or below the node's own `finalized` tag,
-otherwise `unfinalized`; a Bitcoin balance is read from the tip, so it is
-`rooted` once the chain is deeper than six blocks and `unfinalized` before that;
-a Solana read asks for `finalized` commitment and reports `finalized`. This is
+otherwise `unfinalized`; a Bitcoin-family balance is `finalized` when every
+output the read counted has at least six confirmations (scan height minus the
+output's height, plus one) and `unfinalized` otherwise; a Solana read asks for
+`finalized` commitment and reports `finalized`.
+
+Until 20 December 2026 the Bitcoin rule compared the *chain's* height with six,
+so on any chain taller than six blocks a balance was reported final even if its
+outputs were one block old, and it used the word `rooted`, which is Solana's.
+Both were wrong; the rule above replaced them (section 40). This is
 **designed-not-specified** and is the first thing to revisit if his intent
 differs.
 
@@ -489,11 +511,18 @@ translate-to-English mode; it is never the only way to format a program.
 either: they are hand-written, they carry long explanatory comments, and the
 three wallet examples exist precisely to be French and Arabic.
 
-**Not started in Phase 5:** `uol-lsp` (a language server needs incremental
-parsing and position mapping, neither of which exists), `uol-dbg` (a debugger
-needs breakpoints and a pause/resume protocol in the interpreter), and `uolpkg`
-(a package manager needs a registry, signature verification, a pinned lockfile
-and an SBOM story). They are listed as absent, not as partial.
+**What Phase 5 has, and what it does not.** All four tools exist and are tested
+against the real binary: `uol fmt`, `uol dbg` (section 24), `uol pkg` (sections 25
+and 26) and `uol lsp`. Each is narrower than its name suggests, and the narrower
+version is what is documented:
+
+- `uol lsp` answers diagnostics, formatting and hover over stdio. It has no
+  incremental parsing, no completion, no rename and no code actions; each request
+  re-parses the document. Nothing about it is claimed to be more than that.
+- `uol dbg` is a trace of a run: no breakpoints, no stepping, no pause/resume.
+- `uol pkg` verifies Ed25519 signatures against a trust file the caller passes
+  and installs from a local directory. There is no registry, no fetch, no
+  dependency resolution, no lockfile and no transitive trust.
 
 ## 24. Phase 5, second tool: `uol dbg`
 
@@ -689,7 +718,8 @@ network. For each, the identity that is checked against a local node:
 | `optimism-testnet` | chain ID 11155420 | ethereum-lists/chains `9208aeea` |
 | `base-testnet` | chain ID 84532 | ethereum-lists/chains `9208aeea` |
 | `avalanche-fuji` | chain ID 43113, genesis hash | ethereum-lists/chains `9208aeea` |
-| `sol-devnet` | UOL's own check, see below | registry-lab solana-devnet |
+| `sol-devnet` | genesis hash, by the mesh | registry-lab solana-devnet |
+| `sol-local` | none a registry can name; UOL refuses the mainnet genesis | UOL's devnet overlay |
 
 The five testnet entries (litecoin, dogecoin, arbitrum, optimism, base) were added
 to registry-lab for this, each with a pinned citation like every other entry: the
@@ -706,13 +736,24 @@ the case that repository documents an overlay for. UOL ships
 `registrylab.load(overlay, strict=False)`; the identity is the chain ID anvil is
 started with, which is what the mesh checks.
 
-**Solana's identity check is UOL's, not the mesh's.** The registry identifies
-Solana by genesis hash, and a local `solana-test-validator` has a genesis of its
-own that no registry can pin. So for the sol family UOL asks the node for its
-genesis and refuses the one hash that means mainnet
-(`uol_rpc.SOLANA_MAINNET_GENESIS`); every other genesis is a cluster UOL may
-touch. This is a documented weakening relative to the registry check and it is
-the only family where it happens.
+**Solana's identity check is the mesh's now (was: UOL's own).** rpc-mesh's
+`138f904` derives a `getGenesisHash` check for the Solana family the same way it
+derives a chain-ID check for EVM and a genesis check for Bitcoin, so a Solana
+cluster the registry can name is checked by the same code path as every other
+chain. The weakening that entry 28 used to describe is gone for those clusters.
+
+What remains, and why: a local `solana-test-validator` creates its own ledger on
+first start, so its genesis hash exists nowhere to cite. That chain is `sol-local`,
+and it is the one key where the registry check is skipped (`uol_mesh.mesh_for`
+skips it for a `*-local` key) and UOL keeps its own refusal of the mainnet
+genesis (`uol_rpc.SOLANA_MAINNET_GENESIS`). It is a narrower exception than the
+old one, it is written here rather than implied, and the honest summary is: a
+local validator has no identity a registry can name, so UOL names the gap.
+
+**The mesh wins where the two disagree.** With `138f904`, Bitcoin's identity is
+checked by the mesh with `getblockhash` and `getblockchaininfo`'s `chain` field,
+which are the same two facts UOL's own network check used. No disagreement was
+found; where one would appear, the mesh's answer is the one UOL reports.
 
 **A chain key and the node must name the same network.** `UOL-NET-004` refuses a
 chain key whose network the node contradicts, and it runs before the node is
@@ -765,3 +806,493 @@ the builtin outright (`UOL-MODE-003`).
 **Not built:** a per-method allowlist, a read-only variant, and any way to
 declare a raw call's expected shape. Those are the obvious next steps and none
 of them is claimed here.
+
+## 30. Code generation: JavaScript works for the pure subset, WebAssembly for numbers
+
+`uol build --target js` emits an ES module for a program with no chain, no key
+and no network. That subset is the honest one for a backend written in an
+afternoon: ints, floats, strings, booleans, lists, maps, functions (including
+recursion), `if`/`while`/`for`, `return`, `break`/`continue`, `assert`, `print`,
+and the pure builtins `len`, `str`, `int`, `keys`, `type`, `range`.
+
+Everything else refuses with a code (`UOL-CODEGEN-001` to `-005`), which is the
+same rule the rest of the project follows: an unimplemented thing says so.
+
+**WebAssembly exists now, for numbers, and it is executed in CI.** `--target
+wasm` emits a real module: a hand-written binary encoder, no `wat2wasm`, no
+toolchain. It compiles 64-bit integers, arithmetic, comparisons, `if`, `while`,
+assignment, `assert` (a failed assertion traps) and `print` through one host
+import `env.print(i64)`; the module exports `run`.
+
+The engine question is settled: node is already in the test environment for the
+JavaScript backend, and it carries a WebAssembly engine, so the test builds the
+module, instantiates it and diffs its output against the interpreter's. A target
+that cannot be run in CI is not shipped, and this one can be.
+
+What it does **not** compile, each refused by code rather than dropped:
+
+| construct | code | why |
+| --- | --- | --- |
+| a function | `UOL-CODEGEN-011` | a function type and a frame per call |
+| a string, float, list, map, `for` | `UOL-CODEGEN-012` | a linear-memory model: allocation, a calling convention, and a formatter that reproduces `print` byte for byte |
+| a name with no local slot | `UOL-CODEGEN-013` | it cannot happen through the checker; if it does, it says so |
+| `--target wasm` without `--out` | `UOL-CODEGEN-014` | it writes a binary, not text |
+
+**C is next**, before Kotlin and Swift, because a C compiler runs here and a
+backend nobody has executed is a claim. It exists now: section 31.
+
+**Kotlin and Swift refuse by name.** `--target kotlin` is `UOL-CODEGEN-030` and
+`--target swift` is `UOL-CODEGEN-031`, each saying that there is no toolchain for
+it in this environment, so a backend could not be run here and would be a claim
+rather than a feature. They are named rather than left to fall through as
+"unknown target", because the difference matters: an unknown target is a typo, a
+named refusal is a decision with a reason, and the reason is the same rule that
+made C come before them.
+
+**Number formatting was a divergence and is not one any more.** The interpreter
+printed an integral float as `4.0` and the module printed `4`. Rather than box
+every float in the module, the interpreter changed: one formatting rule for every
+target (spec section 7b), so both print `4`, `type()` still reports `Float`, and
+`7 / 2` is `3` on both sides. A test builds the same program both ways and diffs
+the output, so a future divergence fails CI instead of appearing in a report.
+
+**Not built:** a type checker for the emitted JavaScript (the program is already
+checked by `uol check`, but the module is not), source maps, tree shaking,
+`--target` for any other platform, and any form of linking against the sidecar.
+
+## 31. C: what a memory model costs, and why the output still matches
+
+`uol build --target c` writes one C11 translation unit. It compiles integers,
+strings, booleans, functions with declared types, `if`, `while`, `break`,
+`continue`, `return`, `assert` and `print`. The test runs `cc -std=c11 -Wall
+-Wextra -Werror` over `examples/c.uol`, executes the binary and diffs the output
+against the interpreter's, so this is a target that runs rather than a claim.
+
+**Strings are built in a fixed arena, and that is stated rather than hidden.** A
+string is `const char *`. A literal or a parameter is already a string;
+concatenation, `str()` and a float built as text allocate from a static one
+megabyte arena, and a program that fills it stops with `UOL-RUN-020` instead of
+writing past the end. The interpreter has no such limit, so this is a real
+difference between the target and the language: it is a resource ceiling, it is
+loud, and `docs/limits.md` says so. Lists are in the arena too, with their element type in their C type:
+`__uol_list *` for an int list is a different type from one for a str list, which
+is how `xs[0]` has a type before the program runs. Indexing is checked
+(`UOL-RUN-004`), a list prints the way the interpreter prints it, and `len`
+works. A list whose elements do not share one type, an empty list (which has no
+element type to give C), and a list of lists are refused with `UOL-CODEGEN-029`.
+`for` iterates a list, with `break` and `continue` behaving as they do in the
+interpreter. `int("42")` parses with the interpreter's rule (trim, then the whole string has to
+be a number, `UOL-RUN-010` otherwise). One small difference is stated rather than
+hidden: the interpreter trims Unicode whitespace and the emitted code trims ASCII
+whitespace, so a string padded with a non-breaking space refuses here instead of
+parsing there.
+
+Maps are the one construct left, and the reason is not the memory model. In the
+interpreter `m["missing"]` is `Null`, so a map's value type is "a value or null",
+and C has no such type without a tagged value model. A map that returned `0` for a
+missing key would be a lie, and a map that returned an error where the interpreter
+returns `null` would be a divergence, so the C target refuses maps with
+`UOL-CODEGEN-022` and says why. The honest way to add them later is a tagged value
+model, which would also make heterogeneous lists possible; that is a redesign of
+this backend's representation, not an increment. Looping over a string refuses for
+the same family of reasons: a string's characters are not a list of one element
+type.
+
+Concatenation itself follows the interpreter, which displays the other side: `"a"
++ 1` is `"a1"`, `1.5 + "!"` is `"1.5!"`. The pure builtins `len`, `str`, `int`
+and `type` are compiled; `len` counts UTF-8 characters, not bytes, because the
+interpreter counts characters.
+
+**Floats compile, and they print the way the interpreter prints them.** C has no
+shortest-round-trip printer, so the generated file carries a formatter that
+searches for the fewest digits whose `strtod` gives back the same bits and then
+lays them out positionally, which is exactly what spec 7b asks for: `4.0` prints
+`4`, `0.1 + 0.2` prints `0.30000000000000004`, `1e20` prints
+`100000000000000000000`. The test prints the same values through the interpreter
+and through the compiled binary and diffs them.
+
+**The operators follow the language, and the language changed.** The first
+interpreter refused `1 + 2.5` with `UOL-RUN-014`, and the C backend matched it.
+That rule was an accident of the first interpreter, not a decision, so it was
+replaced (section 33): mixed arithmetic widens, comparisons compare numerically,
+two ints stay integers, and only what has no meaning is refused. The C backend
+follows section 5b, including `UOL-RUN-013` for integer division by zero, which
+is undefined behaviour in C and so is checked in the emitted code. Equality
+across types is structural as everywhere else: `1 == "1"` is `false`, and two
+strings compare with `strcmp` rather than by pointer.
+
+**Type inference, not a type checker.** C needs a type for every name. The
+backend infers one per expression: an integer literal is `long long`, a string
+literal is `const char *`, a comparison is `bool`, and a function's type comes
+from its declaration. A value whose type does not match the binding it is given
+is refused (`UOL-CODEGEN-025`) rather than widened, because the interpreter
+would have failed on it and C would have silently converted. A function with an
+untyped parameter is refused (`UOL-CODEGEN-021`): the interpreter lets you write
+`fn f(a)` and the C backend cannot guess what `a` holds.
+
+**Names are mangled.** A UOL function called `main` is not C's `main`, and a
+variable shadowed in an inner block is a distinct C variable, so every UOL name
+becomes a C identifier with a suffix (`uol_fn_add`, `n_2`). Function parameters
+get their own prefix (`p_a_0`), because a parameter and a local of the same name
+in the same function must not collide.
+
+**Output before a failure is output.** The interpreter used to collect printed
+lines and emit them only if the program finished, so a program that printed and
+then failed printed nothing, while every compiled target printed as it went.
+That is the same class of divergence as the float formatting in section 30, and
+it was fixed the same way: in the language, not in the backend. `uol run` now
+writes the lines produced before the diagnostic, and the test asserts the
+compiled binary and the interpreter produce the same partial output and both
+exit non-zero.
+
+**What it refuses, and why each is a refusal rather than a gap:**
+
+| construct | code |
+| --- | --- |
+| a node declaration | `UOL-CODEGEN-001`: no chain in a C program |
+| a sidecar builtin | `UOL-CODEGEN-002`: needs a node, a key or the sidecar |
+| an agent, `spawn` | `UOL-CODEGEN-003`: no sandbox is emitted |
+| a secure zone, entropy | `UOL-CODEGEN-004`: key material never reaches this backend |
+| `mode sign` | `UOL-CODEGEN-005`: signing and broadcasting are not compiled |
+| a list, map, concatenation, `for`, indexing | `UOL-CODEGEN-022` |
+| an operator combination with no meaning (`true + 1`, `"a" - 1`) | `UOL-RUN-014`, the interpreter's own code |
+| an untyped parameter or return | `UOL-CODEGEN-021` |
+| a type mismatch | `UOL-CODEGEN-025` |
+| a call to an undeclared function, or with the wrong arguments | `UOL-CODEGEN-026` |
+| two functions with the same name | `UOL-CODEGEN-024` |
+| `break` or `continue` outside a loop | `UOL-CODEGEN-023` |
+
+**Not built:** linking against the sidecar, a runtime with an allocator (which is
+what would unlock concatenation and collections), structs, and any use of C's
+preprocessor or headers beyond `stdbool`, `stdio`, `stdlib` and `string`. The generated
+file is a single unit with no build system; the caller runs `cc` on it, which is
+what the test and `examples/c.uol` show.
+
+## 32. Bindings: the language called from Python, not reimplemented for it
+
+`crates/uol-abi` is a shared library that takes a UOL source string, checks it,
+and calls its functions through the same interpreter `uol run` uses.
+`bindings/python/uol` is a thin ctypes wrapper: it converts values, refuses what
+has no UOL counterpart, and raises the code the library returned. `examples/bindings.uol`
+is the module both are tested on.
+
+The alternative was to emit Python source per module, the way `--target js` emits
+a module, and it is worse for this job: a compiled module would be a second
+implementation of arithmetic, string formatting and error handling, and the two
+would drift the way the float formatting drifted (section 30). Calling the
+interpreter means a value is computed once, by the language.
+
+What it costs: a module call is an interpretation, not compiled code, so it is
+slower than the C or JavaScript targets. That is the right trade at this size,
+and it is why the C target still exists for programs that need to be fast or
+embedded.
+
+**The boundary refuses host values, not UOL values.** A set, bytes, a dict with a
+non-string key or a non-finite float is `UOL-BIND-001`, because there is nothing
+to pass. A wrong *UOL* type is not refused at the boundary: UOL does not
+type-check a call's arguments against declared parameter types at runtime, so
+`add(2, "x")` returns `"2x"` from Python exactly as it does from a UOL program.
+Adding a stricter check at the boundary would make a module that runs under `uol
+run` fail under Python, and this project treats output that depends on how you
+ran it as a bug, not a feature. When UOL grows a real runtime type check, the
+bindings get it for free, because they call the same interpreter.
+
+**A module is imported, not executed.** Top-level `let`s are allowed and are
+evaluated at the start of each call; any other top-level statement is
+`UOL-BIND-003`. So a module has no state between calls, two calls with the same
+arguments return the same value, and an import cannot print into the host's
+stdout or reach a chain. A module with a node, a secure zone, entropy, an agent or
+`mode sign` is refused at load (`UOL-BIND-004`) rather than failing halfway
+through a call.
+
+**JavaScript takes the other road on purpose.** `uol build --exports` emits an ES
+module that exports the module's functions, so a Node program imports UOL
+functions and calls compiled code rather than the interpreter. It is the
+JavaScript target with an export list: same helpers, same expressions, same
+refusals, plus an arity check that throws `UOL-ARITY-001`. The trade is explicit:
+Python calls the interpreter (slower, and one implementation of every value),
+JavaScript calls compiled code (faster, and a second path that CI keeps honest by
+diffing it against the interpreter). Both are tested that way, so the choice is
+about speed at the call site, not about which one is allowed to be right.
+
+**Not built:** Kotlin and Swift (no toolchain here, so they refuse by name),
+thread safety (one module is one interpreter, unlocked), and any capture of
+module-level output, which cannot exist while module-level `print` is refused.
+
+## 33. Numbers: one rule, decided once, enforced everywhere
+
+The rule that mixed arithmetic is a runtime error was an accident of the first
+interpreter, not a decision: `1 + 2.5` failed with `UOL-RUN-014` because the
+operator table was written per type pair and nobody had asked what the language
+should do. The C backend then faithfully copied the accident, which is how a
+backend makes a mistake look like a specification.
+
+The rule is now written down (spec 5b) and it is the one a reader expects:
+mixed arithmetic widens to float, comparisons compare numerically across int and
+float, two ints stay integer arithmetic so `7 / 2` is `3`, and only what has no
+meaning is refused. The interpreter implements it first, and every target
+follows.
+
+The interesting part is JavaScript. It has one number type, so `7.0` and `7` are
+the same value and integer versus float division cannot be decided at run time.
+The target therefore decides from the source: `crates/uol-core/src/typing.rs`
+infers a type for every expression from literals, declared types and function
+signatures, and the emitter picks truncating or widening division from that. Where
+the source does not settle the type of a side (an untyped parameter, a builtin
+result), the division is refused with `UOL-CODEGEN-027` rather than guessed,
+because guessing here means a value that depends on which target ran the program.
+
+C has both types, so it follows the rule directly. WebAssembly compiles integers
+only and still refuses floats by code. Both bindings inherit whichever they call:
+Python calls the interpreter, JavaScript calls the compiled module.
+
+**Not built:** an inference that survives every construct (an untyped parameter
+stays `Unknown` rather than being inferred from call sites), float formatting in
+WebAssembly, and a type annotation syntax beyond `let x: float`.
+
+## 34. What a program may ask a node: proposed, and behind a flag
+
+`raw_rpc` is the escape hatch, and today its only guard is that the node is
+declared and its identity is checked. What a program may *ask* was not part of the
+language at all. RFC 0001 in
+[governance](https://github.com/simomistralii/governance/blob/main/rfcs/0001-node-method-allowlist.md)
+proposes a per-node `allow` clause and a read-only run, and both are implemented
+here **behind the flag and opt-in**: a node with no `allow` clause behaves exactly
+as it does today, and `--read-only` is off unless a run asks for it.
+
+This is not shipped protection, and nothing in this repository may describe it as
+such until the RFC is accepted and the default flips.
+
+**The clause.** `node eth = rpc(...) chain "eth" network "devnet" allow
+"eth_getBalance", "eth_call"` limits `raw_rpc` on that node to the methods listed;
+anything else is `UOL-RPC-020`, raised before a socket is opened. `allow *` is
+permitted and means what it says. A node with no clause is unchanged.
+
+**The flag.** `uol run --read-only` is a closed boundary, and closed means an
+allowlist rather than a filter on the obvious calls: only `len`, `str`, `int`,
+`type`, `keys` and `range` are permitted, plus `raw_rpc` restricted to a fixed
+table of reads. Everything else is `UOL-RPC-022`, including `sign`, `broadcast`,
+`balance`, `history`, `mnemonic`, `audit`, `key_handle` and any builtin added
+later; `raw_rpc` with a method off the table is `UOL-RPC-021`; an agent or a
+`spawn` is `UOL-RPC-023`, because a sandbox could do any of the above. The tests
+assert the half that matters: on refusal the backend records no call at all, so
+the signer was not asked and the transport was not used. A read, by contrast, does
+reach the transport, which is what makes the refusals mean something.
+
+**Where it does not apply.** The compiled targets and the bindings never had this
+gap: C and JavaScript refuse every sidecar builtin and `mode sign` outright
+(`UOL-CODEGEN-002`, `-005`), and a bindings module that needs the sidecar is
+refused at the call (`UOL-BIND-005`) or at load (`UOL-BIND-004`). `--read-only` is
+an interpreter flag; the compiled targets are already closed.
+
+**What it does not solve.** A node can still lie about an answer it is allowed to
+give, an allowlisted read still tells the node which methods a program calls, and
+a program that needs a method nobody listed needs a human to add it. A third-party
+demo should still run against a mock or an isolated test network; nothing here
+changes that advice.
+
+**Codes.** `UOL-RPC-020`, `-021`, `-022` and `-023`. The first draft of this work
+reused `UOL-RPC-011` and `-012`, which the sidecar already uses for "a node call
+must name its chain" and "rpc-mesh is not available"; the refusal index caught it,
+because every code in the tree is listed there and a duplicate shows up as two
+different messages under one row.
+
+## 35. Agents get a lifecycle, and a failure becomes a value
+
+An agent used to have one observable outcome: `spawn` returned a map if the body
+succeeded, and a failure anywhere inside the body aborted the whole program with
+that error. That is wrong for the construct's own purpose. An agent exists so that
+untrusted or expensive work happens in a box; a box whose contents can end the
+program is not a box.
+
+**The lifecycle.** A run is *declared*, *spawned*, runs to completion, and ends in
+one terminal state: `finished` or `failed`. There is no observable `running` state
+and this entry does not claim one: an agent body runs inside the `spawn` that
+started it, on the same thread, and inventing a running state would be a lie about
+concurrency. Every run is recorded in the interpreter (`AgentRun`: name, terminal
+status, steps used, and the code and message when it failed), and `uol dbg` prints
+that record, one line per run, after the program's own output.
+
+**A failure is a value.** The map `spawn` returns now carries `status`
+(`finished` or `failed`) and `error` (a map with `code` and `message`, or `null`),
+alongside the `agent`, `steps`, `output` and `value` it already had. A caller
+branches on `r["status"]`. A budget overrun (`UOL-AGENT-001`) and an assertion
+failure (`UOL-RUN-001`) are both ordinary failed reports, so a runaway agent is the
+caller's problem to handle rather than the program's death.
+
+**What is unchanged, on purpose.** The sandbox is the same: a fresh scope stack, its
+own output buffer, its own step budget, a mode ceiling, no nesting, and no way to
+read the caller's bindings. That last one is proved by the checker, not by the
+interpreter: an agent body that reads a name bound outside it is `UOL-AGENT-006`
+when the body reads key material and `UOL-NAME-003` otherwise, before anything
+runs. The tests assert the four things that matter: a runaway stops at its budget
+and the program continues, a failing agent reports failure and the program
+continues, a finished agent reports its value and its steps, and an agent body
+cannot see the caller's secrets.
+
+**Not built, and not claimed:** persistence across runs, scheduling, inter-agent
+messaging, and any form of concurrency. The specification's `plan`, `act` and
+`memory` phases are still not implemented; an agent is one construct with a real
+boundary and a recorded outcome, and this entry says exactly that.
+
+**Surface.** Nothing here changes the language's grammar: `spawn` already existed
+and the map it returns gained two fields, which is additive to a value rather than
+to the surface. That matters while RFC 0001 is in Discussion, because a language
+change would have to wait for it.
+
+## 36. `--json` means JSON on the failure path too
+
+`uol run --json` and `uol check --json` printed a JSON object on success and prose
+on stderr on failure, which meant a tool that parsed them had to parse two
+formats, and the failure path is the one a tool most needs. Both now print one
+JSON object either way:
+
+```
+{"ok": false, "error": {"code": "UOL-RUN-001", "message": "...", "line": 3, "column": 1, "hint": null}}
+```
+
+The diagnostic still goes to stderr in its human form, so a person running the
+command sees what they always saw; the JSON is the machine's copy. This is output,
+not surface: no grammar changes, and it is additive to what the payload already
+carried.
+
+`uol run --json` also carries the agent lifecycle now: an `agents` array with each
+run's name, terminal status, steps, and the code and message when it failed. That
+is the same record `uol dbg` prints as lines, and the tests check both.
+
+## 37. An agent run leaves a record; nothing resumes it
+
+**The question.** The lifecycle says how an agent ended, but the record dies with
+the process. Should a run be able to persist what happened, and should a later run
+pick up an unfinished agent where it stopped?
+
+**What was decided, and why.** The record is written; resumption is refused. A run
+with `--agent-record FILE` appends one JSON object per agent - name, terminal
+status, steps, the code and message when it failed, what the agent printed and what
+it returned - and `uol agents --record FILE` reads the file back, in text or with
+`--json`. That is a record of what happened, which is what an operator needs after
+the fact.
+
+Resumption is not implemented, and not because it is hard: an agent's body is
+interpreted inside the `spawn` that started it, with its scope on the interpreter's
+stack. There is no serialisable program counter, no continuation and no checkpoint
+of a half-run scope, so "resume" would mean re-running the agent from the top and
+calling it a continuation. The docs say so rather than shipping a word that is not
+true.
+
+**What it changes for a caller.** Nothing in the language: no keyword, no builtin,
+no grammar. `--agent-record` and `uol agents` are CLI surface, and a program that
+does not pass the flag behaves exactly as before. The refusal when a record cannot
+be written or read is `UOL-AGENT-008`, with the path and the reason - including a
+file that is not a record, which is refused by line number rather than skipped.
+
+**Alternatives.** Writing the record only at the end of the program was rejected:
+a program that fails after an agent finished would lose the agent's record, which
+is the case where it matters most. Writing a binary snapshot to allow resumption
+was rejected as a promise the interpreter cannot keep. Storing the record in the
+audit log was rejected: the audit log is hash-chained and answers a different
+question (who touched a key), and mixing the two would make both harder to read.
+
+## 38. A run-wide agent budget, and a spawn that says why it did not run
+
+**The question.** Each agent declares its own budget, so a program that spawns
+twenty agents spends twenty budgets. Is there a limit for the run, and what does a
+spawn that cannot run do?
+
+**What was decided, and why.** `uol run file.uol --agent-steps N` caps the steps
+every agent in the run may use together. When the cap is reached, a `spawn` does
+not run the agent body: it returns a report with `status: "skipped"`, an error map
+with `UOL-AGENT-009` and a message saying how much of the budget was used and which
+agent did not run, and the lifecycle record carries the same. The program carries
+on, because a skipped agent is a value the caller branches on, exactly like a failed
+one - the alternative, ending the program, would make a limit an outage.
+
+**Why a skipped status and not an error that ends the run.** The lifecycle already
+distinguishes `finished` and `failed`, and both are values. `skipped` is the third
+honest outcome: the agent did not run, and the reason is not a fault in the agent.
+A status of `finished` with an empty value would be a lie, and an error that stops
+the program would take down work that is not at fault.
+
+**Why the flag and not a declaration.** A budget on the agent is a property of the
+agent; a budget on the run is a property of the operator. Putting it in the source
+would mean editing a program to limit a machine, which is the wrong place for a
+resource policy. The flag is CLI surface: no keyword, no builtin, no grammar.
+
+**Determinism.** Agents still run in the order the program spawns them, so the same
+program with the same flag spends the same budget in the same places. This is not a
+scheduler: there is no clock, no queue and no concurrency, and the docs say so.
+
+**Alternatives.** Refusing `spawn` past the cap at check time was rejected: the
+number of spawns can depend on data. Making the cap an error that ends the program
+was rejected for the reason above. A silent no-op was rejected outright - that is
+the failure mode this project exists to refuse.
+
+## 39. No clock in the scheduler: a boundary, not a gap
+
+**The question.** The run-wide budget stops a program from spending unlimited agent
+steps. Should the runtime also schedule agents - run them later, in the background,
+on a timer, or concurrently?
+
+**What was decided.** No. There is no clock, no queue and no concurrency, and this
+is a deliberate boundary rather than an item waiting for time.
+
+**Why.** A program runs to completion in one process. A "later" inside that process
+can only mean one of two things, and both would be dishonest: a wall-clock wait,
+which makes the same program produce different results on a loaded machine, or a
+background thread, which this interpreter does not have and cannot pretend to have.
+Either would be a promise about time the runtime cannot keep, and a scheduled agent
+that "did not run yet" when the program exits is a lie about what happened. The
+honest version of scheduling is a different execution model - a durable process with
+a queue - and that is a separate program, not a flag on this one.
+
+**What the boundary still gives you.** Agents run in the order the program spawns
+them; each has its own budget; the run has a budget; every run leaves a terminal
+record that can be written to a file and read back after the process is gone; and a
+spawn past the run budget is `skipped` with `UOL-AGENT-009` and a reason. That is
+enough for an operator to see what happened and why, which is what the scheduling
+request was actually about.
+
+**What would change this.** A durable runtime: a queue, a clock, and a record that
+can be resumed. That is not a language-surface change, but it is a different program
+with its own failure modes, and it would need its own RFC before it was built here.
+
+## 40. Addresses are decoded in full before anything is signed or read
+
+**What was wrong.** Until 20 December 2026 the sidecar decoded a Bech32 address
+without verifying its checksum, did not compare its prefix with the chain's
+network, and paid every Base58 address with a P2PKH script whatever its version
+byte. A one-character typo became a valid-looking output to a program nobody
+controls; an address on another network was accepted; and a P2SH address (`3...`,
+`2...`) was paid to a script that can never be spent. An EVM transaction with no
+`to` (or a misspelt `"To"`) became a contract creation that kept its value. The
+example `examples/send.btc.uol` itself carried an address with a bad checksum,
+and nothing noticed.
+
+**What happens now.** One rule set, in two places with the same codes:
+
+| check | rule | code |
+| --- | --- | --- |
+| Bech32 / Bech32m | full BIP-173 / BIP-350 decode: checksum, case, length, padding; version 0 must be Bech32, 1 and above Bech32m | `UOL-ADDR-001` |
+| network | the prefix or version byte must belong to the chain's network | `UOL-ADDR-002` |
+| EVM destination | the recipient of a signature must carry its EIP-55 checksum; one-case addresses are accepted for reads | `UOL-ADDR-003` |
+| EIP-55 | a mixed-case address must match its checksum | `UOL-ADDR-004` |
+| witness version | version 1 must be 32 bytes (Taproot); versions 2 to 16 are valid encodings nothing spends today, and are not paid | `UOL-ADDR-005` |
+| contract creation | a transaction without `to` is refused unless it says `"create": true` and carries init code | `UOL-ADDR-006` |
+| Solana | Base58 that decodes to exactly 32 bytes | `UOL-ADDR-001` |
+
+`crates/uol-core/src/address.rs` refuses literal addresses when the program is
+checked: the `to` of a transaction passed to `sign` (a map literal or a name
+bound to one) and the address given to `balance` and `history`. The interpreter
+applies the same function to computed addresses before calling the sidecar, and
+`sidecar/uol_address.py` is the authority for everything that reaches it: the
+Bitcoin output script is derived from the decoded address type (P2PKH, P2SH,
+P2WPKH, P2WSH, P2TR), never guessed from its first characters.
+
+**What it cannot catch.** A Solana address has no checksum: a changed character
+that still decodes to 32 bytes is a different, valid key. The only defence there
+is an address the user has confirmed before, which is the allowlist the
+specification describes for scam detection and is not built yet.
+
+**Derivation follows the network too.** Dogecoin testnet and regtest addresses
+were encoded with the mainnet version byte (`D...`); they now use their own
+(`n...`, `m...`), like Bitcoin and Litecoin already did.

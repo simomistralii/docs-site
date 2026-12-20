@@ -200,14 +200,20 @@ nav:
               - labs/uol/SPEC.md
               - labs/uol/ar/index.md
               - labs/uol/ar/refusals.md
+              - labs/uol/benchmarks.md
+              - labs/uol/bindings.md
               - labs/uol/changes.md
               - labs/uol/deviations.md
               - labs/uol/fr/index.md
               - labs/uol/fr/refusals.md
+              - labs/uol/fuzz.md
               - labs/uol/guide.md
               - labs/uol/limits.md
               - labs/uol/orchestra.md
               - labs/uol/phase0-spec.md
+              - labs/uol/progress.md
               - labs/uol/refusals.md
+              - labs/uol/roadmap.md
+              - labs/uol/status.md
   - About this site: about.md
 # nav:end
