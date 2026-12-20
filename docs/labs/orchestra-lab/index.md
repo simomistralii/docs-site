@@ -1,11 +1,11 @@
 ---
 title: "orchestra-lab"
 lab: "orchestra-lab"
-source: "https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/README.md"
-commit: "e5cf1024cf76c93e6eaf483c138157c006a56952"
+source: "https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/README.md"
+commit: "283c0c82065927bbc7dffd478ee107178c4a1f35"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/README.md"><code>simomistralii/orchestra-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/orchestra-lab/tree/e5cf1024cf76c93e6eaf483c138157c006a56952"><code>e5cf102</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/README.md"><code>simomistralii/orchestra-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/orchestra-lab/tree/283c0c82065927bbc7dffd478ee107178c4a1f35"><code>283c0c8</code></a>. This page is a copy: the repository is the source of truth.</div>
 <p align="center" markdown="1">
   <img src="assets/banner.svg" alt="orchestra-lab: Bitcoin Core, geth and Agave behind rpc-mesh, indexed by indexer-lab" width="100%">
 </p>
@@ -16,7 +16,7 @@ commit: "e5cf1024cf76c93e6eaf483c138157c006a56952"
   <img alt="Images pinned by digest" src="https://img.shields.io/badge/images-pinned%20by%20digest-fb923c">
   <img alt="Nodes: no route out" src="https://img.shields.io/badge/nodes-no%20route%20out-22d3ee">
   <img alt="Hosted APIs: none" src="https://img.shields.io/badge/hosted%20APIs-none-34d399">
-  <a href="https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center" markdown="1">
@@ -46,7 +46,7 @@ all agree on them.
 | **Images** | official ones only, pinned by digest; Bitcoin Core built from its release tarball, its SHA-256 the one 14 builders signed |
 | **Network** | the nodes have no route out of the machine; only rpc-mesh and the index API are published, on 127.0.0.1 |
 | **Secrets** | none in the repo: bitcoind makes a fresh RPC cookie each start (Compose), or a Secret is generated at deploy time (Kubernetes) |
-| **Tested by** | 76 tests, a CI job that runs the whole stack and the demo, and a CI job that runs it on a kind cluster |
+| **Tested by** | 78 tests, a CI job that runs the whole stack and the demo, and a CI job that runs it on a kind cluster |
 
 ## Quick start
 
@@ -123,8 +123,12 @@ registry-lab with two local chains added (geth's dev chain, ID 1337, and this
 validator's genesis), asks every node registry-lab's identity checks
 (`getblockhash 0` and `getblockchaininfo.chain` for Bitcoin, `eth_chainId` for
 geth, `getGenesisHash` for Solana), and stops everything if one answers wrong.
-Then it writes the configs for rpc-mesh and indexer-lab with the same checks
-inline, so both keep asking them every time they reconnect.
+Then it exports that registry exactly as `registry-lab export` does, to
+`chains.json`, reads it back the way rpc-mesh will, and stops unless rpc-mesh
+derives the very same checks from it. rpc-mesh's config only points at that
+bundle (`"registry": "/state/chains.json"`) and lists endpoints; indexer-lab
+gets the geth chain inline. Both keep asking the checks every time they
+reconnect.
 
 A test validator makes a new genesis for every new ledger, so its hash cannot
 be known in advance. The first bootstrap records it (trust on first use); every
@@ -143,7 +147,7 @@ What it sends:
 * **Bitcoin**: a wallet, 101 blocks mined to it, 1.5 BTC to a second address, one block to confirm it.
 * **geth**: a plain transfer of 1 ETH, a contract deployment, and one call that makes the contract
   forward 0.25 ETH (an internal transfer only traces show) and emit an ERC-20 `Transfer` event.
-  The contract is 69 bytes assembled from opcodes in [`src/orchestralab/evm.py`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/src/orchestralab/evm.py),
+  The contract is 69 bytes assembled from opcodes in [`src/orchestralab/evm.py`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/src/orchestralab/evm.py),
   so no compiler is needed; the tests run it on a small interpreter of exactly those opcodes.
 * **Solana**: an airdrop of 2 SOL to a fresh account, from the validator's faucet.
 
@@ -178,14 +182,14 @@ writes what it sent and what it found.
 | [rpc-mesh](../rpc-mesh/index.md) | the one door to every node: identity re-checks, health, circuit breaker, the single-shot send path; `GET /health` is the stack's health page |
 | [indexer-lab](../indexer-lab/index.md) | indexes geth through the mesh from block 1, checking every block against its hashes; its API serves the address histories the demo reads |
 
-Two things turned up while wiring them together, and both are handled here:
+Two things turned up while wiring them together, and both are fixed upstream:
 
-* rpc-mesh's `registry` bundle loader reads `genesis_hash` and
-  `identity_checks`, but registry-lab's `export` writes `genesis.hash` and no
-  checks, so a Solana chain loaded that way had no identity check at all. The
-  bootstrap therefore writes each chain *inline* in the mesh config, checks
-  included, straight from registry-lab's `identity_checks()`. A later PR to
-  either lab could make the two formats meet.
+* rpc-mesh used to drop the genesis hash and the Bitcoin network name from a
+  `registry-lab export` bundle, so Bitcoin and Solana chains loaded that way had
+  no identity check. It now reads them
+  ([rpc-mesh#3](https://github.com/simomistralii/rpc-mesh/pull/3)), and the
+  mesh here takes its chains from that bundle; indexer-lab pins the same rpc-mesh
+  ([indexer-lab#7](https://github.com/simomistralii/indexer-lab/pull/7)).
 * indexer-lab's API answered only to `localhost`, so other containers could not
   reach it by name. It now has `serve --allow-host`
   ([indexer-lab#1](https://github.com/simomistralii/indexer-lab/pull/1)).
@@ -217,14 +221,14 @@ $ kubectl -n orchestra-lab logs job/demo
 <!-- k8s:start -->
 | file | objects |
 | --- | --- |
-| [`k8s/bitcoind.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/bitcoind.yaml) | Service bitcoind, StatefulSet bitcoind |
-| [`k8s/demo.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/demo.yaml) | Job demo |
-| [`k8s/geth.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/geth.yaml) | Service geth, StatefulSet geth |
-| [`k8s/indexer.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/indexer.yaml) | Service indexer-api, StatefulSet indexer |
-| [`k8s/mesh.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/mesh.yaml) | Service mesh, StatefulSet mesh |
-| [`k8s/namespace.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/namespace.yaml) | Namespace orchestra-lab |
-| [`k8s/networkpolicy.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/networkpolicy.yaml) | NetworkPolicy local-only |
-| [`k8s/solana.yaml`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/k8s/solana.yaml) | Service solana, StatefulSet solana |
+| [`k8s/bitcoind.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/bitcoind.yaml) | Service bitcoind, StatefulSet bitcoind |
+| [`k8s/demo.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/demo.yaml) | Job demo |
+| [`k8s/geth.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/geth.yaml) | Service geth, StatefulSet geth |
+| [`k8s/indexer.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/indexer.yaml) | Service indexer-api, StatefulSet indexer |
+| [`k8s/mesh.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/mesh.yaml) | Service mesh, StatefulSet mesh |
+| [`k8s/namespace.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/namespace.yaml) | Namespace orchestra-lab |
+| [`k8s/networkpolicy.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/networkpolicy.yaml) | NetworkPolicy local-only |
+| [`k8s/solana.yaml`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/k8s/solana.yaml) | Service solana, StatefulSet solana |
 <!-- k8s:end -->
 
 What differs from Compose, and why:
@@ -239,9 +243,13 @@ What differs from Compose, and why:
   and API share one pod so that they share one volume.
 * **Solana's seccomp.** Compose runs the validator under Docker's default
   profile plus the three `io_uring` calls Agave needs
-  ([`docker/agave/seccomp.json`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/docker/agave/seccomp.json)). A custom profile
+  ([`docker/agave/seccomp.json`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/docker/agave/seccomp.json)). A custom profile
   in Kubernetes has to be a file on every node, so there the validator's
   container alone runs `Unconfined`.
+* **No service links.** Kubernetes would hand every pod a `GETH_PORT=tcp://…`
+  variable for the geth Service, and geth reads `GETH_*` variables as flags, so
+  it refused to start; every pod sets `enableServiceLinks: false`, and the lint
+  checks it.
 * **Local-only** is a NetworkPolicy (in and out only within the namespace, plus
   cluster DNS), which needs a network plugin that enforces NetworkPolicy. All
   Services are ClusterIP.
@@ -261,7 +269,7 @@ What differs from Compose, and why:
 * Kubernetes running a different image, or different node flags, than Compose.
 
 `tools/pins.py --guix <checkout of bitcoin-core/guix.sigs>` checks the Bitcoin
-Core hashes in [`docker/bitcoind/Dockerfile`](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/docker/bitcoind/Dockerfile)
+Core hashes in [`docker/bitcoind/Dockerfile`](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/docker/bitcoind/Dockerfile)
 against every builder's signed `all.SHA256SUMS`; CI runs it.
 
 ## What was verified, and what was not
@@ -316,4 +324,4 @@ $ python tools/figures.py          # redraw docs/assets/*.svg and the README tab
 
 ## Licence
 
-MIT, see [LICENSE](https://github.com/simomistralii/orchestra-lab/blob/e5cf1024cf76c93e6eaf483c138157c006a56952/LICENSE).
+MIT, see [LICENSE](https://github.com/simomistralii/orchestra-lab/blob/283c0c82065927bbc7dffd478ee107178c4a1f35/LICENSE).
