@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/limits.md"
-commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
+source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/limits.md"
+commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -111,6 +111,12 @@ Read this before believing anything above.
   the amount, or more than 0.1 of the native unit in EVM fees is refused unless
   the program says so (`docs/deviations.md` section 41). A simulation is only
   true for the state the node saw at that moment.
+- **Light clients prove inclusion, not the chain.** `inclusion(node, txid)`
+  checks a Bitcoin merkle proof, the work and the links of the headers above the
+  block; `account_proof(node, address)` checks an EIP-1186 proof against a header
+  whose hash is recomputed. Neither syncs headers from a checkpoint, and the EVM
+  block hash is not checked by a consensus light client (`docs/deviations.md`
+  sections 52 and 53).
 - **Reorgs are measured within twelve blocks.** `tip(node)` keeps the last
   twelve hashes; `reorg(node, earlier)` gives the depth inside that window and
   says when the fork is deeper. Solana is refused by `reorg`, and `health(node)`
@@ -142,7 +148,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 93 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 95 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -156,8 +162,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 357 Python tests: the demo in three languages, the chain table, the
-- 357 Python tests: the demo in three languages, the chain table, the
+- 378 Python tests: the demo in three languages, the chain table, the
+- 378 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

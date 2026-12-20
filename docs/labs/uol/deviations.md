@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/deviations.md"
-commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
+source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/deviations.md"
+commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -1586,3 +1586,85 @@ proxy needs DELEGATECALL, and most tokens have an owner. Selectors are matched
 against a short built-in list, so a function with another name is not named.
 No source is recompiled and compared with the bytecode, and the flags do not
 yet stop a `sign` on their own: a program decides what to do with them.
+
+## 51. `finality_detail`: the finality of specification v1.1, beside the old one
+
+**What the specification asks.** Version 1.0 and the addendum spell `Finality`
+as `unfinalized | finalized | rooted`. Version 1.1 corrects it to
+`pending | confirmed(n) | safe | finalized`, because Bitcoin finality is
+probabilistic and `rooted` is Solana's word.
+
+**What this build does.** Every balance (and so every `watch` row) keeps its
+`finality` field as it was, so no program changes meaning, and gains
+`finality_detail` with the v1.1 value: for Bitcoin, `confirmed(n)` from the
+fewest confirmations among the outputs read and `finalized` at six or more,
+with `confirmations` as a number; for EVM chains, `finalized` at or below the
+node's `finalized` tag, `safe` at or below its `safe` tag, otherwise
+`confirmed(1)`; for Solana, `finalized` (reads ask finalized commitment).
+`pending` means the node could not say.
+
+The proofs: the Bitcoin rules on hand-made scans; on regtest a fresh output reads
+`confirmed(1)` after one block and `finalized` with 6 confirmations after five
+more.
+
+**What it is not.** `finality` itself is not renamed: that waits for the owner's
+word, since the addendum's spelling is contract.
+
+## 52. `inclusion(node, txid)`: SPV for Bitcoin, checked locally
+
+**What the specification asks.** SPV for Bitcoin: header synchronisation and a
+merkle proof checked locally (requirement 16), an SPV light client in the wallet
+(Phase 2), and a wallet that works without a full node by checking proofs.
+
+**What this build does.** `inclusion(node, txid)` (`إثبات_إدراج`) asks the
+node for a merkle block (`gettxoutproof`, BIP-37) and for the headers from that
+block to the tip, and believes none of it until it is checked in the sidecar:
+the partial merkle tree is walked (with the CVE-2012-2459 duplicate-subtree
+refusal and every hash and flag bit accounted for), its root must be the
+header's, the transaction must be a matched leaf, every header must meet its
+own `bits` and `bits` must not be easier than the network's limit, and every
+header must name the previous one. `confirmations` counts the headers that
+passed, not what the node says. A read, in every mode but `audit`.
+
+The proofs: merkle blocks built in the test the way Bitcoin Core builds them,
+for every leaf of an odd tree, with tampering, wrong networks and truncations;
+on regtest, a mined transaction is proven with the same confirmations as the
+wallet reports, and the proof of another transaction does not prove it.
+
+**What it is not.** The headers are checked from the transaction's block up,
+not from a checkpoint down to it: a node can withhold, but cannot invent
+inclusion without the work. The chain with the most work is not compared across
+nodes (`health` and `quorum` do part of that). Ethereum's EIP-1186 proofs and a
+Solana light client are not built (`UOL-SPV-006` names the step).
+
+## 53. `account_proof(node, address, slots)`: EIP-1186, checked locally
+
+**What the specification asks.** EIP-1186 (`eth_getProof`) for account and
+storage proofs without a full node (requirement 16), in the wallet (Phase 2).
+Specification v1.1 adds that the proof needs a trusted header.
+
+**What this build does.** `account_proof(node, address, slots?)`
+(`preuve_compte`, `إثبات_حساب`) asks the node for the latest block and for
+`eth_getProof` at that block, then checks in the sidecar: the block's header
+fields, RLP-encoded in fork order (through `parentBeaconBlockRoot` and
+`requestsHash` when present), hash to the block hash; the account proof leads
+from the block's state root to keccak(address) through nodes that each hash to
+what their parent names (nodes under 32 bytes embedded, as the trie stores
+them); the leaf's nonce, balance, storage root and code hash are what the node
+claims; and each storage proof leads from that storage root to keccak(slot) and
+holds the claimed value. A proof that the account is absent is accepted only
+for an empty account. A read, every mode but `audit`; non-EVM chains are refused
+with `UOL-PROOF-105`.
+
+The proofs: a trie built in the test from thirty-nine accounts, with every
+account proven, a changed balance, a changed node, another root and an absent
+account refused or accepted as they should be; on anvil, a funded account's
+balance, a contract's storage slot set by its constructor, and an unused
+address proven absent, each against a header whose hash is recomputed.
+
+**What it is not.** The block hash itself is still the node's: knowing that the
+block is the chain's needs Ethereum's sync-committee light client, which is not
+built. BNB and Polygon have no standard consensus light client. Anvil leaves the
+state root of its genesis block as the empty trie, so a proof at block 0 of an
+anvil chain is refused (`UOL-PROOF-102`), as it should be: that header does not
+commit to the state.

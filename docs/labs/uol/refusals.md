@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/refusals.md"
-commit: "817e6a5fa4430521c7a65a7cf16bd87cd87072e8"
+source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/refusals.md"
+commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/817e6a5fa4430521c7a65a7cf16bd87cd87072e8/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/817e6a5fa4430521c7a65a7cf16bd87cd87072e8"><code>817e6a5</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-180 codes in 32 groups.
+191 codes in 33 groups.
 
 ## ADDR
 
@@ -260,6 +260,11 @@ raises, both fail the build.
 | `UOL-PROOF-001` | _(message assembled at run time)_ | `sidecar/uol_pcc.py` |
 | `UOL-PROOF-002` | _(message assembled at run time)_ | `sidecar/uol_pcc.py` |
 | `UOL-PROOF-003` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-PROOF-101` | bytes left over after an RLP item | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-102` | trie node %d is not the node its parent embeds | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-103` | a header field of %d bytes where %d are expected | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-104` | the proof says the account is absent, the node says it holds something | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-105` | account_proof proves EVM state, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
 
 ## PSBT
 
@@ -319,7 +324,7 @@ raises, both fail the build.
 | `UOL-RUN-011` | raw_rpc's third argument must be a list of parameters, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-012` | history's third argument must be a limit, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-013` | lookalike's second argument must be a list of addresses, got a {} | `crates/uol-core/src/interp.rs` |
-| `UOL-RUN-014` | operator {:?} does not apply to {} and {} | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-RUN-014` | account_proof's slots must be a list, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-020` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_c.rs` |
 
 ## SCAM
@@ -352,6 +357,17 @@ raises, both fail the build.
 | `UOL-SIM-001` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
 | `UOL-SIM-002` | _(message assembled at run time)_ | `sidecar/uol_sol.py` |
 | `UOL-SIM-003` | _(message assembled at run time)_ | `sidecar/uol_tx.py` |
+
+## SPV
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-SPV-001` | the merkle block's flag bytes do not match its length | `sidecar/uol_spv.py` |
+| `UOL-SPV-002` | block %s claims a target easier than %s allows | `sidecar/uol_spv.py` |
+| `UOL-SPV-003` | the merkle block carries flag bytes the tree does not use | `sidecar/uol_spv.py` |
+| `UOL-SPV-004` | transaction %s is not among the leaves the proof marks | `sidecar/uol_spv.py` |
+| `UOL-SPV-005` | the node's hash for block %d is not its header's hash | `sidecar/uol_spv.py` |
+| `UOL-SPV-006` | inclusion proves Bitcoin transactions, and {} is not Bitcoin | `crates/uol-core/src/interp.rs` |
 
 ## TYPE
 
