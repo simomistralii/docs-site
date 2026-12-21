@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/deviations.md"
-commit: "2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"
+source: "https://github.com/simomistralii/uol/blob/302f628dfc433b6a8a282491b17525557bcc9f57/docs/deviations.md"
+commit: "302f628dfc433b6a8a282491b17525557bcc9f57"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"><code>2fc4a19</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/302f628dfc433b6a8a282491b17525557bcc9f57/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/302f628dfc433b6a8a282491b17525557bcc9f57"><code>302f628</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3019,3 +3019,45 @@ EIP-712 typed data is not signed at all. A Solana message must be text, as the
 off-chain format asks (`UOL-MSG-002`). This changes the bytes `sign` returns for
 a text payload: a program that relied on the old raw signatures gets a
 different, checkable one.
+
+## 84. EIP-712 typed data: read, held to one chain, and no silent permits
+
+**What the specification asks.** Signing that cannot be turned against the
+person who signs, scam detection before a signature (requirement 22), and
+contracts used without an explorer (requirement 17).
+
+**What this build does.** `sign(phrase, chain, {"typed_data": ...})` signs
+EIP-712 typed data, the format dApps ask wallets to sign for logins, orders
+and gasless approvals. `sidecar/uol_typed.py` parses it and hashes it by the
+EIP's own rules: every type and field is checked (atomic types, arrays of any
+depth, nested structs, no undeclared field, no missing one), the domain's type
+is inferred from its fields when left out (as ethers does), and the digest is
+keccak256(0x1901 || domainSeparator || hashStruct(message)), the bytes
+`eth_signTypedData_v4` signs.
+
+Two refusals come first, because a typed-data signature moves no gas and
+leaves nothing on chain, which is why it is how most wallets are drained now:
+
+- the domain must carry the chain id of the network the key signs for; another
+  network's, a mainnet's or none is refused (`UOL-TYPED-002`), since the
+  signature could be replayed where the program did not mean it;
+- a permit (EIP-2612, DAI's, Permit2's single, batch and transfer forms, or any
+  message with a spender and an amount) or a marketplace order lets someone
+  else move the signer's assets with no transaction of theirs. It is refused
+  unless the program says `"approval": true` (`UOL-TYPED-003`), and an
+  unlimited amount also needs `"unlimited_approval": true` (`UOL-APPROVE-001`),
+  as an `approve` transaction does (section 75).
+
+The result says what was signed: the primary type, the domain, the spender,
+the amount and the deadline, with `"approval"` true or false.
+
+The proofs: the EIP's own Mail example, byte for byte (encoded type, domain
+separator, message hash, digest, signature); arrays, bytes and signed integers
+encoded by hand and compared; every refusal; a program signing through the
+sealed signer; and anvil's `eth_signTypedData_v4` returning the same
+signature for the Mail example and for a permit.
+
+**What it is not.** The check reads the message's own fields: an approval
+hidden in a type UOL does not recognise and without a spender field is not
+caught. Permit2's batch forms are refused or allowed as a whole; their amounts
+are not summed. No contract is asked whether the spender is an account.
