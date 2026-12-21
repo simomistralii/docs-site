@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eeb488e38aec677ae2da7825d2b752c509ebc426/docs/limits.md"
-commit: "eeb488e38aec677ae2da7825d2b752c509ebc426"
+source: "https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/limits.md"
+commit: "6645fc3e6919dde03041a5a594376a65f7a1cf45"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eeb488e38aec677ae2da7825d2b752c509ebc426/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eeb488e38aec677ae2da7825d2b752c509ebc426"><code>eeb488e</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6645fc3e6919dde03041a5a594376a65f7a1cf45"><code>6645fc3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -159,6 +159,12 @@ Read this before believing anything above.
   it holds, within a count and a time. Events are EVM logs only; a replaced
   block is marked but not followed back to the fork, and Solana blocks are read
   at the confirmed level (`docs/deviations.md` section 71).
+- **What a transaction will move is read from a trace, where the node allows
+  one.** Before an EVM transaction with calldata is signed, `debug_traceCall`
+  lists the token transfers and approvals it would make; most public endpoints
+  do not offer it, and then `effects` says the call was not simulated. Nothing
+  is refused because tokens leave the account (`docs/deviations.md`
+  section 77).
 - **The phrase stays in uol, but in the program's memory until the run ends.**
   `uol run` keeps a BIP-39 phrase in its own process, with the signer: the
   Python sidecar receives a seed handle, and new phrases and Shamir backups are
@@ -263,8 +269,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 616 Python tests: the demo in three languages, the chain table, the
-- 616 Python tests: the demo in three languages, the chain table, the
+- 622 Python tests: the demo in three languages, the chain table, the
+- 622 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
