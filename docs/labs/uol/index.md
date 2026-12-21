@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/README.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/README.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -17,7 +17,7 @@ what a scheduled machine proves and what is not started - read
 [`docs/status.md`](status.md). It is one page.
 
 This is **v0.2.0**. Measured against the original specification, which has seven
-phases (0 to 6) and 27 requirements, about **44 %** is implemented and
+phases (0 to 6) and 27 requirements, about **45 %** is implemented and
 tested: the language core, the three modes, the security refusals, and signed
 writes on three chain families, on test networks only. [`docs/progress.md`](progress.md)
 gives the figure phase by phase and requirement by requirement, and counts
@@ -103,15 +103,21 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/SPEC.md`](SPEC.md) | the specification and its addenda |
 | [`docs/deviations.md`](deviations.md) | every deviation, and why |
 | [`docs/PROVENANCE.md`](PROVENANCE.md) | who decides each chain's identity, who carries it, what was proven |
-| [`docs/refusals.md`](refusals.md) | all 191 refusal codes, generated from the code |
+| [`docs/refusals.md`](refusals.md) | all 195 refusal codes, generated from the code |
 | [`docs/orchestra.md`](orchestra.md) | the demo stack in one command |
 | [`docs/fr/index.md`](fr/index.md) · [`docs/ar/index.md`](ar/index.md) | the essentials in French and Arabic |
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/CHANGELOG.md) | what changed in each release |
 
 ## License
 
-MIT. See [`LICENSE`](https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/LICENSE).
+Apache-2.0, as the specification asks for the compiler and its tooling: the
+compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/NOTICE).
+
+The standard library stays MIT, as the specification asks: its backends are the
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/vendor/VENDOR.md), each with its own
+MIT licence. Releases up to and including 0.2.0 were MIT and stay so.

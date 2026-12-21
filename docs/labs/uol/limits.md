@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/limits.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/limits.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -127,6 +127,17 @@ Read this before believing anything above.
   delegatecall, upgradeable, owner controls, EIP-7702 delegation). Neither
   recompiles source, and the flags inform a program rather than stop a send
   (`docs/deviations.md` sections 49 and 50).
+- **A checksum is not a guarantee everywhere.** A one-character typo in a
+  Bech32 or Base58Check address is refused; an EVM address catches a changed
+  letter case always, but another wrong hex digit only most of the time (EIP-55,
+  measured under 1 %), and a Solana address has no checksum. Use `known` for the
+  addresses you pay. The parser fuzz is a Python mutation fuzzer, not a
+  coverage-guided one (`docs/deviations.md` section 55).
+- **MuSig2 runs both rounds in one process.** `musig_key(chain, keys)` gives the
+  shared Taproot address from public keys alone, anywhere; `sign([a, b], chain,
+  tx)` spends it when every signer's key is in the same program. The exchange of
+  nonces and partial signatures between machines (BIP-373 PSBT fields) is not
+  built, nor FROST, nor threshold ECDSA for EVM (`docs/deviations.md` section 57).
 - **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
   `psbt(node, from, tx)` builds one online with no key;
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
@@ -148,7 +159,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 95 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 98 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -162,8 +173,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 378 Python tests: the demo in three languages, the chain table, the
-- 378 Python tests: the demo in three languages, the chain table, the
+- 403 Python tests: the demo in three languages, the chain table, the
+- 403 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/refusals.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/refusals.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-191 codes in 33 groups.
+195 codes in 34 groups.
 
 ## ADDR
 
@@ -194,6 +194,14 @@ raises, both fail the build.
 | `UOL-MODE-002` | unknown mode {:?}; a program is read, sign or audit | `crates/uol-core/src/sema.rs` |
 | `UOL-MODE-003` | {} is not available in a {} program: {} | `crates/uol-core/src/sema.rs` |
 
+## MUSIG
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-MUSIG-001` | _(message assembled at run time)_ | `sidecar/uol_musig.py` |
+| `UOL-MUSIG-002` | _(message assembled at run time)_ | `sidecar/uol_musig.py` |
+| `UOL-MUSIG-003` | several keys sign a transaction map ({\ | `crates/uol-core/src/interp.rs` |
+
 ## NAME
 
 | code | message | raised in |
@@ -260,8 +268,8 @@ raises, both fail the build.
 | `UOL-PROOF-001` | _(message assembled at run time)_ | `sidecar/uol_pcc.py` |
 | `UOL-PROOF-002` | _(message assembled at run time)_ | `sidecar/uol_pcc.py` |
 | `UOL-PROOF-003` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
-| `UOL-PROOF-101` | bytes left over after an RLP item | `sidecar/uol_mpt.py` |
-| `UOL-PROOF-102` | trie node %d is not the node its parent embeds | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-101` | a long RLP length for %d bytes, which fit the short form (not canonical) | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-102` | a trie node that is neither a branch nor a leaf or extension | `sidecar/uol_mpt.py` |
 | `UOL-PROOF-103` | a header field of %d bytes where %d are expected | `sidecar/uol_mpt.py` |
 | `UOL-PROOF-104` | the proof says the account is absent, the node says it holds something | `sidecar/uol_mpt.py` |
 | `UOL-PROOF-105` | account_proof proves EVM state, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
@@ -278,6 +286,7 @@ raises, both fail the build.
 | `UOL-PSBT-006` | the sending address must be P2WPKH or Taproot (P2TR) for now | `sidecar/uol_psbt.py` |
 | `UOL-PSBT-007` | input %d asks for sighash type %d; UOL signs %s only | `sidecar/uol_psbt.py` |
 | `UOL-PSBT-008` | the psbt field given to sign must be the PSBT's base64 text | `crates/uol-core/src/interp.rs` |
+| `UOL-PSBT-009` | %s %d claims %d sats, more than all the bitcoin there will ever be | `sidecar/uol_psbt.py` |
 
 ## REORG
 
@@ -316,7 +325,7 @@ raises, both fail the build.
 | `UOL-RUN-003` | cannot negate a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-004` | index {} out of range for a list of {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-005` | cannot index a {} with a {} | `crates/uol-core/src/interp.rs` |
-| `UOL-RUN-006` | sign's payload must be hex or a transaction map, got a {} | `crates/uol-core/src/interp.rs` |
+| `UOL-RUN-006` | musig_key's second argument must be a list of public keys, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-007` | watch's second argument must be a list of nodes, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-008` | address() expects a string or a derived account, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-009` | len() does not apply to a {} | `crates/uol-core/src/interp.rs` |

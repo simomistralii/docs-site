@@ -1,11 +1,11 @@
 ---
 title: "UOL specification v1.1: the owner's specification, corrected"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/spec-v1.1.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/spec-v1.1.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/spec-v1.1.md"><code>simomistralii/uol/docs/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/spec-v1.1.md"><code>simomistralii/uol/docs/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification v1.1: the owner's specification, corrected
 
 Version 1.0 is the owner's original specification (in French, 20 December 2026).
@@ -18,8 +18,9 @@ Each amendment below says what 1.0 said, what 1.1 says, and where the build
 stands. Where 1.1 is silent, 1.0 holds. A French version is in
 [`fr/spec-v1.1.md`](fr/spec-v1.1.md).
 
-One question stays open for the owner: the licence. 1.0 asks for Apache-2.0 for
-the compiler and MIT for the standard library; the repository is MIT today.
+The licence is decided as 1.0 asks: Apache-2.0 for the compiler and its tooling,
+MIT for the standard library (its backends are the MIT lab repositories). The
+owner agreed on 20 December 2026; releases up to 0.2.0 stay MIT.
 
 ## The goal, restated
 
@@ -145,7 +146,7 @@ sync-committee light client. BNB and Polygon have no standard equivalent. Solana
 has no header-verifying light client; the honest substitute is a node of your
 own plus a quorum. *Built:* the quorum.
 
-**§17, §19, §20 to §27.** Unchanged, apart from the licence question above.
+**§17, §19, §20 to §27.** Unchanged; the licence is settled as 1.0 asks (see above).
 
 ## The order of work in 1.1
 

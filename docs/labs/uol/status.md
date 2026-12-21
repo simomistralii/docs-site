@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/status.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/status.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -36,13 +36,13 @@ compiler enforces the mode rather than trusting the program.
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 95 Rust tests, 8 ABI
-tests and 378 Python tests; `python tools/counts.py --check` compares that
+Every one of those is tested on every push. The suite is 98 Rust tests, 8 ABI
+tests and 403 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 191 of them, each with a code
+Refusals are the design, not the gaps. There are 195 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -80,6 +80,10 @@ so the list cannot drift.
   compiled targets, has to behave identically: same exit status, same code, same
   output. 40 cases on every push, 1500 a week, and a divergence is shrunk to a
   permanent case ([`fuzz.md`](fuzz.md)).
+- **Parsers do not crash.** Every reader of outside bytes (PSBT, transactions,
+  merkle blocks, RLP, trie nodes, bytecode, addresses, mnemonics) reads an input
+  or refuses it. 250 mutated and generated inputs per parser on every push,
+  20 000 a week ([`fuzz.md`](fuzz.md)).
 
 ## What a scheduled machine proves
 
@@ -98,7 +102,7 @@ were skipping.
 
 ## How much of the specification that is
 
-About 44 %, measured requirement by requirement in
+About 45 %, measured requirement by requirement in
 [`progress.md`](progress.md), which also lists what the specification itself
 needs corrected.
 
@@ -118,11 +122,12 @@ python3 tools/refusals.py --check           # the refusal index matches the code
 python3 tools/counts.py --check             # the numbers on the pages match the tests
 python3 tools/targets.py --check            # the target table matches `uol build`
 python3 fuzz/run.py --cases 40              # the differential sweep, small and seeded
+python3 fuzz/parsers.py --cases 300         # every parser reads or refuses, seeded
 ```
 
 The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/ROADMAP.md)
 (what is next, and why).

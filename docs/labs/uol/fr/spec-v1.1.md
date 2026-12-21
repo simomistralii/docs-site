@@ -1,11 +1,11 @@
 ---
 title: "Spécification UOL v1.1 : la spécification d'origine, corrigée"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/fr/spec-v1.1.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/fr/spec-v1.1.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Spécification UOL v1.1 : la spécification d'origine, corrigée
 
 La version 1.0 est la spécification d'origine du propriétaire du projet (en
@@ -20,9 +20,10 @@ Chaque amendement dit ce que disait la 1.0, ce que dit la 1.1, et où en est le
 code. Là où la 1.1 ne dit rien, la 1.0 s'applique. La version anglaise de
 référence est [`../spec-v1.1.md`](../spec-v1.1.md).
 
-Une question reste ouverte pour le propriétaire : la licence. La 1.0 demande
-Apache-2.0 pour le compilateur et MIT pour la bibliothèque standard ; le dépôt
-est sous MIT aujourd'hui.
+La licence est décidée comme la 1.0 le demande : Apache-2.0 pour le compilateur
+et ses outils, MIT pour la bibliothèque standard (ses implémentations sont les
+dépôts « lab », sous MIT). Le propriétaire l'a accepté le 20 décembre 2026 ; les
+versions jusqu'à 0.2.0 restent sous MIT.
 
 ## L'objectif, reformulé
 
@@ -153,7 +154,7 @@ client léger du comité de synchronisation d'Ethereum. BNB et Polygon n'ont pas
 d'équivalent standard. Solana n'a pas de client léger qui vérifie les en-têtes ;
 le substitut honnête est un nœud à soi plus un quorum. *Fait :* le quorum.
 
-**§17, §19, §20 à §27.** Inchangés, sauf la question de licence ci-dessus.
+**§17, §19, §20 à §27.** Inchangés ; la licence est réglée comme la 1.0 le demande (voir plus haut).
 
 ## L'ordre du travail dans la 1.1
 

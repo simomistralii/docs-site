@@ -1,11 +1,11 @@
 ---
 title: "The differential sweep"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/fuzz.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/fuzz.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # The differential sweep
 
 UOL's promise is that a program behaves the same way however it is run. The
@@ -71,3 +71,19 @@ fuzzes Python APIs in-process and gets coverage feedback, while each case here
 costs three processes (a build and two runs), so the numbers stay honest rather
 than ambitious. What it does have is the property that matters: a case that
 disagrees with the interpreter can never pass unnoticed.
+
+## The parsers
+
+The sweep above checks programs. `fuzz/parsers.py` checks the code that reads
+what comes from outside: PSBTs, Bitcoin transactions, merkle blocks, RLP and
+trie nodes, EVM bytecode, addresses and mnemonics. Each one gets seeded
+mutations of a valid sample and generated inputs that pass the first check, and
+must either read the input or refuse it with a `ValueError`. A crash prints the
+parser, the seed, the case number and the input in hex:
+
+```console
+$ python3 fuzz/parsers.py --cases 20000 --seed 7
+```
+
+What it found and what it measured is in
+[`deviations.md`](deviations.md#55-parser-fuzzing-every-reader-of-outside-bytes-reads-or-refuses).
