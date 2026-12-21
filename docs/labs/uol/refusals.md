@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/refusals.md"
-commit: "94e9111fd42a1faa617b322a492306fcbb77c4f7"
+source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/refusals.md"
+commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/94e9111fd42a1faa617b322a492306fcbb77c4f7"><code>94e9111</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-217 codes in 38 groups.
+224 codes in 39 groups.
 
 ## ABI
 
@@ -167,6 +167,18 @@ raises, both fail the build.
 | `UOL-FMT-001` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-FMT-002` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-FMT-003` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+
+## FROST
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-FROST-001` | signer %d's nonce commitments in the PSBT are malformed | `sidecar/uol_frost_psbt.py` |
+| `UOL-FROST-002` | the sending address is not the Taproot address of this FROST group key; | `sidecar/uol_frost_psbt.py` |
+| `UOL-FROST-003` | the inputs of this PSBT have different signing sets; each signer takes | `sidecar/uol_frost_psbt.py` |
+| `UOL-FROST-004` | %s is not empty; shares are written to a new, empty directory | `sidecar/uol_frost.py` |
+| `UOL-FROST-005` | signer %d gave no commitments in round 1, so is not in this signing set | `sidecar/uol_frost_psbt.py` |
+| `UOL-FROST-006` | this machine holds no secret nonces for this signer's commitments in the | `sidecar/uol_frost_psbt.py` |
+| `UOL-FROST-007` | the transaction changed between the two rounds; the nonces are erased | `sidecar/uol_frost_psbt.py` |
 
 ## HIST
 
