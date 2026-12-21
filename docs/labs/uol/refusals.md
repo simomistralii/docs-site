@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/docs/refusals.md"
-commit: "8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"
+source: "https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/refusals.md"
+commit: "d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"><code>8dc4e55</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"><code>d9a54ba</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-264 codes in 47 groups.
+266 codes in 47 groups.
 
 ## ABI
 
@@ -506,11 +506,13 @@ raises, both fail the build.
 
 | code | message | raised in |
 | --- | --- | --- |
-| `UOL-UR-001` | attach_signature takes the request's text (ur:eth-sign-request/...) or the map sign_request returned | `crates/uol-core/src/interp.rs` |
-| `UOL-UR-002` | this UR is one part of several (an animated QR code); UOL reads single-part | `sidecar/uol_ur.py` |
+| `UOL-UR-001` | attach_signature takes the request's text (ur:...), the list of its parts, or the map sign_request returned; got a {} | `crates/uol-core/src/interp.rs` |
+| `UOL-UR-002` | this UR is part %s of an animated QR code: pass every part you read, as a | `sidecar/uol_ur.py` |
 | `UOL-UR-003` | a CBOR float or simple value UR types do not use | `sidecar/uol_ur.py` |
 | `UOL-UR-004` | UOL signs a single SOL transfer offline, with one signer, and this message is | `sidecar/uol_airgap_sol.py` |
 | `UOL-UR-005` | the request names no address, so the signature cannot be checked against one | `sidecar/uol_airgap.py` |
+| `UOL-UR-006` | these parts rebuild %s of %s fragments: keep reading the animated QR | `sidecar/uol_fountain.py` |
+| `UOL-UR-007` | these parts are not all of one message: their length, count or | `sidecar/uol_fountain.py` |
 
 ## WAIT
 
