@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/refusals.md"
-commit: "32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"
+source: "https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/refusals.md"
+commit: "217f72ba27f92b02d01d82f998fa0c698e5a78af"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"><code>32be8f2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/217f72ba27f92b02d01d82f998fa0c698e5a78af"><code>217f72b</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-200 codes in 35 groups.
+204 codes in 36 groups.
 
 ## ADDR
 
@@ -53,6 +53,15 @@ raises, both fail the build.
 | code | message | raised in |
 | --- | --- | --- |
 | `UOL-ARITY-001` | function {:?} takes {} argument(s), got {} | `crates/uol-core/src/sema.rs` |
+
+## ATTEST
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-ATTEST-001` | an attestation is signed with ML-DSA too, which needs uol-signer (cargo build) | `sidecar/uol_attest.py` |
+| `UOL-ATTEST-002` | %s changed since it was signed (or the signature is for another file) | `sidecar/uol_attest.py` |
+| `UOL-ATTEST-003` | no trust anchor: pass the file of trusted keys (a key in the signature proves nothing) | `sidecar/uol_attest.py` |
+| `UOL-ATTEST-004` | --strict-pqc: %s names no ML-DSA key for %s | `sidecar/uol_attest.py` |
 
 ## BIND
 

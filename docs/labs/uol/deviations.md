@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/deviations.md"
-commit: "32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"
+source: "https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/deviations.md"
+commit: "217f72ba27f92b02d01d82f998fa0c698e5a78af"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"><code>32be8f2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/217f72ba27f92b02d01d82f998fa0c698e5a78af"><code>217f72b</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -257,8 +257,8 @@ versions and a SHA-256 for every tracked source file, all sorted. CI generates
 it twice and diffs it, so a nondeterministic SBOM fails the build.
 
 **The flags from the specification:** `--airgap` is real and refuses every node
-call (`UOL-AIRGAP-001`). `--strict-pqc` (since section 58, real on
-`uol pkg verify` and `install`, refused elsewhere), `--fuzz`, `--locale` and
+call (`UOL-AIRGAP-001`). `--strict-pqc` (since sections 58 and 60, real on
+`uol pkg verify`, `install` and `uol attest verify`, refused elsewhere), `--fuzz`, `--locale` and
 `--require-proof` are **documented refusals**: passing one exits with a message
 saying it is not a feature of this build. A flag that silently does nothing
 would be worse than one that says no. `--lang` is implemented as a report of the
@@ -1828,8 +1828,8 @@ is short. ML-DSA is the general-purpose FIPS signature; SLH-DSA (FIPS 205) has
 more conservative assumptions but signatures of 7 to 50 KB.
 
 **What it is not.** Transactions are not signed post-quantum: the chains define
-their curves. The audit log and the SBOM are not signed post-quantum yet, and no
-key encapsulation (ML-KEM) is used anywhere. `ml-dsa` 0.1 is not audited, and
+their curves. The audit log and the SBOM are signed the same way since
+section 60. No key encapsulation (ML-KEM) is used anywhere. `ml-dsa` 0.1 is not audited, and
 its constant-time behaviour has not been measured here.
 
 ## 59. Shamir backup of a phrase: SLIP-39 shares
@@ -1867,3 +1867,33 @@ one group. A wrong passphrase gives another phrase without an error; SLIP-39
 defines it so, to give plausible deniability. The GF(256) arithmetic uses log
 tables, as the reference does, and is not constant time; it runs once per
 backup, on the user's machine. Key rotation is not built.
+
+## 60. Post-quantum attestations on the audit log and the SBOM
+
+**What the specification asks.** An audit log that proves what happened
+(requirement 20), a verifiable supply chain (requirement 21), and post-quantum
+cryptography where it can be used today (requirement 10; version 1.1 names the
+audit log among the places it belongs).
+
+**What this build does.** `uol attest sign FILE --key-file SEED` writes
+`FILE.sig`, a detached signature over a small statement: the file's name (not its
+directory), its SHA-256 and a format number. It is signed twice, with the keys
+`uol pkg sign` derives from the same seed: Ed25519 and ML-DSA-65 with the context
+string `uolattest/1`, so an attestation can never be replayed as a package
+signature or the other way round. `uol attest verify FILE --trust TRUST` takes
+the trust file of packages, refuses a changed file, a signature moved to another
+file, a signer the trust file does not name, an ML-DSA key other than the one it
+names, and either broken signature. `--strict-pqc` also refuses a signer whose
+trust line names no ML-DSA key. Codes `UOL-ATTEST-001` to `UOL-ATTEST-004`.
+
+**Why sign a hash-chained log.** The chain shows that no entry was edited,
+removed from the middle or reordered, but a log cut at its end is still a valid
+chain. A signature over the whole file closes that gap, and says who vouches for
+the log. An SBOM is deterministic for a pinned toolchain, so a signature on it
+names the build it describes.
+
+**What it is not.** A signature covers the file as it was: a log that grows
+afterwards must be signed again, and the log is not signed entry by entry while
+a program runs. The signing seed is read from a file, as for packages, not from
+a hardware key. Nothing is timestamped by a third party, so a signature says who
+vouched, not when.
