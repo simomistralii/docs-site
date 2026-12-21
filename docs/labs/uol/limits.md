@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/limits.md"
-commit: "d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"
+source: "https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/limits.md"
+commit: "2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"><code>d9a54ba</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"><code>2fc4a19</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -244,6 +244,12 @@ Read this before believing anything above.
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
   Taproot script paths and an in-language broadcast of a PSBT signed on another
   machine are not built (`docs/deviations.md` sections 46 and 47).
+- **A message is signed in each chain's message format, and only that.**
+  `sign(phrase, chain, "<hex>")` signs EIP-191 messages on EVM chains, BIP-137
+  messages on Bitcoin, Litecoin and Dogecoin and Solana off-chain messages (v0);
+  there is no way to sign a bare 32-byte digest. A Taproot address has no
+  message signature here (BIP-322 is not built), EIP-712 typed data is not
+  signed, and a Solana message must be text (`docs/deviations.md` section 83).
 - **Air-gapped signing reads and writes QR texts, animated ones included.**
   `sign_request`, `sign` with `{"request": ...}` and `attach_signature` speak
   ERC-4527 (`eth-sign-request`, `eth-signature`) for EIP-1559 transfers and
@@ -291,8 +297,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 665 Python tests: the demo in three languages, the chain table, the
-- 665 Python tests: the demo in three languages, the chain table, the
+- 672 Python tests: the demo in three languages, the chain table, the
+- 672 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

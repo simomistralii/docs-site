@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/deviations.md"
-commit: "d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"
+source: "https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/deviations.md"
+commit: "2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"><code>d9a54ba</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"><code>2fc4a19</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -2974,3 +2974,48 @@ frames, mined on anvil.
 **What it is not.** UOL produces and reads the text of each frame: drawing the
 QR codes and reading them with a camera is the host's. No hardware wallet has
 been tested against these frames, only the reference's vectors.
+
+## 83. A message is signed as each chain's wallets sign one, never as a bare digest
+
+**What the specification asks.** Signing that cannot be turned against the
+person who signs (the security model), and output that the rest of the
+ecosystem can check (requirement 4).
+
+**What this build did.** `sign(phrase, chain, "<hex>")` signed the bytes almost
+as they were: on EVM chains and Bitcoin, a 32-byte payload was signed as a
+digest and anything else as its SHA-256; on Solana the bytes were signed alone.
+A 32-byte digest is what a transaction's signature covers, and a Solana
+transaction's signature covers its message bytes. So a program handed a
+transaction's hash, or a transaction's message, as "a message to sign" signed
+the transaction without anything to show it: the blind signing that wallets
+retired `eth_sign` over. And no wallet could check the result, since no chain
+signs messages that way.
+
+**What this build does.** A text payload is a message, signed by
+`sidecar/uol_message.py` in the chain's own message format, behind a prefix no
+transaction starts with:
+
+- EVM chains: EIP-191 `personal_sign`, a 65-byte `r || s || v` signature, with
+  the message hash, that `ecrecover` and every EVM wallet check;
+- Bitcoin, Litecoin and Dogecoin: BIP-137, base64 with the header byte of the
+  address's kind (P2PKH, P2SH-P2WPKH, P2WPKH);
+- Solana: the Solana SDK's off-chain message v0 (`"\xffsolana offchain"`,
+  version, format, length, text), whose formats and limits it follows.
+
+There is no way left to sign a bare digest. The keys stay in `uol-signer`;
+this module builds what is signed. The result says `"blind": false`.
+
+The proofs: the web3.js documentation's EIP-191 example and the Solana SDK's
+own serialization tests, byte for byte; every signature checked from public
+data and failing on another message or another key; a 32-byte payload and a
+Solana transaction's message shown not to yield a signature over themselves;
+anvil's `eth_sign` returning the same bytes as UOL; bitcoind's
+`verifymessage` accepting UOL's BIP-137 signature and `signmessagewithprivkey`
+making the same bytes.
+
+**What it is not.** A Taproot address has no message signature here: BIP-322
+is not built, and the refusal says to use a P2WPKH account (`UOL-MSG-003`).
+EIP-712 typed data is not signed at all. A Solana message must be text, as the
+off-chain format asks (`UOL-MSG-002`). This changes the bytes `sign` returns for
+a text payload: a program that relied on the old raw signatures gets a
+different, checkable one.
