@@ -1,11 +1,11 @@
 ---
 title: "الرفض، مشروحًا بالعربية"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b53516813832b9956089abcca5be13aaa1e0e282/docs/ar/refusals.md"
-commit: "b53516813832b9956089abcca5be13aaa1e0e282"
+source: "https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/ar/refusals.md"
+commit: "8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b53516813832b9956089abcca5be13aaa1e0e282/docs/ar/refusals.md"><code>simomistralii/uol/docs/ar/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b53516813832b9956089abcca5be13aaa1e0e282"><code>b535168</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/ar/refusals.md"><code>simomistralii/uol/docs/ar/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"><code>8f9d54a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # الرفض، مشروحًا بالعربية
 
 UOL يرفض أكثر مما يقبل، وهذا هو المقصود: محفظة تُخطئ الشبكة تُكلّف مالًا. لكل
