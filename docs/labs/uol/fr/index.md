@@ -1,11 +1,11 @@
 ---
 title: "UOL en français : l'essentiel"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/docs/fr/index.md"
-commit: "bafa3ad8a6be05b17b78382708c78f457e49a773"
+source: "https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/fr/index.md"
+commit: "25549983565024c05f9e0f3d9364e237175b7fd6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/docs/fr/index.md"><code>simomistralii/uol/docs/fr/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/bafa3ad8a6be05b17b78382708c78f457e49a773"><code>bafa3ad</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/fr/index.md"><code>simomistralii/uol/docs/fr/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/25549983565024c05f9e0f3d9364e237175b7fd6"><code>2554998</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL en français : l'essentiel
 
 UOL (Universal One Language) est un langage pour écrire des portefeuilles et des

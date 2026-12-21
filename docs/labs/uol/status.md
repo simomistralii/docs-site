@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/docs/status.md"
-commit: "bafa3ad8a6be05b17b78382708c78f457e49a773"
+source: "https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/status.md"
+commit: "25549983565024c05f9e0f3d9364e237175b7fd6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/bafa3ad8a6be05b17b78382708c78f457e49a773"><code>bafa3ad</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/25549983565024c05f9e0f3d9364e237175b7fd6"><code>2554998</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -36,8 +36,8 @@ compiler enforces the mode rather than trusting the program.
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 112 Rust tests, 8 ABI
-tests and 635 Python tests; `python tools/counts.py --check` compares that
+Every one of those is tested on every push. The suite is 113 Rust tests, 8 ABI
+tests and 639 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
@@ -132,5 +132,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/ROADMAP.md)
 (what is next, and why).
