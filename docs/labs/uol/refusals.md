@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/refusals.md"
-commit: "217f72ba27f92b02d01d82f998fa0c698e5a78af"
+source: "https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/refusals.md"
+commit: "8d68f1476023dbe06099027e196ee25c2dcfa912"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/217f72ba27f92b02d01d82f998fa0c698e5a78af"><code>217f72b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8d68f1476023dbe06099027e196ee25c2dcfa912"><code>8d68f14</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,18 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-204 codes in 36 groups.
+210 codes in 37 groups.
+
+## ABI
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-ABI-001` | _(message assembled at run time)_ | `sidecar/uol_abi.py` |
+| `UOL-ABI-002` | _(message assembled at run time)_ | `sidecar/uol_abi.py` |
+| `UOL-ABI-003` | _(message assembled at run time)_ | `sidecar/uol_abi.py` |
+| `UOL-ABI-004` | the contract reverted: %s | `sidecar/uol_abi.py` |
+| `UOL-ABI-005` | {} reads EVM contracts, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
+| `UOL-ABI-006` | %d logs in this range, at most %d per call: narrow the range | `sidecar/uol_abi.py` |
 
 ## ADDR
 
