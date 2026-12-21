@@ -215,11 +215,11 @@
     },
     {
       "repo": "uol",
-      "commit": "eee8bb28778c815c23b512b8c68f90a777c4061f",
+      "commit": "c5f555970506f13f9251add616e558ceb3eb79c5",
       "group": "infra",
       "tagline": "One language, eleven chains, and a refusal for every way to get it wrong.",
       "accent": "#2ee6d6",
-      "summary": "A wallet language with one canonical AST across English, French and Arabic, every address checked, every secret handled by a Rust signer, every transaction simulated before it is sent, inclusion proven by SPV and EIP-1186, PSBT, Taproot, MuSig2 (also across machines, BIP-373, and signed in parallel with a PSBT combiner) and FROST k-of-n signing (RFC 9591, with a dealer or a key no one ever holds), Shamir backups, post-quantum signatures on packages, the audit log and the SBOM, contract calls and events decoded with a local ABI (a signature, a standard ABI or a JSON ABI file), try ... catch that never catches a broken rule, a dudect-style constant-time test of every secret operation, and 230 refusal codes",
+      "summary": "A wallet language with one canonical AST across English, French and Arabic, every address checked, every secret handled by a Rust signer, every transaction simulated before it is sent, inclusion proven by SPV and EIP-1186, PSBT, Taproot, MuSig2 (also across machines, BIP-373, and signed in parallel with a PSBT combiner) and FROST k-of-n signing (RFC 9591, with a dealer or a key no one ever holds), Shamir backups, post-quantum signatures on packages, the audit log and the SBOM, contract calls and events decoded with a local ABI (a signature, a standard ABI or a JSON ABI file), try ... catch that never catches a broken rule, wait_tx that waits for a transaction with a bound, a dudect-style constant-time test of every secret operation, and 232 refusal codes",
       "install": "cargo build --release",
       "install_note": "Rust 1.75+ and Python 3.10+; no network access needed to build",
       "links": []

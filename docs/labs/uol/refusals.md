@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/refusals.md"
-commit: "eee8bb28778c815c23b512b8c68f90a777c4061f"
+source: "https://github.com/simomistralii/uol/blob/c5f555970506f13f9251add616e558ceb3eb79c5/docs/refusals.md"
+commit: "c5f555970506f13f9251add616e558ceb3eb79c5"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eee8bb28778c815c23b512b8c68f90a777c4061f"><code>eee8bb2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/c5f555970506f13f9251add616e558ceb3eb79c5/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/c5f555970506f13f9251add616e558ceb3eb79c5"><code>c5f5559</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-230 codes in 39 groups.
+232 codes in 40 groups.
 
 ## ABI
 
@@ -444,3 +444,10 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-TYPE-001` | unknown type {:?} | `crates/uol-core/src/sema.rs` |
 | `UOL-TYPE-002` | type {:?} is declared in the specification but not implemented in this build | `crates/uol-core/src/sema.rs` |
+
+## WAIT
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-WAIT-001` | wait's confirmations is a whole number from 1 to %d | `sidecar/uol_wait.py` |
+| `UOL-WAIT-002` | the node answered about %s in a form UOL cannot read | `sidecar/uol_wait.py` |
