@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/guide.md"
-commit: "8d68f1476023dbe06099027e196ee25c2dcfa912"
+source: "https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/guide.md"
+commit: "8b26f504669a23a8e128e6cde201679e3634dd2e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8d68f1476023dbe06099027e196ee25c2dcfa912"><code>8d68f14</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8b26f504669a23a8e128e6cde201679e3634dd2e"><code>8b26f50</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -54,7 +54,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/ROADMAP.md).
 
 ## Chains
 
@@ -168,7 +168,8 @@ boolean operators, `assert`, and `secure { ... }` blocks.
 Builtins: `mnemonic`, `derive`, `sign`, `broadcast`, `balance`, `watch`, `quorum`,
 `audit`, `address`, `len`, `str`, `int`, `range`, `keys`, `type`, and for
 contracts `read_contract`, `events` and `calldata`, which take the function or
-event as its Solidity signature and encode and decode it locally
+event as its Solidity signature, or by name in an ABI (`erc20:balanceOf`, or
+`out/Token.json:transfer` for a JSON ABI file), and encode and decode it locally
 (`examples/contract.uol`).
 
 A node may declare what a program is allowed to ask it, and a run may be

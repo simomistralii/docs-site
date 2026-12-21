@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/refusals.md"
-commit: "8d68f1476023dbe06099027e196ee25c2dcfa912"
+source: "https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/refusals.md"
+commit: "8b26f504669a23a8e128e6cde201679e3634dd2e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8d68f1476023dbe06099027e196ee25c2dcfa912"><code>8d68f14</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8b26f504669a23a8e128e6cde201679e3634dd2e"><code>8b26f50</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-210 codes in 37 groups.
+211 codes in 37 groups.
 
 ## ABI
 
@@ -27,6 +27,7 @@ raises, both fail the build.
 | `UOL-ABI-004` | the contract reverted: %s | `sidecar/uol_abi.py` |
 | `UOL-ABI-005` | {} reads EVM contracts, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
 | `UOL-ABI-006` | %d logs in this range, at most %d per call: narrow the range | `sidecar/uol_abi.py` |
+| `UOL-ABI-007` | _(message assembled at run time)_ | `sidecar/uol_abi.py` |
 
 ## ADDR
 

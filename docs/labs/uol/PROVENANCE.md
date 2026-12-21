@@ -1,11 +1,11 @@
 ---
 title: "What runs what, and what proves it"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/PROVENANCE.md"
-commit: "8d68f1476023dbe06099027e196ee25c2dcfa912"
+source: "https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/PROVENANCE.md"
+commit: "8b26f504669a23a8e128e6cde201679e3634dd2e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8d68f1476023dbe06099027e196ee25c2dcfa912/docs/PROVENANCE.md"><code>simomistralii/uol/docs/PROVENANCE.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8d68f1476023dbe06099027e196ee25c2dcfa912"><code>8d68f14</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/PROVENANCE.md"><code>simomistralii/uol/docs/PROVENANCE.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8b26f504669a23a8e128e6cde201679e3634dd2e"><code>8b26f50</code></a>. This page is a copy: the repository is the source of truth.</div>
 # What runs what, and what proves it
 
 Two tables. The first says, for every chain UOL accepts, who decides what that
