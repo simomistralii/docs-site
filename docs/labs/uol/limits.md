@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/limits.md"
-commit: "25549983565024c05f9e0f3d9364e237175b7fd6"
+source: "https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/limits.md"
+commit: "4e148e40bca58c1e13ee21b0bddffb465aae9b01"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/25549983565024c05f9e0f3d9364e237175b7fd6"><code>2554998</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4e148e40bca58c1e13ee21b0bddffb465aae9b01"><code>4e148e4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -159,6 +159,10 @@ Read this before believing anything above.
   it holds, within a count and a time. Events are EVM logs only; a replaced
   block is marked but not followed back to the fork, and Solana blocks are read
   at the confirmed level (`docs/deviations.md` section 71).
+- **A model is text in, text out, and only in read programs.** `ask` sends a
+  prompt to a model on this machine and returns its text; there are no image,
+  audio or video primitives, no tools for the model, no streaming, and a model
+  is never asked in a program that signs (`docs/deviations.md` section 80).
 - **Solana is signed offline only for a SOL transfer.** `sign_request` and
   `sign` with a request take a `sol-sign-request` for one System Program
   transfer; the blockhash expires about a minute after it is read, and the
@@ -265,7 +269,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 113 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 114 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -279,8 +283,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 639 Python tests: the demo in three languages, the chain table, the
-- 639 Python tests: the demo in three languages, the chain table, the
+- 645 Python tests: the demo in three languages, the chain table, the
+- 645 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
