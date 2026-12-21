@@ -1,11 +1,11 @@
 ---
 title: "UOL بالعربية: الأساسيات"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/ar/index.md"
-commit: "3d087cc9aa722263be950cea1039f44a8ad616eb"
+source: "https://github.com/simomistralii/uol/blob/0a3ddc65509ed59b64a4173c5079341c30b8d029/docs/ar/index.md"
+commit: "0a3ddc65509ed59b64a4173c5079341c30b8d029"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/ar/index.md"><code>simomistralii/uol/docs/ar/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3d087cc9aa722263be950cea1039f44a8ad616eb"><code>3d087cc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0a3ddc65509ed59b64a4173c5079341c30b8d029/docs/ar/index.md"><code>simomistralii/uol/docs/ar/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0a3ddc65509ed59b64a4173c5079341c30b8d029"><code>0a3ddc6</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL بالعربية: الأساسيات
 
 UOL (لغة واحدة للجميع) لغة لكتابة المحافظ والعمليات على السلاسل: ملف مصدري واحد
@@ -52,7 +52,7 @@ $ ./target/release/uol ast examples/wallet.ar.uol                       # الش
 | [`docs/SPEC.md`](../SPEC.md) | المواصفة وإضافاتها |
 | [`docs/deviations.md`](../deviations.md) | كل فرق، ولماذا |
 | [`docs/PROVENANCE.md`](../PROVENANCE.md) | من يقرّر الهوية، ومن ينقل، وما تم إثباته |
-| [`docs/refusals.md`](../refusals.md) | رموز الرفض الـ242، مولّدة من الشيفرة |
+| [`docs/refusals.md`](../refusals.md) | رموز الرفض الـ247، مولّدة من الشيفرة |
 | [`docs/ar/refusals.md`](refusals.md) | عائلات الرفض، مشروحة بالعربية |
 | [`docs/orchestra.md`](../orchestra.md) | منصة العرض بأمر واحد |
 | [`docs/fr/index.md`](../fr/index.md) | الصفحة نفسها بالفرنسية |
