@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/deviations.md"
-commit: "e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"
+source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/deviations.md"
+commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e5cfed26bc060aada4bc937d8a0a7e938ecdb6f8"><code>e5cfed2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -1668,3 +1668,128 @@ built. BNB and Polygon have no standard consensus light client. Anvil leaves the
 state root of its genesis block as the empty trie, so a proof at block 0 of an
 anvil chain is refused (`UOL-PROOF-102`), as it should be: that header does not
 commit to the state.
+
+## 54. `--locale`: one explanation per code where money is at stake
+
+**What the specification asks.** Compiler and runtime messages in English,
+French and Arabic (requirement 1).
+
+**What this build does.** Section 44 gave every refusal group one line in
+French and Arabic. The groups that stand between a user and their money now
+have one line per code: addresses, fees, simulation, look-alikes, modes,
+secrets, keys, PSBT, SPV, reorgs, and the EIP-1186 proof codes, 48 codes in
+all. A code's own line wins over its group's. The line says what happened and
+what to do, without the generated detail (that stays in English, with the
+values). A test reads `docs/refusals.md` and fails if a code in one of those
+groups has no line of its own, or if a line names a code that does not exist.
+
+**What it is not.** The other groups (the language, the compiler targets, the
+agents, the package manager) are still explained by group. The English detail
+of every refusal is not translated: it is generated from values, and a
+translated template per code would be a second source of truth.
+
+## 55. Parser fuzzing: every reader of outside bytes reads or refuses
+
+**What the specification asks.** Fuzzing of the parsers in the hardening phase
+(phase 6), and an audit trail for whatever reads what a node, a file or a person
+hands UOL.
+
+**What this build does.** `fuzz/parsers.py` feeds every such parser seeded
+mutations of a valid sample (bit flips, truncations, insertions, repeated and
+removed spans, random bytes) and inputs generated to get past the first check:
+encodings whose checksum is right and whose content is not, PSBTs framed
+correctly around arbitrary keys and values, merkle blocks with an arbitrary tree,
+deeply nested RLP. The parsers are PSBT (base64 and binary), Bitcoin
+transactions, BIP-37 merkle blocks, RLP, Merkle-Patricia trie nodes, EVM
+bytecode, addresses on every family, and mnemonics. The rule is the refusals'
+rule: an input is read, or refused with a `ValueError` (a `UOL-` code where one
+applies). Anything else is a crash. Two properties go further than "no crash":
+what a PSBT summary or signature shows must be a transaction that can exist (no
+negative fee, no amount above 21 million BTC), and RLP that is read re-encodes to
+the same bytes. A push runs 250 inputs per target (`tests/test_fuzz_parsers.py`);
+the weekly fuzz workflow runs 20 000 per target over a new seed.
+
+**What it found the first time it ran.**
+
+- A PSBT summary showed a negative fee, and amounts above all the bitcoin there
+  is, when a PSBT claimed them: the outputs were never compared with the inputs
+  there, only in `sign`. Both now refuse with `UOL-PSBT-009`.
+- RLP lists nested a few thousand deep (a proof of about 15 KB) overflowed the
+  decoder's stack. Nesting stops at 32 lists, far above any real trie node, with
+  `UOL-PROOF-101`. Non-canonical RLP (a byte below 0x80 written as a string, a
+  long length that fits the short form, a length with a leading zero) is refused
+  too, as Ethereum clients refuse it.
+- A trie node of the wrong shape (a string where a node belongs, a hex-prefix
+  flag above 3, an extension child that is not a hash) raised `TypeError`
+  instead of a refusal. Every node is checked before it is walked.
+
+None of these could move funds: a trie node is checked against its hash before it
+is read, and `sign` already refused outputs above inputs. They were crashes and a
+misleading screen, which is what a fuzzer should find before a person does.
+
+**What it measured.** A one-character typo is always refused in a Bech32 or
+Bech32m address (the checksum guarantees it), and in Base58Check missed once in
+2^32. EIP-55 guarantees it only when a letter's case changes; another hex digit
+slips through about once in 2^n, where n is the number of letters in the address
+(the test measures under 1 %). Solana addresses have no checksum at all. The
+`known` list and `lookalike` (section 49) are the answer for both.
+
+**What it is not.** A mutation fuzzer in Python, not coverage-guided
+(libFuzzer, AFL); the Rust parser of the language is covered by the differential
+sweep (section 40 and `fuzz.md`), not by this one. Nothing here is a proof that
+a parser has no other crash.
+
+## 56. The licence: Apache-2.0 for the compiler, MIT for the standard library
+
+**What the specification asks.** Apache-2.0 for the compiler and MIT for the
+standard library (requirement 27).
+
+**What this build does.** The repository was MIT. On 20 December 2026 the owner
+agreed to follow the specification. The compiler, the CLI, the runtime and
+sidecar, `uol-signer`, the bindings, the tools and the documentation are now
+Apache-2.0 (`LICENSE`, `NOTICE`, and `license` in `Cargo.toml` and the Python
+binding). The standard library of the specification is the lab repositories
+used as backends; the three vendored under `vendor/` keep their own MIT
+licences. Every commit in the repository is the owner's, so no other
+contributor's consent was needed.
+
+**Why Apache-2.0 here.** It carries an explicit patent licence and a patent
+retaliation clause, which matters for a compiler of signing code that companies
+may build on; MIT says nothing about patents. MIT for the standard library keeps
+the code that programs link against as permissive and short as possible.
+
+**What it is not.** Releases up to and including 0.2.0 were published under MIT
+and stay under it; the change applies from the next release. Files carry no
+SPDX header each: `NOTICE` says which directory is under which licence. The
+BIP-327 test vectors keep their BSD-3-Clause licence.
+
+## 57. MuSig2 (BIP-327): one Taproot key for several signers
+
+**What the specification asks.** Threshold and multisig signatures
+(requirement 11); version 1.1 names MuSig2 and FROST for Schnorr chains.
+
+**What this build does.** `sidecar/uol_musig.py` follows the reference code of
+BIP-327: key sorting and aggregation, tweaks, nonce generation and aggregation,
+partial signatures, their verification and their aggregation into a BIP-340
+signature. Every published vector passes (`tests/vectors/bip327`). The two steps
+that touch a secret, nonce generation and the partial signature, run in
+`uol-signer` with `k256` scalars, and the tests hold the Rust code to the same
+vectors; Python computes only the public session values (the nonce coefficient,
+the challenge, the key coefficient). A secret nonce is overwritten as it is
+read, so it cannot sign twice, and every partial signature is verified before
+it is used.
+
+In the language, `musig_key(chain, [public keys])` gives the shared address: the
+keys are sorted, aggregated, and tweaked as BIP-86 does a single key (key path,
+no script tree), so bitcoind's `tr(aggregate key)` descriptor derives the same
+address, which the real-node test checks. It needs no secret and no node, and
+runs in every mode. `sign([phrase_a, phrase_b], chain, tx)` builds a spend of
+that address and runs both rounds with the keys present; bitcoind accepts and
+mines it. A list of keys signs transaction maps only (`UOL-MUSIG-003`).
+
+**What it is not.** The rounds across separate machines are not in the language
+yet: the module exposes them, but carrying a public nonce from one machine to
+another needs the BIP-373 PSBT fields, and a signer that stops between rounds
+needs its secret nonce kept safely, which is not built. Deterministic signing
+(optional in BIP-327), FROST (RFC 9591) and anything for EVM chains (a contract
+multisig or threshold ECDSA) are not built either.
