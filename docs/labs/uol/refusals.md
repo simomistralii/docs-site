@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/refusals.md"
-commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
+source: "https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/refusals.md"
+commit: "32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"><code>32be8f2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-195 codes in 34 groups.
+200 codes in 35 groups.
 
 ## ADDR
 
@@ -252,7 +252,7 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-PKG-001` | the package is not signed: %s and %s are both required | `sidecar/uol_pkg.py` |
 | `UOL-PKG-002` | %s hashes to %s, the manifest says %s | `sidecar/uol_pkg.py` |
-| `UOL-PKG-003` | the manifest signature does not verify | `sidecar/uol_pkg.py` |
+| `UOL-PKG-003` | the ML-DSA signature over the manifest does not verify | `sidecar/uol_pkg.py` |
 | `UOL-PKG-004` | no trust anchor: pass the file listing the public keys you trust (a key inside the package proves nothing) | `sidecar/uol_pkg.py` |
 | `UOL-PKG-005` | unknown registry %r; this build knows: %s | `sidecar/uol_pkg.py` |
 | `UOL-PKG-006` | version %r floats; a package pins an exact version | `sidecar/uol_pkg.py` |
@@ -260,6 +260,8 @@ raises, both fail the build.
 | `UOL-PKG-008` | the package has no files | `sidecar/uol_pkg.py` |
 | `UOL-PKG-009` | the signing seed must be 32 bytes of hex | `sidecar/uol_pkg.py` |
 | `UOL-PKG-010` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
+| `UOL-PKG-011` | a package is signed with ML-DSA too, which needs uol-signer (cargo build) | `sidecar/uol_pkg.py` |
+| `UOL-PKG-012` | --strict-pqc: the package is signed with Ed25519 alone, and no ML-DSA signature | `sidecar/uol_pkg.py` |
 
 ## PROOF
 
@@ -358,6 +360,14 @@ raises, both fail the build.
 | `UOL-SECRET-001` | a conditional branch | `crates/uol-core/src/sema.rs` |
 | `UOL-SECRET-002` | an array index | `crates/uol-core/src/sema.rs` |
 | `UOL-SECRET-003` | {:?} receives key material and must be annotated @secret | `crates/uol-core/src/sema.rs` |
+
+## SHARE
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-SHARE-001` | the phrase to split is not a valid BIP-39 phrase (word, count or checksum) | `sidecar/uol_slip39.py` |
+| `UOL-SHARE-002` | a threshold of 1 with several shares would make each share the whole secret; | `sidecar/uol_slip39.py` |
+| `UOL-SHARE-003` | Shamir shares are made and read by uol-signer, which is not built (cargo build) | `sidecar/uol_slip39.py` |
 
 ## SIM
 

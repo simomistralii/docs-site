@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/limits.md"
-commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
+source: "https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/limits.md"
+commit: "32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"><code>32be8f2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -133,6 +133,20 @@ Read this before believing anything above.
   measured under 1 %), and a Solana address has no checksum. Use `known` for the
   addresses you pay. The parser fuzz is a Python mutation fuzzer, not a
   coverage-guided one (`docs/deviations.md` section 55).
+- **Shamir backup splits a BIP-39 phrase, in SLIP-39 shares.** One group of up
+  to 16 shares. What is split is the phrase's entropy, so `shamir_combine` gives
+  the same phrase back; a SLIP-39 wallet such as Trezor's would derive other keys
+  from these shares, since it uses the secret as a BIP-32 seed. Multi-group
+  sharing is in `uol-signer` but not in the language, and a wrong passphrase
+  gives another phrase without an error, as SLIP-39 defines it. The GF(256)
+  arithmetic is not constant time (`docs/deviations.md` section 59).
+- **Post-quantum signatures sign packages, not transactions.** `uol pkg sign`
+  adds an ML-DSA-65 (FIPS 204) signature beside Ed25519, and `--strict-pqc`
+  refuses a package without a trusted one. No chain UOL talks to accepts a
+  post-quantum signature on a transaction, so transactions keep their curves;
+  the audit log and the SBOM are not signed post-quantum yet. The ML-DSA code is
+  RustCrypto `ml-dsa` 0.1, checked against NIST's ACVP vectors, not audited
+  (`docs/deviations.md` section 58).
 - **MuSig2 runs both rounds in one process.** `musig_key(chain, keys)` gives the
   shared Taproot address from public keys alone, anywhere; `sign([a, b], chain,
   tx)` spends it when every signer's key is in the same program. The exchange of
@@ -159,7 +173,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 98 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 99 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -173,8 +187,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 403 Python tests: the demo in three languages, the chain table, the
-- 403 Python tests: the demo in three languages, the chain table, the
+- 415 Python tests: the demo in three languages, the chain table, the
+- 415 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
