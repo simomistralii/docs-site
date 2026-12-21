@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/03dafeac7f81a26969441cdf835b353d7a39be72/docs/limits.md"
-commit: "03dafeac7f81a26969441cdf835b353d7a39be72"
+source: "https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/limits.md"
+commit: "4145bf343fde37a29646f413eb73b90baa78fce1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/03dafeac7f81a26969441cdf835b353d7a39be72/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/03dafeac7f81a26969441cdf835b353d7a39be72"><code>03dafea</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4145bf343fde37a29646f413eb73b90baa78fce1"><code>4145bf3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -315,8 +315,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 732 Python tests: the demo in three languages, the chain table, the
-- 732 Python tests: the demo in three languages, the chain table, the
+- 733 Python tests: the demo in three languages, the chain table, the
+- 733 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/03dafeac7f81a26969441cdf835b353d7a39be72/docs/deviations.md"
-commit: "03dafeac7f81a26969441cdf835b353d7a39be72"
+source: "https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/deviations.md"
+commit: "4145bf343fde37a29646f413eb73b90baa78fce1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/03dafeac7f81a26969441cdf835b353d7a39be72/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/03dafeac7f81a26969441cdf835b353d7a39be72"><code>03dafea</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4145bf343fde37a29646f413eb73b90baa78fce1"><code>4145bf3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3270,7 +3270,8 @@ made with a known trapdoor that verify for their inputs only, under their key
 only, and not when A and C swap or C comes from another proof; every refusal
 (`UOL-ZK-001` shape, `-002` a point off its curve or subgroup, `-003` another
 protocol or curve, `-004` inputs); and `zk_verify` from `.uol` programs in
-English and French, in read, sign and audit mode.
+English and French, in read, sign and audit mode, and `examples/zk.uol`, which
+runs with no node.
 
 **What it is not.** No circuit DSL, no prover and no witness: a proof comes
 from outside (snarkjs, rapidsnark). Only Groth16 on BN254; PLONK, FFLONK,
