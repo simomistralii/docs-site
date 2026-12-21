@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3db17b2eea7b472bce5ee6b8151e102e1673cdcb/docs/refusals.md"
-commit: "3db17b2eea7b472bce5ee6b8151e102e1673cdcb"
+source: "https://github.com/simomistralii/uol/blob/60d5255723ebd093c3d09ab73098dace6399e697/docs/refusals.md"
+commit: "60d5255723ebd093c3d09ab73098dace6399e697"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3db17b2eea7b472bce5ee6b8151e102e1673cdcb/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3db17b2eea7b472bce5ee6b8151e102e1673cdcb"><code>3db17b2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/60d5255723ebd093c3d09ab73098dace6399e697/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/60d5255723ebd093c3d09ab73098dace6399e697"><code>60d5255</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-235 codes in 40 groups.
+239 codes in 41 groups.
 
 ## ABI
 
@@ -343,6 +343,15 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-REORG-001` | _(message assembled at run time)_ | `sidecar/uol_chainstate.py` |
 | `UOL-REORG-002` | reorg needs a record returned by tip(node) | `crates/uol-core/src/interp.rs` |
+
+## ROTATE
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-ROTATE-001` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
+| `UOL-ROTATE-002` | verify_rotation takes the proof map rotate returned, got a {} | `crates/uol-core/src/interp.rs` |
+| `UOL-ROTATE-003` | _(message assembled at run time)_ | `sidecar/uol_tx.py` |
+| `UOL-ROTATE-004` | the old and the new key are the same key (%s); rotation moves to another one | `sidecar/uol_rotate.py` |
 
 ## RPC
 
