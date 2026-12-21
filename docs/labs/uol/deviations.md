@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/deviations.md"
-commit: "da66db4dbf1a9a502db084cb78a3244ba38117cc"
+source: "https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/deviations.md"
+commit: "32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da66db4dbf1a9a502db084cb78a3244ba38117cc/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da66db4dbf1a9a502db084cb78a3244ba38117cc"><code>da66db4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"><code>32be8f2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -257,7 +257,8 @@ versions and a SHA-256 for every tracked source file, all sorted. CI generates
 it twice and diffs it, so a nondeterministic SBOM fails the build.
 
 **The flags from the specification:** `--airgap` is real and refuses every node
-call (`UOL-AIRGAP-001`). `--strict-pqc`, `--fuzz`, `--locale` and
+call (`UOL-AIRGAP-001`). `--strict-pqc` (since section 58, real on
+`uol pkg verify` and `install`, refused elsewhere), `--fuzz`, `--locale` and
 `--require-proof` are **documented refusals**: passing one exits with a message
 saying it is not a feature of this build. A flag that silently does nothing
 would be worse than one that says no. `--lang` is implemented as a report of the
@@ -1793,3 +1794,76 @@ another needs the BIP-373 PSBT fields, and a signer that stops between rounds
 needs its secret nonce kept safely, which is not built. Deterministic signing
 (optional in BIP-327), FROST (RFC 9591) and anything for EVM chains (a contract
 multisig or threshold ECDSA) are not built either.
+
+## 58. Post-quantum signatures for packages: ML-DSA-65 beside Ed25519
+
+**What the specification asks.** Post-quantum cryptography (requirement 10) and
+a `--strict-pqc` flag; version 1.1 narrows it to what can be signed
+post-quantum today, off chain, since no chain UOL talks to accepts a
+post-quantum signature on a transaction.
+
+**What this build does.** A package is signed twice over its canonical
+manifest: Ed25519, as before, and ML-DSA-65 (FIPS 204, NIST security category
+3) with the context string `uolpkg/1`. Both keys come from the package's 32-byte
+seed; the ML-DSA seed is a tagged hash of it (`UOL/pkg/ML-DSA-65`), so one secret
+is kept and neither key gives away the other. The ML-DSA code is RustCrypto's
+`ml-dsa` 0.1 in `uol-signer`, deterministic signing; the build checks it against
+NIST's ACVP vectors for ML-DSA-65 (key generation, signing, verification; kept
+in `tests/vectors/ml-dsa`, with the keys of key generation as hashes).
+
+The trust file gains an optional second field per signer,
+`ml-dsa-65:<sha256 of the ML-DSA public key>`, and `uol pkg sign` prints the
+line to give users. Verification checks both signatures. A package whose
+ML-DSA key the trust file names must carry that key; one whose signer has no
+such field is reported as `unanchored`, since a key carried inside the package
+proves nothing by itself. `--strict-pqc` on `uol pkg verify` and `install`
+refuses an unanchored package and one signed with Ed25519 alone
+(`UOL-PKG-012`); elsewhere the flag is still a documented refusal. Signing a
+package needs `uol-signer` (`UOL-PKG-011`).
+
+**Why hybrid, and why ML-DSA.** A package outlives the keys and the algorithms
+of its day; an attacker who records a package today and can break Ed25519
+later must also forge ML-DSA. Hybrid keeps Ed25519's long record while ML-DSA's
+is short. ML-DSA is the general-purpose FIPS signature; SLH-DSA (FIPS 205) has
+more conservative assumptions but signatures of 7 to 50 KB.
+
+**What it is not.** Transactions are not signed post-quantum: the chains define
+their curves. The audit log and the SBOM are not signed post-quantum yet, and no
+key encapsulation (ML-KEM) is used anywhere. `ml-dsa` 0.1 is not audited, and
+its constant-time behaviour has not been measured here.
+
+## 59. Shamir backup of a phrase: SLIP-39 shares
+
+**What the specification asks.** Recovery and rotation (requirement 26);
+version 1.1 places Shamir sharing (SLIP-39) there, as a backup scheme rather
+than a threshold signature.
+
+**What this build does.** `crates/uol-signer/src/slip39.rs` implements SLIP-0039
+as its reference implementation does: GF(256) Shamir sharing with a digest
+share, the four-round Feistel encryption of the secret with a passphrase
+(PBKDF2-HMAC-SHA256), the RS1024 checksum, the share encoding in 10-bit words,
+groups, and the extendable flag. All 45 reference vectors pass, in Rust and
+through the sidecar: the 15 valid share sets give their master secret, and the
+30 invalid ones (bad checksum, padding, digest, mismatched parameters, too few
+groups or members) are refused. Every share, the encrypted secret and the
+secret stay in `Zeroizing` buffers; the randomness of a split comes from the
+operating system, passed in by the sidecar.
+
+In the language, `shamir_split(phrase, threshold, count[, passphrase])` splits
+the BIP-39 entropy of a phrase into one group of shares, reads a threshold of
+them back before it returns, and `shamir_combine(shares[, passphrase])` gives
+the phrase back. Both run in sign mode only, inside `secure`, and their results
+must be bound `@secret`, as a mnemonic must (`UOL-SECRET-003`).
+
+**Why split the entropy.** The phrase is what the user already has and what
+every wallet reads; splitting its entropy gives the same phrase, and the same
+keys, back. SLIP-39 wallets treat the recovered secret as a BIP-32 seed instead,
+so they would derive other keys from these shares; that is said wherever the
+builtin is described.
+
+**What it is not.** Multi-group sharing (for example 2 of 3 groups, each 2 of 3)
+is implemented in `uol-signer` and covered by the vectors, but the language has
+one group. A wrong passphrase gives another phrase without an error; SLIP-39
+defines it so, to give plausible deniability. The GF(256) arithmetic uses log
+tables, as the reference does, and is not constant time; it runs once per
+backup, on the user's machine. Key rotation is not built.
