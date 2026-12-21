@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/limits.md"
-commit: "8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"
+source: "https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/docs/limits.md"
+commit: "8425caaa94df38ccb6f836d62dec790ad85eafd2"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"><code>8f9d54a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8425caaa94df38ccb6f836d62dec790ad85eafd2"><code>8425caa</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -237,7 +237,8 @@ Read this before believing anything above.
   `uol frost deal` makes the key on one machine; `uol frost dkg` makes it with
   no dealer, but every participant must take part in all three steps and
   compare the fingerprint, and a wrong share stops it rather than excluding its
-  sender. Signing runs in `uol-signer` and is measured by `uol-ct`; the key
+  sender. Signing runs in `uol-signer` and is measured by `uol-ct`, which also
+  reads the share file and keeps the share and the nonces (section 87); the key
   setup still evaluates polynomials in Python, once per key. The PSBT carries the rounds in UOL's own proprietary fields, as
   no BIP defines FROST fields yet (`docs/deviations.md` sections 65 and 66).
 - **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
@@ -303,8 +304,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 691 Python tests: the demo in three languages, the chain table, the
-- 691 Python tests: the demo in three languages, the chain table, the
+- 693 Python tests: the demo in three languages, the chain table, the
+- 693 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

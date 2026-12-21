@@ -1,11 +1,11 @@
 ---
 title: "UOL specification v1.1: the owner's specification, corrected"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/spec-v1.1.md"
-commit: "8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"
+source: "https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/docs/spec-v1.1.md"
+commit: "8425caaa94df38ccb6f836d62dec790ad85eafd2"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/spec-v1.1.md"><code>simomistralii/uol/docs/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"><code>8f9d54a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/docs/spec-v1.1.md"><code>simomistralii/uol/docs/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8425caaa94df38ccb6f836d62dec790ad85eafd2"><code>8425caa</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification v1.1: the owner's specification, corrected
 
 Version 1.0 is the owner's original specification (in French, 20 December 2026).

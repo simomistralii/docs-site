@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/README.md"
-commit: "8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"
+source: "https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/README.md"
+commit: "8425caaa94df38ccb6f836d62dec790ad85eafd2"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"><code>8f9d54a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8425caaa94df38ccb6f836d62dec790ad85eafd2"><code>8425caa</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -111,15 +111,15 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/CHANGELOG.md) | what changed in each release |
 
 ## License
 
 Apache-2.0, as the specification asks for the compiler and its tooling: the
 compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
-and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/NOTICE).
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/NOTICE).
 
 The standard library stays MIT, as the specification asks: its backends are the
-lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/vendor/VENDOR.md), each with its own
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/vendor/VENDOR.md), each with its own
 MIT licence. Releases up to and including 0.2.0 were MIT and stay so.

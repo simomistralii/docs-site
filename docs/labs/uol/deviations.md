@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/deviations.md"
-commit: "8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"
+source: "https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/docs/deviations.md"
+commit: "8425caaa94df38ccb6f836d62dec790ad85eafd2"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8f9d54a7c48cb3574c40ef9fe876f5efa05618f3"><code>8f9d54a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8425caaa94df38ccb6f836d62dec790ad85eafd2/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8425caaa94df38ccb6f836d62dec790ad85eafd2"><code>8425caa</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -2169,7 +2169,7 @@ keeps them and ignores them. The signing set is everyone who committed in round
 would make the shares already given useless.
 
 The secret nonces are protected as MuSig2's are (section 64): sealed under a key
-derived from the signing share, in `$UOL_STATE_DIR/frost`, bound to the exact
+derived from the signing share (inside `uol-signer` since section 87), in `$UOL_STATE_DIR/frost`, bound to the exact
 sighash and signer, and erased before any share is computed. All of a signer's
 nonces for one PSBT are taken off the disk before any is used, so a refusal on
 one input leaves none behind (`UOL-FROST-006`, `UOL-FROST-007`).
@@ -2364,7 +2364,8 @@ the bytes in a `Key`, and says so in each account's `signer` field.
 **What it is not.** The mnemonic still passed through the Python process: it
 was the program's input, and Python normalised it. Section 76 keeps it in uol. The secret nonce of a MuSig2
 signer was still returned to Python between the two rounds; section 86 keeps it
-sealed in `uol-signer`. A FROST share is still read from its file by Python. A key handle for a hardware device (`key_handle`) is a separate thing
+sealed in `uol-signer`. A FROST share was still read from its file by Python;
+section 87 has `uol-signer` read it. A key handle for a hardware device (`key_handle`) is a separate thing
 and still has no device adapter.
 
 ## 70. Key rotation: `rotate`, with a proof both keys signed
@@ -3138,6 +3139,43 @@ section 64 unchanged.
 **What it is not.** A nonce in the clear (the BIP's own vectors) is still
 taken by `musig_sign`, and only sealed nonces are remembered as used. Without
 `uol-signer` built, the Python reference still makes and seals nonces itself.
-FROST's secret nonces and its signing share are still in Python (section 65).
+FROST's secret nonces and its signing share were still in Python here; section
+87 moves them too.
 The memory of used nonces lasts as long as the `uol-signer` process; between
 runs, the state directory's erase-before-use is what stops a second use.
+
+## 87. A FROST signing share and its nonces stay in `uol-signer`
+
+**What the specification asks.** Secrets handled only by the audited signing
+code (requirement 13), and k-of-n signing (requirement 11).
+
+**What this build does.** To sign, a FROST signer's share file used to be read
+by Python, which parsed the signing share, checked it, sent it to `uol-signer`
+for each nonce and each signature share, and got the two secret nonces back in
+the clear. Now:
+
+- `uol-signer` reads the share file itself (`frost_share_load`, at most 1 MiB),
+  keeps the signing share under a handle, and answers the file without it, with
+  the share's public key. Python checks that key against the group's
+  commitment, as it checked the share before, so a damaged or foreign share is
+  still refused (`UOL-FROST-004`). The handle is closed, and the share wiped,
+  when the round ends, whether it signed or refused.
+- `frost_commit` answers the two commitments and the two secret nonces sealed
+  under the share and bound to the commitments, with the construction the nonce
+  files between the rounds always used, so nonces kept by an earlier build still
+  open. `frost_sign` opens them only if they open to those commitments, and
+  signs with each pair once per signer process, so a copy cannot sign twice.
+
+The proofs: in Rust, a share file whose answer carries neither the share nor
+its field, a handle that commits exactly as the share in hex does, sealed
+nonces only, and a closed handle refused; in Python, every RFC 9591 vector and
+the Taproot vectors (the nonces opened in the test with the share it holds), a
+2-of-3 signature made from sealed nonces that verifies, a used, copied or
+changed pair refused, a share file read with no share in Python and a changed
+one refused, and every flow of sections 65 to 67 (dealer, key generation, PSBT
+rounds across machines and in parallel) unchanged.
+
+**What it is not.** A share is still made in Python: by the dealer of section
+65, and by the key generation of section 66, which writes each share file. A
+signer that is not built leaves the Python reference to read and use the share
+as before. The memory of used nonces lasts as long as the `uol-signer` process.
