@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/guide.md"
-commit: "c1b90cefd35bddcc03216f9307715da713ecbd29"
+source: "https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/guide.md"
+commit: "eee8bb28778c815c23b512b8c68f90a777c4061f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/c1b90cefd35bddcc03216f9307715da713ecbd29"><code>c1b90ce</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eee8bb28778c815c23b512b8c68f90a777c4061f"><code>eee8bb2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -54,7 +54,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/ROADMAP.md).
 
 ## Chains
 
@@ -123,6 +123,8 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol attest verify <file> --trust <keys>` | check that file and its `.sig` against keys you trust; `--strict-pqc` demands the ML-DSA key |
 | `uol frost deal --chain btc-regtest --threshold K --count N --dir DIR` | a new K-of-N Taproot key (FROST): one secret share file per signer and a public `group.json` with the address |
 | `uol frost dkg begin`, then `round2`, then `finish` | the same key with no dealer: each participant runs the three steps on their own machine and compares the printed fingerprint |
+| `uol psbt combine <a.psbt> <b.psbt> ... --out PATH` | merge copies of one PSBT signed in parallel; a MuSig2 spend is finished once every partial signature is in |
+| `uol frost finalize <group.json> <tx.psbt>` | finish a FROST spend whose shares were combined |
 | `uol frost check <share.json>` | check a share against the group's commitment before trusting it |
 | `uol frost nonce <share.json> <tx.psbt>` then `uol frost sign <share.json> <tx.psbt>` | one signer's two rounds on a PSBT built with `"frost": group_key`; the last signer finalises it |
 | `uol pkg install <dir> --trust <keys> --store <dir>` | verify first, then copy; there is no flag that skips verification |

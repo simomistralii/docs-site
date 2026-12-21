@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/refusals.md"
-commit: "c1b90cefd35bddcc03216f9307715da713ecbd29"
+source: "https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/refusals.md"
+commit: "eee8bb28778c815c23b512b8c68f90a777c4061f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/c1b90cefd35bddcc03216f9307715da713ecbd29"><code>c1b90ce</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eee8bb28778c815c23b512b8c68f90a777c4061f"><code>eee8bb2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-228 codes in 39 groups.
+230 codes in 39 groups.
 
 ## ABI
 
@@ -331,6 +331,8 @@ raises, both fail the build.
 | `UOL-PSBT-007` | input %d asks for sighash type %d; MuSig2 inputs sign SIGHASH_DEFAULT | `sidecar/uol_musig_psbt.py` |
 | `UOL-PSBT-008` | the psbt field given to sign must be the PSBT's base64 text | `crates/uol-core/src/interp.rs` |
 | `UOL-PSBT-009` | %s %d claims %d sats, more than all the bitcoin there will ever be | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-010` | copy %d is a PSBT of another transaction; only copies of one PSBT combine | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-011` | two copies give different values for the same field (%s, key type | `sidecar/uol_psbt.py` |
 
 ## REORG
 
