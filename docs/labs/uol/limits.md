@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/302f628dfc433b6a8a282491b17525557bcc9f57/docs/limits.md"
-commit: "302f628dfc433b6a8a282491b17525557bcc9f57"
+source: "https://github.com/simomistralii/uol/blob/b53516813832b9956089abcca5be13aaa1e0e282/docs/limits.md"
+commit: "b53516813832b9956089abcca5be13aaa1e0e282"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/302f628dfc433b6a8a282491b17525557bcc9f57/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/302f628dfc433b6a8a282491b17525557bcc9f57"><code>302f628</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b53516813832b9956089abcca5be13aaa1e0e282/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b53516813832b9956089abcca5be13aaa1e0e282"><code>b535168</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -247,9 +247,11 @@ Read this before believing anything above.
 - **A message is signed in each chain's message format, and only that.**
   `sign(phrase, chain, "<hex>")` signs EIP-191 messages on EVM chains, BIP-137
   messages on Bitcoin, Litecoin and Dogecoin and Solana off-chain messages (v0);
-  there is no way to sign a bare 32-byte digest. A Taproot address has no
-  message signature here (BIP-322 is not built), and a Solana message must be
-  text (`docs/deviations.md` section 83). EIP-712 typed data is signed for one
+  there is no way to sign a bare 32-byte digest. A Bitcoin Taproot address
+  signs with BIP-322's simple variant (section 85); BIP-322's full and
+  proof-of-funds variants, script-path and multisig proofs, and Taproot on
+  Litecoin are not built, and a Solana message must be text
+  (`docs/deviations.md` section 83). EIP-712 typed data is signed for one
   chain only, and a permit or a marketplace order only when the program says
   `"approval": true` (section 84); Permit2's batch forms are refused or allowed
   as a whole, and their amounts are not summed.
@@ -300,8 +302,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 681 Python tests: the demo in three languages, the chain table, the
-- 681 Python tests: the demo in three languages, the chain table, the
+- 690 Python tests: the demo in three languages, the chain table, the
+- 690 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

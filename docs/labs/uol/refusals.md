@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/302f628dfc433b6a8a282491b17525557bcc9f57/docs/refusals.md"
-commit: "302f628dfc433b6a8a282491b17525557bcc9f57"
+source: "https://github.com/simomistralii/uol/blob/b53516813832b9956089abcca5be13aaa1e0e282/docs/refusals.md"
+commit: "b53516813832b9956089abcca5be13aaa1e0e282"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/302f628dfc433b6a8a282491b17525557bcc9f57/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/302f628dfc433b6a8a282491b17525557bcc9f57"><code>302f628</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b53516813832b9956089abcca5be13aaa1e0e282/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b53516813832b9956089abcca5be13aaa1e0e282"><code>b535168</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-272 codes in 49 groups.
+273 codes in 49 groups.
 
 ## ABI
 
@@ -268,7 +268,8 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-MSG-001` | a message to sign is given as hex (an even number of 0-9a-f) | `sidecar/uol_message.py` |
 | `UOL-MSG-002` | a Solana message is text (UTF-8): the off-chain format signs nothing else, so | `sidecar/uol_message.py` |
-| `UOL-MSG-003` | a Taproot address has no BIP-137 message signature, and BIP-322 is not | `sidecar/uol_message.py` |
+| `UOL-MSG-003` | a Taproot address on %s has no message signature here | `sidecar/uol_message.py` |
+| `UOL-MSG-004` | a witness of more than 64 items | `sidecar/uol_bip322.py` |
 
 ## MUSIG
 
