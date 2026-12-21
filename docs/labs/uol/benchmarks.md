@@ -1,11 +1,11 @@
 ---
 title: "Benchmarks: the 2x claim, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/03dafeac7f81a26969441cdf835b353d7a39be72/docs/benchmarks.md"
-commit: "03dafeac7f81a26969441cdf835b353d7a39be72"
+source: "https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/benchmarks.md"
+commit: "4145bf343fde37a29646f413eb73b90baa78fce1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/03dafeac7f81a26969441cdf835b353d7a39be72/docs/benchmarks.md"><code>simomistralii/uol/docs/benchmarks.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/03dafeac7f81a26969441cdf835b353d7a39be72"><code>03dafea</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/benchmarks.md"><code>simomistralii/uol/docs/benchmarks.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4145bf343fde37a29646f413eb73b90baa78fce1"><code>4145bf3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Benchmarks: the 2x claim, measured
 
 The requirement this comes from is in the owner's words: **native output stays
