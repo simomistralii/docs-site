@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/60d5255723ebd093c3d09ab73098dace6399e697/docs/progress.md"
-commit: "60d5255723ebd093c3d09ab73098dace6399e697"
+source: "https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/progress.md"
+commit: "3d087cc9aa722263be950cea1039f44a8ad616eb"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/60d5255723ebd093c3d09ab73098dace6399e697/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/60d5255723ebd093c3d09ab73098dace6399e697"><code>60d5255</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3d087cc9aa722263be950cea1039f44a8ad616eb"><code>3d087cc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,7 +17,7 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation, a PSBT combiner for signing in parallel, `wait_tx`, a bounded wait for a transaction, private keys and seeds kept inside `uol-signer` behind a handle, and key rotation with a proof signed by both keys.
+Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation, a PSBT combiner for signing in parallel, `wait_tx`, a bounded wait for a transaction, private keys and seeds kept inside `uol-signer` behind a handle, key rotation with a proof signed by both keys, and streams of new blocks and events over several nodes.
 
 ## The answer
 
@@ -67,7 +67,7 @@ hardening).
 | 21 | supply chain | 55 % |
 | 22 | scam detection | 60 % |
 | 23 | bindings | 45 % |
-| 24 | async, streaming, errors | 45 % |
+| 24 | async, streaming, errors | 60 % |
 | 25 | execution modes | 100 % |
 | 26 | recovery and rotation | 60 % |
 | 27 | governance and licence | 60 % |

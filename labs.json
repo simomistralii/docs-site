@@ -215,11 +215,11 @@
     },
     {
       "repo": "uol",
-      "commit": "60d5255723ebd093c3d09ab73098dace6399e697",
+      "commit": "3d087cc9aa722263be950cea1039f44a8ad616eb",
       "group": "infra",
       "tagline": "One language, eleven chains, and a refusal for every way to get it wrong.",
       "accent": "#2ee6d6",
-      "summary": "A wallet language with one canonical AST across English, French and Arabic, every address checked, every secret handled by a Rust signer that keeps the seed and the private keys behind a handle, every transaction simulated before it is sent, inclusion proven by SPV and EIP-1186, PSBT, Taproot, MuSig2 (also across machines, BIP-373, and signed in parallel with a PSBT combiner) and FROST k-of-n signing (RFC 9591, with a dealer or a key no one ever holds), Shamir backups, key rotation with a proof signed by both keys, post-quantum signatures on packages, the audit log and the SBOM, contract calls and events decoded with a local ABI (a signature, a standard ABI or a JSON ABI file), try ... catch that never catches a broken rule, wait_tx that waits for a transaction with a bound, a dudect-style constant-time test of every secret operation, and 239 refusal codes",
+      "summary": "A wallet language with one canonical AST across English, French and Arabic, every address checked, every secret handled by a Rust signer that keeps the seed and the private keys behind a handle, every transaction simulated before it is sent, inclusion proven by SPV and EIP-1186, PSBT, Taproot, MuSig2 (also across machines, BIP-373, and signed in parallel with a PSBT combiner) and FROST k-of-n signing (RFC 9591, with a dealer or a key no one ever holds), Shamir backups, key rotation with a proof signed by both keys, post-quantum signatures on packages, the audit log and the SBOM, contract calls and events decoded with a local ABI (a signature, a standard ABI or a JSON ABI file), try ... catch that never catches a broken rule, wait_tx that waits for a transaction with a bound, streams of new blocks and events over several nodes read by a for loop, a dudect-style constant-time test of every secret operation, and 242 refusal codes",
       "install": "cargo build --release",
       "install_note": "Rust 1.75+ and Python 3.10+; no network access needed to build",
       "links": []
