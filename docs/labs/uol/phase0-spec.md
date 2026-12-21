@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/phase0-spec.md"
-commit: "6645fc3e6919dde03041a5a594376a65f7a1cf45"
+source: "https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/phase0-spec.md"
+commit: "273144769dac615eeac48200372425ad5dea89bf"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6645fc3e6919dde03041a5a594376a65f7a1cf45"><code>6645fc3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/273144769dac615eeac48200372425ad5dea89bf"><code>2731447</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -168,6 +168,7 @@ Builtin names are localized by the same mechanism:
 | STREAM | stream | flux | تدفق |
 | TOKENS | tokens | jetons | رموز |
 | APPROVALS | approvals | autorisations | أذونات |
+| CHECKUP | checkup | bilan | فحص_أمني |
 | ROTATE | rotate | changer_clé | بدّل_المفتاح |
 | VERIFY_ROTATION | verify_rotation | vérifier_rotation | تحقق_من_التبديل |
 | AUDIT | audit | auditer | دقّق |

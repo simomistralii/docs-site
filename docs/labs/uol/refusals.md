@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/refusals.md"
-commit: "6645fc3e6919dde03041a5a594376a65f7a1cf45"
+source: "https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/refusals.md"
+commit: "273144769dac615eeac48200372425ad5dea89bf"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6645fc3e6919dde03041a5a594376a65f7a1cf45"><code>6645fc3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/273144769dac615eeac48200372425ad5dea89bf"><code>2731447</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-259 codes in 45 groups.
+260 codes in 46 groups.
 
 ## ABI
 
@@ -122,6 +122,12 @@ raises, both fail the build.
 | `UOL-CHAIN-004` | rpc-mesh has no chain identity for %s on %s; add it to the registry rather than guessing | `sidecar/uol_mesh.py` |
 | `UOL-CHAIN-005` | chain %r names no network; a chain is a family plus a network (for example %s-regtest) | `sidecar/uol_mesh.py` |
 | `UOL-CHAIN-006` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
+
+## CHECKUP
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-CHECKUP-001` | %s: the checkup reads EVM accounts (code, approvals, tokens) | `sidecar/uol_checkup.py` |
 
 ## CODEGEN
 

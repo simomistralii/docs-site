@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/limits.md"
-commit: "6645fc3e6919dde03041a5a594376a65f7a1cf45"
+source: "https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/limits.md"
+commit: "273144769dac615eeac48200372425ad5dea89bf"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6645fc3e6919dde03041a5a594376a65f7a1cf45/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6645fc3e6919dde03041a5a594376a65f7a1cf45"><code>6645fc3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/273144769dac615eeac48200372425ad5dea89bf"><code>2731447</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -159,6 +159,11 @@ Read this before believing anything above.
   it holds, within a count and a time. Events are EVM logs only; a replaced
   block is marked but not followed back to the fork, and Solana blocks are read
   at the confirmed level (`docs/deviations.md` section 71).
+- **The checkup is run when the program asks.** `checkup` gathers the scam
+  detector's checks of one EVM address (its own code, approvals, unasked
+  tokens) with a severity for each; nothing watches on its own, and its window
+  of blocks is that of `tokens` and `approvals` (`docs/deviations.md`
+  section 78).
 - **What a transaction will move is read from a trace, where the node allows
   one.** Before an EVM transaction with calldata is signed, `debug_traceCall`
   lists the token transfers and approvals it would make; most public endpoints
@@ -255,7 +260,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 111 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 112 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -269,8 +274,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 622 Python tests: the demo in three languages, the chain table, the
-- 622 Python tests: the demo in three languages, the chain table, the
+- 628 Python tests: the demo in three languages, the chain table, the
+- 628 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
