@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/status.md"
-commit: "d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"
+source: "https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/status.md"
+commit: "2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"><code>d9a54ba</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f"><code>2fc4a19</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -37,12 +37,12 @@ compiler enforces the mode rather than trusting the program.
 | work on it | `uol fmt`, `uol dbg` (a trace), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover), `uol agents` (read back an agent record) |
 
 Every one of those is tested on every push. The suite is 114 Rust tests, 8 ABI
-tests and 665 Python tests; `python tools/counts.py --check` compares that
+tests and 672 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 266 of them, each with a code
+Refusals are the design, not the gaps. There are 269 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -132,5 +132,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/2fc4a19175ed33074ab65b00e4ec4ca44cc1403f/ROADMAP.md)
 (what is next, and why).
