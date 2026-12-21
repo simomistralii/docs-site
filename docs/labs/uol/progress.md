@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/progress.md"
-commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
+source: "https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/progress.md"
+commit: "a5598ea435b279f3915223a557dd8c4692ac1f9b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a5598ea435b279f3915223a557dd8c4692ac1f9b"><code>a5598ea</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,7 +17,7 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path.
+Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation.
 
 ## The answer
 
@@ -38,7 +38,7 @@ hardening).
 | 3. Verification | 15 % | 50 % | `certify`/`verify` (linear arithmetic), `--require-proof`, reproducible build and SBOM, the `@secret` rules, secrets handled by `k256` and `ed25519-dalek`, a dudect-style timing test of every secret operation | Z3/CVC5, TLA+, a real curvecheck call, ctgrind-style tracing of secret-dependent branches and memory, a key handle that keeps the key out of Python |
 | 4. Agents | 10 % | 20 % | `agent` + `spawn` in a sandbox, budgets, a run record, the look-alike check a `scam_detector` would run | none of the seven crypto agents, `plan`/`act`/`memory` |
 | 5. Tooling | 10 % | 45 % | `fmt`, `dbg` (a trace), `pkg` (signed, local), `lsp`, Python and JS bindings | a package registry, a real debugger, a localised LSP, Go bindings |
-| 6. Hardening | 20 % | 40 % | the differential fuzz of the compiled targets, a mutation fuzz of every parser of outside bytes, an 11-block reorg on regtest, an offline-signed PSBT accepted by bitcoind, a MuSig2 spend accepted by bitcoind, in one process and across machines in a PSBT (BIP-373), a FROST 2-of-3 spend accepted and mined by bitcoind, packages, the audit log and the SBOM signed with ML-DSA-65 beside Ed25519 (`--strict-pqc`) | coverage-guided fuzzing, a distributed key generation for FROST, an external audit, SLSA 3 |
+| 6. Hardening | 20 % | 40 % | the differential fuzz of the compiled targets, a mutation fuzz of every parser of outside bytes, an 11-block reorg on regtest, an offline-signed PSBT accepted by bitcoind, a MuSig2 spend accepted by bitcoind, in one process and across machines in a PSBT (BIP-373), FROST 2-of-3 spends accepted and mined by bitcoind, from a dealer's key and from a key no one ever held, packages, the audit log and the SBOM signed with ML-DSA-65 beside Ed25519 (`--strict-pqc`) | coverage-guided fuzzing, an external audit, SLSA 3 |
 
 ## By requirement
 
@@ -54,7 +54,7 @@ hardening).
 | 8 | declarative and imperative | 50 % |
 | 9 | AI-native agents | 15 % |
 | 10 | post-quantum | 30 % |
-| 11 | threshold and multisig | 55 % |
+| 11 | threshold and multisig | 60 % |
 | 12 | zero knowledge | 0 % |
 | 13 | constant time | 55 % |
 | 14 | entropy | 85 % |

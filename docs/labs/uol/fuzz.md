@@ -1,11 +1,11 @@
 ---
 title: "The differential sweep"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/fuzz.md"
-commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
+source: "https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/fuzz.md"
+commit: "a5598ea435b279f3915223a557dd8c4692ac1f9b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a5598ea435b279f3915223a557dd8c4692ac1f9b"><code>a5598ea</code></a>. This page is a copy: the repository is the source of truth.</div>
 # The differential sweep
 
 UOL's promise is that a program behaves the same way however it is run. The
@@ -77,7 +77,7 @@ disagrees with the interpreter can never pass unnoticed.
 The sweep above checks programs. `fuzz/parsers.py` checks the code that reads
 what comes from outside: PSBTs, Bitcoin transactions, merkle blocks, RLP and
 trie nodes, EVM bytecode, addresses, mnemonics, ABI data, and FROST share
-files and PSBT fields. Each one gets seeded
+files, key generation files and PSBT fields. Each one gets seeded
 mutations of a valid sample and generated inputs that pass the first check, and
 must either read the input or refuse it with a `ValueError`. A crash prints the
 parser, the seed, the case number and the input in hex:
