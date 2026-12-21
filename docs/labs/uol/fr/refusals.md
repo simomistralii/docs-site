@@ -1,11 +1,11 @@
 ---
 title: "Les refus, expliqués en français"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/fr/refusals.md"
-commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
+source: "https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/fr/refusals.md"
+commit: "a5598ea435b279f3915223a557dd8c4692ac1f9b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/fr/refusals.md"><code>simomistralii/uol/docs/fr/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/fr/refusals.md"><code>simomistralii/uol/docs/fr/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a5598ea435b279f3915223a557dd8c4692ac1f9b"><code>a5598ea</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Les refus, expliqués en français
 
 UOL refuse plus qu'il n'accepte, et c'est le but : un portefeuille qui se trompe

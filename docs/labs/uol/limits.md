@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/limits.md"
-commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
+source: "https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/limits.md"
+commit: "a5598ea435b279f3915223a557dd8c4692ac1f9b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a5598ea435b279f3915223a557dd8c4692ac1f9b"><code>a5598ea</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -170,11 +170,13 @@ Read this before believing anything above.
   so that directory must stay private; the PSBT goes from signer to signer (no
   combiner merges copies). Script paths and threshold ECDSA for EVM are not
   built (`docs/deviations.md` sections 57 and 64).
-- **FROST (k of n) has a trusted dealer.** `uol frost deal` makes the key and
-  the shares on one machine; a distributed key generation is not built. The
-  secret arithmetic is Python, not constant time, and not measured by `uol-ct`.
-  The PSBT carries the rounds in UOL's own proprietary fields, as no BIP
-  defines FROST fields yet (`docs/deviations.md` section 65).
+- **FROST (k of n): a dealer, or a key generation with everyone online.**
+  `uol frost deal` makes the key on one machine; `uol frost dkg` makes it with
+  no dealer, but every participant must take part in all three steps and
+  compare the fingerprint, and a wrong share stops it rather than excluding its
+  sender. The secret arithmetic is Python, not constant time, and not measured
+  by `uol-ct`. The PSBT carries the rounds in UOL's own proprietary fields, as
+  no BIP defines FROST fields yet (`docs/deviations.md` sections 65 and 66).
 - **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
   `psbt(node, from, tx)` builds one online with no key;
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
@@ -215,8 +217,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 499 Python tests: the demo in three languages, the chain table, the
-- 499 Python tests: the demo in three languages, the chain table, the
+- 511 Python tests: the demo in three languages, the chain table, the
+- 511 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
