@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/refusals.md"
-commit: "4145bf343fde37a29646f413eb73b90baa78fce1"
+source: "https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/refusals.md"
+commit: "f50c188b8bed0eb46f9f25bf17c7d11072f35eab"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4145bf343fde37a29646f413eb73b90baa78fce1"><code>4145bf3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/f50c188b8bed0eb46f9f25bf17c7d11072f35eab"><code>f50c188</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-280 codes in 50 groups.
+290 codes in 52 groups.
 
 ## ABI
 
@@ -228,6 +228,17 @@ raises, both fail the build.
 | `UOL-KEY-015` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
 | `UOL-KEY-016` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
 
+## LC
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-LC-001` | fork {:?} is not one this light client knows | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-002` | a header after Capella carries its execution payload header | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-003` | the bootstrap's sync committee is not in its state | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-004` | the update was signed in a period the store has no committee for | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-005` | the update's next sync committee is not the one the store knows | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-006` | the sync committee's signature does not verify | `crates/uol-signer/src/beacon.rs` |
+
 ## LEX
 
 | code | message | raised in |
@@ -344,6 +355,15 @@ raises, both fail the build.
 | `UOL-PKG-011` | a package is signed with ML-DSA too, which needs uol-signer (cargo build) | `sidecar/uol_pkg.py` |
 | `UOL-PKG-012` | --strict-pqc: the package is signed with Ed25519 alone, and no ML-DSA signature | `sidecar/uol_pkg.py` |
 
+## PQ
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-PQ-001` | the vault's phrase is not a valid BIP-39 phrase (word, count or checksum) | `crates/uol-signer/src/pqbox.rs` |
+| `UOL-PQ-002` | the ML-KEM half of the vault key is not a valid key | `crates/uol-signer/src/pqbox.rs` |
+| `UOL-PQ-003` | the ephemeral key was out of range; try again | `crates/uol-signer/src/pqbox.rs` |
+| `UOL-PQ-004` | the box does not open with this phrase: it is for another vault, or it was changed | `crates/uol-signer/src/pqbox.rs` |
+
 ## PROOF
 
 | code | message | raised in |
@@ -457,10 +477,10 @@ raises, both fail the build.
 
 | code | message | raised in |
 | --- | --- | --- |
-| `UOL-SHARE-001` | the phrase to split is not a valid BIP-39 phrase (word, count or checksum) | `sidecar/uol_slip39.py` |
-| `UOL-SHARE-002` | a threshold of 1 with several shares would make each share the whole secret; | `sidecar/uol_slip39.py` |
+| `UOL-SHARE-001` | the phrase to split is not a valid BIP-39 phrase (word, count or checksum) | `crates/uol-signer/src/backup.rs` |
+| `UOL-SHARE-002` | a threshold of 1 with several shares would make each share the whole secret; keep the phrase itself, or ask for at least 2 | `crates/uol-signer/src/backup.rs` |
 | `UOL-SHARE-003` | Shamir shares are made and read by uol-signer, which is not built (cargo build) | `sidecar/uol_slip39.py` |
-| `UOL-SHARE-004` | group %r: a threshold of 1 with several members would give each member the | `sidecar/uol_slip39.py` |
+| `UOL-SHARE-004` | group {:?}: a threshold of 1 with several members would give each member the whole group; give it one member, or a threshold of 2 or more | `crates/uol-signer/src/backup.rs` |
 
 ## SIM
 
