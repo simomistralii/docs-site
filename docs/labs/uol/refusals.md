@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/c5f555970506f13f9251add616e558ceb3eb79c5/docs/refusals.md"
-commit: "c5f555970506f13f9251add616e558ceb3eb79c5"
+source: "https://github.com/simomistralii/uol/blob/3db17b2eea7b472bce5ee6b8151e102e1673cdcb/docs/refusals.md"
+commit: "3db17b2eea7b472bce5ee6b8151e102e1673cdcb"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/c5f555970506f13f9251add616e558ceb3eb79c5/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/c5f555970506f13f9251add616e558ceb3eb79c5"><code>c5f5559</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3db17b2eea7b472bce5ee6b8151e102e1673cdcb/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3db17b2eea7b472bce5ee6b8151e102e1673cdcb"><code>3db17b2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-232 codes in 40 groups.
+235 codes in 40 groups.
 
 ## ABI
 
@@ -206,6 +206,9 @@ raises, both fail the build.
 | `UOL-KEY-010` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
 | `UOL-KEY-011` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
 | `UOL-KEY-012` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
+| `UOL-KEY-013` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
+| `UOL-KEY-014` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
+| `UOL-KEY-015` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
 
 ## LEX
 
