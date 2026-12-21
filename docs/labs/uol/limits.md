@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/docs/limits.md"
-commit: "8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"
+source: "https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/limits.md"
+commit: "d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"><code>8dc4e55</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9a54bac2080ab66a69f8dea1bdb2daa2cf6e9cd"><code>d9a54ba</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -79,16 +79,18 @@ Read this before believing anything above.
   transfer, proven on `solana-test-validator` (accepted, confirmed, recipient
   balance checked). Mainnet is refused by chain id (EVM), by the node's own
   `chain` field (Bitcoin) and by genesis hash (Solana) inside the sidecar.
-- **Three chains have been run against a real node, and not in CI.**
-  `btc-regtest`, `eth-devnet` and `sol-devnet` have tests that start `bitcoind`,
+- **Three chains are run against a real node, on a schedule.**
+  `btc-regtest`, `eth-devnet` and `sol-local` have tests that start `bitcoind`,
   `anvil` and `solana-test-validator`, send a real transaction and assert the node
-  accepted and mined it. None of those three binaries is installed on the CI
-  runner, so those tests skip there and the proof was established by hand.
-  [`PROVENANCE.md`](PROVENANCE.md) has a column that says which row is which. The
-  end-to-end demo and every other chain run against `scripts/mocknode.py`; the RPC
-  methods are the ones real nodes serve, so pointing at a real node is a config
-  change, but for those chains it is unproven here and this page will not pretend
-  otherwise.
+  accepted and mined it. They skip in the build that runs on every push, which
+  installs none of the three, and run in
+  [`nodes.yml`](https://github.com/simomistralii/uol/blob/main/.github/workflows/nodes.yml): `bitcoind` and `anvil` every
+  night, the Solana validator every week, and on demand for a change that
+  touches a chain. [`PROVENANCE.md`](PROVENANCE.md) has a column that says which
+  row is which. The end-to-end demo and every other chain run against
+  `scripts/mocknode.py`; the RPC methods are the ones real nodes serve, so
+  pointing at a real node is a config change, but for those chains it is
+  unproven here and this page will not pretend otherwise.
 - **Addresses are checked, but a Solana typo cannot be.** Every address is
   decoded in full before it is signed or read (`UOL-ADDR-001` to `-006`,
   `docs/deviations.md` section 40): Bech32 and Bech32m checksums, the network's
@@ -242,12 +244,16 @@ Read this before believing anything above.
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
   Taproot script paths and an in-language broadcast of a PSBT signed on another
   machine are not built (`docs/deviations.md` sections 46 and 47).
-- **Air-gapped EVM signing reads and writes single-part QR texts.**
+- **Air-gapped signing reads and writes QR texts, animated ones included.**
   `sign_request`, `sign` with `{"request": ...}` and `attach_signature` speak
   ERC-4527 (`eth-sign-request`, `eth-signature`) for EIP-1559 transfers and
-  calls with no access list. Animated multi-part QR codes, messages, typed data,
-  legacy transactions and Solana's QR format are not read; no hardware wallet
-  has been tested against it (`docs/deviations.md` section 72).
+  calls with no access list, and Keystone's `sol-sign-request` for a SOL
+  transfer (section 79). A request also comes as the frames of an animated QR
+  code (`parts`, BCR-2020-005's fountain code, checked against the reference's
+  own vectors), and a list of frames is read in any order with some missing
+  (section 82). Messages, typed data and legacy transactions are not read; UOL
+  does not draw or scan the QR codes themselves, and no hardware wallet has been
+  tested against it (`docs/deviations.md` section 72).
 - **Secrets are handled by `uol-signer`, in Rust.** Derivation and signatures
   go to RustCrypto `k256` and `ed25519-dalek`; the Python crypto stays as a
   reference that tests compare against. The seed and the private keys stay
@@ -285,8 +291,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 648 Python tests: the demo in three languages, the chain table, the
-- 648 Python tests: the demo in three languages, the chain table, the
+- 665 Python tests: the demo in three languages, the chain table, the
+- 665 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
