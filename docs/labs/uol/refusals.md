@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/refusals.md"
-commit: "25549983565024c05f9e0f3d9364e237175b7fd6"
+source: "https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/refusals.md"
+commit: "4e148e40bca58c1e13ee21b0bddffb465aae9b01"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/25549983565024c05f9e0f3d9364e237175b7fd6"><code>2554998</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4e148e40bca58c1e13ee21b0bddffb465aae9b01"><code>4e148e4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-260 codes in 46 groups.
+264 codes in 47 groups.
 
 ## ABI
 
@@ -134,7 +134,7 @@ raises, both fail the build.
 | code | message | raised in |
 | --- | --- | --- |
 | `UOL-CODEGEN-000` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
-| `UOL-CODEGEN-001` | node {:?} needs a chain: this backend compiles programs with no node and no network | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-CODEGEN-001` | model {:?} is asked over the network: this backend compiles programs with no network | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-002` | {} needs the sidecar, a node or a key, so it has no JavaScript form | `crates/uol-core/src/codegen_js.rs` |
 | `UOL-CODEGEN-003` | spawn {:?} runs an agent, and this backend emits no sandbox | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-004` | a secure zone holds key material, which this backend never sees | `crates/uol-core/src/codegen_c.rs` |
@@ -253,6 +253,15 @@ raises, both fail the build.
 | `UOL-MODE-002` | unknown mode {:?}; a program is read, sign or audit | `crates/uol-core/src/sema.rs` |
 | `UOL-MODE-003` | {} is not available in a {} program: {} | `crates/uol-core/src/sema.rs` |
 
+## MODEL
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-MODEL-001` | model {:?} is at {:?}, which is not this machine | `crates/uol-core/src/sema.rs` |
+| `UOL-MODEL-002` | ask's first argument must be a declared model name | `crates/uol-core/src/sema.rs` |
+| `UOL-MODEL-003` | the prompt is %d bytes, at most %d | `sidecar/uol_model.py` |
+| `UOL-MODEL-004` | the answer is not a chat completion (choices[0].message.content) | `sidecar/uol_model.py` |
+
 ## MUSIG
 
 | code | message | raised in |
@@ -300,7 +309,7 @@ raises, both fail the build.
 | `UOL-PARSE-002` | expected keyword {}, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-003` | expected a name, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-004` | expected a string literal, found {} | `crates/uol-core/src/parser.rs` |
-| `UOL-PARSE-005` | expected rpc(...) after node {}, found {} | `crates/uol-core/src/parser.rs` |
+| `UOL-PARSE-005` | expected local(...) after model {}, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-006` | unexpected {} at start of statement | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-007` | call target must be a plain name, got {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-008` | map key must be a name or string, found {} | `crates/uol-core/src/parser.rs` |

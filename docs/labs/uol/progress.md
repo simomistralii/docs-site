@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/progress.md"
-commit: "25549983565024c05f9e0f3d9364e237175b7fd6"
+source: "https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/progress.md"
+commit: "4e148e40bca58c1e13ee21b0bddffb465aae9b01"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/25549983565024c05f9e0f3d9364e237175b7fd6/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/25549983565024c05f9e0f3d9364e237175b7fd6"><code>2554998</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4e148e40bca58c1e13ee21b0bddffb465aae9b01"><code>4e148e4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,7 +17,7 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation, a PSBT combiner for signing in parallel, `wait_tx`, a bounded wait for a transaction, private keys and seeds kept inside `uol-signer` behind a handle, key rotation with a proof signed by both keys, streams of new blocks and events over several nodes, air-gapped EVM signing in the QR format of ERC-4527, social recovery among groups of guardians, token discovery from the node's own logs, approvals listed, revocable and checked before signing, the phrase kept in uol, with the signer in the same process, so the Python sidecar sees only a seed handle, what a transaction will move read from a trace before it is signed, a security checkup of an address in one call, and air-gapped Solana signing in Keystone's QR format.
+Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation, a PSBT combiner for signing in parallel, `wait_tx`, a bounded wait for a transaction, private keys and seeds kept inside `uol-signer` behind a handle, key rotation with a proof signed by both keys, streams of new blocks and events over several nodes, air-gapped EVM signing in the QR format of ERC-4527, social recovery among groups of guardians, token discovery from the node's own logs, approvals listed, revocable and checked before signing, the phrase kept in uol, with the signer in the same process, so the Python sidecar sees only a seed handle, what a transaction will move read from a trace before it is signed, a security checkup of an address in one call, air-gapped Solana signing in Keystone's QR format, and a local language model declared like a node.
 
 ## The answer
 
@@ -45,7 +45,7 @@ hardening).
 | § | requirement | covered |
 | --- | --- | --- |
 | 1 | multilingual syntax | 80 % |
-| 2 | human and AI execution | 15 % |
+| 2 | human and AI execution | 30 % |
 | 3 | crypto types and operators | 50 % |
 | 4 | native multi-chain | 70 % |
 | 5 | direct-to-node | 90 % |
