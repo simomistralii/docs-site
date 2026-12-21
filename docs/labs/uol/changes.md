@@ -1,11 +1,11 @@
 ---
 title: "How changes to UOL are decided, and which ones need review"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/changes.md"
-commit: "94e9111fd42a1faa617b322a492306fcbb77c4f7"
+source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/changes.md"
+commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/changes.md"><code>simomistralii/uol/docs/changes.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/94e9111fd42a1faa617b322a492306fcbb77c4f7"><code>94e9111</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/changes.md"><code>simomistralii/uol/docs/changes.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
 # How changes to UOL are decided, and which ones need review
 
 This project does not keep its own process document. The process lives in
@@ -17,7 +17,7 @@ follows it:
 | who decides, and how | [GOVERNANCE.md](https://github.com/simomistralii/governance/blob/main/GOVERNANCE.md) |
 | when a change needs an RFC | [rfcs/README.md](https://github.com/simomistralii/governance/blob/main/rfcs/README.md) |
 | which changes need a security review | [SECURITY-REVIEW.md](https://github.com/simomistralii/governance/blob/main/SECURITY-REVIEW.md) |
-| how to report a vulnerability | [`SECURITY.md`](https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/SECURITY.md) and the shared policy in [.github](https://github.com/simomistralii/.github/blob/main/SECURITY.md) |
+| how to report a vulnerability | [`SECURITY.md`](https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/SECURITY.md) and the shared policy in [.github](https://github.com/simomistralii/.github/blob/main/SECURITY.md) |
 | which labs these rules cover | [LABS.md](https://github.com/simomistralii/governance/blob/main/LABS.md) |
 
 For UOL specifically, a change to the language's surface (a keyword, a builtin,

@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/status.md"
-commit: "94e9111fd42a1faa617b322a492306fcbb77c4f7"
+source: "https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/status.md"
+commit: "38acac8a0adfe25091235073a7c12f53a0fad146"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/94e9111fd42a1faa617b322a492306fcbb77c4f7"><code>94e9111</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/38acac8a0adfe25091235073a7c12f53a0fad146"><code>38acac8</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -37,12 +37,12 @@ compiler enforces the mode rather than trusting the program.
 | work on it | `uol fmt`, `uol dbg` (a trace), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover), `uol agents` (read back an agent record) |
 
 Every one of those is tested on every push. The suite is 104 Rust tests, 8 ABI
-tests and 474 Python tests; `python tools/counts.py --check` compares that
+tests and 499 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 217 of them, each with a code
+Refusals are the design, not the gaps. There are 224 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -102,7 +102,7 @@ were skipping.
 
 ## How much of the specification that is
 
-About 50 %, measured requirement by requirement in
+About 51 %, measured requirement by requirement in
 [`progress.md`](progress.md), which also lists what the specification itself
 needs corrected.
 
@@ -110,10 +110,11 @@ needs corrected.
 
 Mainnet. A registry for `uol pkg`. A debugger with breakpoints. Scheduling,
 persistence or concurrency for agents. Code generation for Kotlin, Swift, Rust or
-OCI. FROST, Shamir and ZK circuits are recognised as type names and refused,
-not implemented (MuSig2 is built, in one process). Post-quantum signatures sign
-packages only (ML-DSA-65 beside Ed25519); no chain UOL talks to accepts one for
-a transaction.
+OCI. ZK circuits are recognised as a type name and refused, not implemented
+(MuSig2, FROST and Shamir backups are built; FROST's key comes from a trusted
+dealer, with no distributed key generation yet). Post-quantum signatures sign
+packages, audit logs and SBOMs only (ML-DSA-65 beside Ed25519); no chain UOL
+talks to accepts one for a transaction.
 
 ## How to check any of this yourself
 
@@ -131,5 +132,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/38acac8a0adfe25091235073a7c12f53a0fad146/ROADMAP.md)
 (what is next, and why).
