@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/60d5255723ebd093c3d09ab73098dace6399e697/docs/SPEC.md"
-commit: "60d5255723ebd093c3d09ab73098dace6399e697"
+source: "https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/SPEC.md"
+commit: "3d087cc9aa722263be950cea1039f44a8ad616eb"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/60d5255723ebd093c3d09ab73098dace6399e697/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/60d5255723ebd093c3d09ab73098dace6399e697"><code>60d5255</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3d087cc9aa722263be950cea1039f44a8ad616eb"><code>3d087cc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
