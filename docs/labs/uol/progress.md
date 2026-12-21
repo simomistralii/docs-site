@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b/docs/progress.md"
-commit: "e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b"
+source: "https://github.com/simomistralii/uol/blob/33b3644704ede47e4332f7951426274718524416/docs/progress.md"
+commit: "33b3644704ede47e4332f7951426274718524416"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b"><code>e39e234</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/33b3644704ede47e4332f7951426274718524416/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/33b3644704ede47e4332f7951426274718524416"><code>33b3644</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -17,11 +17,11 @@ tested in this repository. A type name the compiler recognises and refuses with
 `phase0-spec.md` counts zero. Where a requirement is partly built, the figure is
 the share of its listed items that exist. Figures are rounded to 5 %.
 
-Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation, a PSBT combiner for signing in parallel, `wait_tx`, a bounded wait for a transaction, private keys and seeds kept inside `uol-signer` behind a handle, key rotation with a proof signed by both keys, streams of new blocks and events over several nodes, air-gapped EVM signing in the QR format of ERC-4527, social recovery among groups of guardians, and token discovery from the node's own logs.
+Measured on 21 December 2026, at v0.2.0 plus address validation, simulation and fee bounds before sending, `watch` by address, `quorum` in the language, `--locale` explanations, every secret operation in Rust (`uol-signer`), PSBT for the air-gapped workflow, Taproot (BIP-86), `tip`/`reorg`/`health`, look-alike address detection, contract code inspection, the finality of specification v1.1, SPV for Bitcoin, EIP-1186 proofs, refusals explained code by code in French and Arabic, parser fuzzing, MuSig2 (BIP-327), post-quantum package signatures (ML-DSA-65), Shamir backup of a phrase (SLIP-39), post-quantum attestations on the audit log and the SBOM, contract calls and events decoded with a local ABI, from a signature or an ABI file, `try ... catch`, a dudect-style constant-time test, MuSig2 across machines (BIP-373), and FROST k-of-n signing (RFC 9591) on a Taproot key path, with a dealer or a distributed key generation, a PSBT combiner for signing in parallel, `wait_tx`, a bounded wait for a transaction, private keys and seeds kept inside `uol-signer` behind a handle, key rotation with a proof signed by both keys, streams of new blocks and events over several nodes, air-gapped EVM signing in the QR format of ERC-4527, social recovery among groups of guardians, token discovery from the node's own logs, and approvals listed, revocable and checked before signing.
 
 ## The answer
 
-About **54 %**: 54 % as the plain average of the 27 requirements, 54 % over
+About **55 %**: 55 % as the plain average of the 27 requirements, 54 % over
 the seven phases weighted by how much work each phase is. The core is strong
 (the language, the modes, the refusals, signed writes on three families of test
 networks); what is missing is the heavy part (native mobile and embedded targets,
@@ -65,7 +65,7 @@ hardening).
 | 19 | air-gapped workflow | 65 % |
 | 20 | audit log | 95 % |
 | 21 | supply chain | 55 % |
-| 22 | scam detection | 60 % |
+| 22 | scam detection | 70 % |
 | 23 | bindings | 45 % |
 | 24 | async, streaming, errors | 60 % |
 | 25 | execution modes | 100 % |

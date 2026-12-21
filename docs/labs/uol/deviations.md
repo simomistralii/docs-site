@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b/docs/deviations.md"
-commit: "e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b"
+source: "https://github.com/simomistralii/uol/blob/33b3644704ede47e4332f7951426274718524416/docs/deviations.md"
+commit: "33b3644704ede47e4332f7951426274718524416"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/e39e234ef8f2e7181a1e8b9edbaea3cb3c677f9b"><code>e39e234</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/33b3644704ede47e4332f7951426274718524416/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/33b3644704ede47e4332f7951426274718524416"><code>33b3644</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -2621,3 +2621,59 @@ reads earlier windows. A contract that emits no standard `Transfer` event, or
 lies in its events, is not seen as it is; the balance comes from `balanceOf`,
 not from adding up the logs. No price or value is given, since that would need
 an outside source.
+
+## 75. Approvals: who may move the tokens, and a check before granting it
+
+**What the specification asks.** Scam detection native to the language,
+without an external API (requirement 22). Section 74 lists the tokens an
+address holds; most token thefts do not take them directly, but through an
+approval the owner signed, which lets the thief move them later with no new
+signature.
+
+**What this build does.** `approvals(node, address[, options])`
+(`autorisations`, `أذونات`) reads the node's own `eth_getLogs` for every ERC-20
+and ERC-721 `Approval` and every `ApprovalForAll` the address emitted over a
+window of blocks (the same window as `tokens`: the last 10,000 by default, at
+most 10,000 per call). The latest log for each contract, spender and token ID
+is then checked against the contract's current state (`allowance`,
+`getApproved` with `ownerOf`, `isApprovedForAll`), so an approval since spent,
+lowered to zero, or left behind by a token that changed hands is not listed.
+Each row gives the contract, the spender, the amount (ERC-20), the token ID
+(ERC-721), whether it is unlimited (2^255 or more, or a whole collection),
+whether the spender is a contract, a plain account, or an account that
+delegated its code (EIP-7702), the token's symbol as its contract states it,
+and `revoke`: the transaction that takes the approval back (`approve` to zero,
+`approve` of the zero address for one ERC-721 token, `setApprovalForAll` to
+false), ready to sign. On Solana a token account's delegate is the same thing,
+read from `getTokenAccountsByOwner`.
+
+The other half is on the way out. Before an EVM transaction is signed, its
+calldata is read: `approve` or `increaseAllowance` for 2^255 or more, or a
+Permit2 `approve` for 2^159 or more, is refused unless the transaction says
+`"unlimited_approval": true` (`UOL-APPROVE-001`); `setApprovalForAll(…, true)`
+unless it says `"approve_all": true` (`UOL-APPROVE-002`); and any approval to an
+address with no code, or with delegated code, unless it says
+`"spender_is_account": true` (`UOL-APPROVE-003`), since an approval to a plain
+address is the usual shape of a phishing signature. A revocation is never
+refused, and the signed transaction says what it grants under `approval`. The
+check runs for local signing and for air-gapped requests alike. Bitcoin-family
+chains have no approvals (`UOL-APPROVE-006`); a window outside the rules is
+refused (`UOL-APPROVE-004`), as is an answer UOL cannot read (`-005`).
+
+The proofs: every kind of approval found from scripted logs, the spent and
+moved ones left out, the three kinds of spender, each revocation encoding
+exactly and passing the check; every refusal and every permission that lifts
+it, one never standing for another; a Solana delegate; the three spellings
+giving one AST; `examples/approvals.uol` on the mock node; on anvil, a token
+contract that stores allowances, the refusals, two approvals signed with their
+permissions and mined, both listed with the right amount and kind of spender,
+then one revoked with the transaction its row carries and no longer listed.
+
+**What it is not.** Approvals emitted before the window are not seen unless an
+earlier window is read. An approval granted by an off-chain signature
+(EIP-2612 `permit`, Permit2 signatures) is not seen by the check, because UOL
+does not sign typed data; once it is used on chain it is in the logs. ERC-20
+and ERC-721 share the `approve` selector, so the check cannot tell an ERC-721
+token ID of 2^255 or more from an unlimited amount, and asks for the
+permission. A contract that does not emit the standard events, or lies in
+them, is not listed as it is.
