@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/refusals.md"
-commit: "26cb92ce56a808ae154c291ff48576d68bd788c1"
+source: "https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/refusals.md"
+commit: "94e9111fd42a1faa617b322a492306fcbb77c4f7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/26cb92ce56a808ae154c291ff48576d68bd788c1"><code>26cb92c</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/94e9111fd42a1faa617b322a492306fcbb77c4f7"><code>94e9111</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-213 codes in 38 groups.
+217 codes in 38 groups.
 
 ## ABI
 
@@ -221,8 +221,12 @@ raises, both fail the build.
 | code | message | raised in |
 | --- | --- | --- |
 | `UOL-MUSIG-001` | _(message assembled at run time)_ | `sidecar/uol_musig.py` |
-| `UOL-MUSIG-002` | _(message assembled at run time)_ | `sidecar/uol_musig.py` |
+| `UOL-MUSIG-002` | the aggregate signature of input %d does not verify | `sidecar/uol_musig_psbt.py` |
 | `UOL-MUSIG-003` | several keys sign a transaction map ({\ | `crates/uol-core/src/interp.rs` |
+| `UOL-MUSIG-004` | a MuSig2 field names a script leaf; UOL signs the key path only | `sidecar/uol_musig_psbt.py` |
+| `UOL-MUSIG-005` | input %d already holds this signer's nonce; a second one would leave two | `sidecar/uol_musig_psbt.py` |
+| `UOL-MUSIG-006` | this machine holds no secret nonce for the public nonce in the PSBT: it was | `sidecar/uol_musig_psbt.py` |
+| `UOL-MUSIG-007` | the transaction changed between the two rounds; its nonce is erased unused. | `sidecar/uol_musig_psbt.py` |
 
 ## NAME
 
@@ -308,7 +312,7 @@ raises, both fail the build.
 | `UOL-PSBT-004` | input %d says nothing about the output it spends, so its amount is unknown | `sidecar/uol_psbt.py` |
 | `UOL-PSBT-005` | no input of this PSBT spends %s, so there is nothing for this key to sign | `sidecar/uol_psbt.py` |
 | `UOL-PSBT-006` | the sending address must be P2WPKH or Taproot (P2TR) for now | `sidecar/uol_psbt.py` |
-| `UOL-PSBT-007` | input %d asks for sighash type %d; UOL signs %s only | `sidecar/uol_psbt.py` |
+| `UOL-PSBT-007` | input %d asks for sighash type %d; MuSig2 inputs sign SIGHASH_DEFAULT | `sidecar/uol_musig_psbt.py` |
 | `UOL-PSBT-008` | the psbt field given to sign must be the PSBT's base64 text | `crates/uol-core/src/interp.rs` |
 | `UOL-PSBT-009` | %s %d claims %d sats, more than all the bitcoin there will ever be | `sidecar/uol_psbt.py` |
 

@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/deviations.md"
-commit: "26cb92ce56a808ae154c291ff48576d68bd788c1"
+source: "https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/deviations.md"
+commit: "94e9111fd42a1faa617b322a492306fcbb77c4f7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/26cb92ce56a808ae154c291ff48576d68bd788c1"><code>26cb92c</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/94e9111fd42a1faa617b322a492306fcbb77c4f7"><code>94e9111</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -1788,10 +1788,8 @@ runs in every mode. `sign([phrase_a, phrase_b], chain, tx)` builds a spend of
 that address and runs both rounds with the keys present; bitcoind accepts and
 mines it. A list of keys signs transaction maps only (`UOL-MUSIG-003`).
 
-**What it is not.** The rounds across separate machines are not in the language
-yet: the module exposes them, but carrying a public nonce from one machine to
-another needs the BIP-373 PSBT fields, and a signer that stops between rounds
-needs its secret nonce kept safely, which is not built. Deterministic signing
+**What it is not.** The rounds across separate machines came later, in a PSBT
+(section 64). Deterministic signing
 (optional in BIP-327), FROST (RFC 9591) and anything for EVM chains (a contract
 multisig or threshold ECDSA) are not built either.
 
@@ -2042,6 +2040,17 @@ rejects a key- and message-dependent number of candidates. FIPS 204 accepts
 that, since a rejected candidate reveals nothing about the key, so ML-DSA is
 reported, not failed.
 
+On a GitHub runner, at 200,000 measurements, ECDSA's largest |t| was 6.0, a
+"possible leak" below the threshold, found in the cropped times while the raw
+times gave 0.7; the other targets stayed under 2.7. A longer run is what
+dudect prescribes for that band, so ECDSA was measured again here with
+1,000,000 measurements and two other seeds: |t| 4.8 and 5.0, the raw times 1.0
+and 0.2. A leak in the code makes t grow with the square root of the number of
+measurements, about 2.2 times from 200,000 to 1,000,000; this one did not grow.
+That points to the noise of taking the largest of eleven cropped tests rather
+than to a leak, but it is not proof, and it stays written here until a longer
+run, or a tracing tool, settles it.
+
 **What it is not.** A statistical test on one machine: a pass says no leak was
 seen at this many measurements, not that none exists. It times whole
 operations, so a leak smaller than the run's noise at this count goes unseen,
@@ -2050,3 +2059,55 @@ ctgrind-style tools do; that is still missing. SLIP-39's GF(256) arithmetic is
 known not to be constant time (section 59) and is not a target, and the private
 key still passes through the Python process before it reaches `uol-signer`
 (section 45).
+
+## 64. MuSig2 across machines: the two rounds in a PSBT (BIP-373)
+
+**What the specification asks.** Threshold and multisig signing (requirement
+11), where the signers do not share a machine.
+
+**What this build does.** A MuSig2 spend goes from machine to machine in one
+PSBT, with the fields BIP-373 defines:
+
+1. Online, with no key: `psbt(node, shared, {"to": ..., "amount": ...,
+   "musig": [keys]})` builds the PSBT and records the participants
+   (`PSBT_IN_MUSIG2_PARTICIPANT_PUBKEYS`) and the Taproot internal key. The
+   sending address must be the MuSig2 address of those keys (`UOL-MUSIG-004`).
+2. Round 1, on each signer's machine: `sign(key, chain, {"psbt": p, "musig":
+   "nonce"})` adds that signer's public nonce (`PSBT_IN_MUSIG2_PUB_NONCE`),
+   made for the exact sighash of each input. One nonce per signer per PSBT
+   (`UOL-MUSIG-005`).
+3. Round 2, once every nonce is in: `sign(key, chain, {"psbt": p, "musig":
+   "sign"})` adds that signer's partial signature
+   (`PSBT_IN_MUSIG2_PARTIAL_SIG`). The signer who adds the last one verifies
+   every partial signature, aggregates them, checks the Schnorr signature against
+   the output key and the fee against its bounds, and finalises the PSBT into a
+   raw transaction.
+
+Both rounds ask no node, so they run under `--airgap`, and both show the
+outputs and the fee, and check them, before anything is added.
+
+**The secret nonce.** Two partial signatures made with one secret nonce give the
+private key away, so the nonce is what this design protects. Between the rounds
+it is kept on the signer's machine, in `$UOL_STATE_DIR/musig` (default
+`~/.local/state/uol/musig`), in a file only its owner can read, sealed under a
+key derived from the signer's private key and the public nonce, so the file
+alone gives nothing away. It is bound to the message it was made for. In round
+2 the file is overwritten and deleted before the partial signature is computed,
+so a crash halfway through leaves nothing to sign with twice: such a signer
+starts again from round 1 (`UOL-MUSIG-006`). A PSBT whose transaction changed
+between the rounds is refused, and its nonce erased unused (`UOL-MUSIG-007`).
+
+The proofs: two and three signers in every order; a sealed, 0600 nonce file
+that is gone once used; refusals for a missing nonce, a second nonce, a nonce
+used twice, a transaction changed between the rounds, a forged partial
+signature (named by signer) and participants that are not the sending address;
+two `uol run --airgap` programs with separate state directories, as two
+machines; and on regtest, a PSBT built by `psbt.create`, read by bitcoind, both
+rounds on two state directories, and the transaction accepted and mined.
+
+**What it is not.** The PSBT goes from signer to signer: there is no combiner
+that merges copies signed in parallel. The secret nonce sits on disk between
+the rounds, sealed and private but not in a hardware module, so the state
+directory is a secret like a key file. Script-path spends (the tapleaf hash
+form of the fields), FROST for k-of-n and threshold ECDSA for EVM chains are not
+built.
