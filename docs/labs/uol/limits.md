@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/limits.md"
-commit: "9aa485670a030c6eec45f55da2f2820229748c61"
+source: "https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/limits.md"
+commit: "26cb92ce56a808ae154c291ff48576d68bd788c1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9aa485670a030c6eec45f55da2f2820229748c61"><code>9aa4856</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/26cb92ce56a808ae154c291ff48576d68bd788c1"><code>26cb92c</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -176,8 +176,11 @@ Read this before believing anything above.
 - **Secrets are handled by `uol-signer`, in Rust.** Derivation and signatures
   go to RustCrypto `k256` and `ed25519-dalek`; the Python crypto stays as a
   reference that tests compare against. The private key still passes through
-  the Python process, and no constant-time measurement has been run yet
-  (`docs/deviations.md` section 45). Without `uol-signer` built, the Python
+  the Python process (`docs/deviations.md` section 45). Constant time is
+  measured, not proven: `uol-ct`, a dudect-style test, sees no timing leak in
+  ECDSA, BIP-340, Ed25519 or BIP-32 derivation at 100,000 measurements on one
+  machine, and sees the leak of an early-exit compare, its control; ML-DSA
+  signing is not constant time by design (`docs/deviations.md` section 63). Without `uol-signer` built, the Python
   reference signs and says so. Do not sign real funds with this build.
 - **The labs are wired through the index, not vendored.** `requirements.lock`
   pins `hd-wallet-lab`, `chainlab`, `watchlab`, `np-hard-lab`, `ecdlp-lab` and

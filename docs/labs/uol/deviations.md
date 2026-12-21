@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/deviations.md"
-commit: "9aa485670a030c6eec45f55da2f2820229748c61"
+source: "https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/deviations.md"
+commit: "26cb92ce56a808ae154c291ff48576d68bd788c1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9aa485670a030c6eec45f55da2f2820229748c61"><code>9aa4856</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/26cb92ce56a808ae154c291ff48576d68bd788c1"><code>26cb92c</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -2010,3 +2010,43 @@ WebAssembly and C refuse a program with `try` (`UOL-CODEGEN-033`), and
 `certify` refuses it as outside the certified fragment. There is no `finally`,
 no typed catch by group, and no way to raise a refusal of one's own; a program
 compares `err["code"]` instead.
+
+## 63. Constant time, measured: a dudect-style test of every secret operation
+
+**What the specification asks.** Constant time for everything that touches a
+secret (requirement 13), checked with dudect and ctgrind (phase 3). Version 1.1
+places it inside the native primitives.
+
+**What this build does.** `uol-ct` (`crates/uol-signer/src/ct.rs`) is the test
+of Reparaz, Balasch and Verbauwhede ("Dude, is my code constant time?", 2017).
+Each measurement runs one operation on an input of one of two classes, picked at
+random: a fixed secret, or a fresh random one. Inputs are built before any
+timing, the classes are interleaved so the machine's noise falls on both, and
+Welch's t statistic is computed on the raw times and on the times cropped at ten
+percentiles, where a leak hidden by a long tail shows; the largest |t| counts.
+Above 10 is a leak, above 4.5 calls for a longer run.
+
+The targets are what `uol-signer` does with a secret: ECDSA over secp256k1
+(`k256`), BIP-340 Schnorr, Ed25519 (`ed25519-dalek`), BIP-32 derivation and
+ML-DSA-65 signing. Two controls keep the test honest: a compare that stops at
+the first differing byte must be seen as a leak, or the run measured nothing,
+and the same compare done in constant time must not. A unit test checks the
+first on every push; `uol-ct --check` fails on a leak in a target meant to be
+constant time and on a missed control, and runs weekly and on demand
+(`.github/workflows/ct.yml`), since timing on every push would be noise.
+
+The result at 100,000 measurements, on the machine this was built on: |t| at
+most 2.4 for ECDSA, Schnorr, Ed25519 and BIP-32 and 2.3 for the constant-time
+control; 1908 for the leaky control; and 390 for ML-DSA, whose signing loop
+rejects a key- and message-dependent number of candidates. FIPS 204 accepts
+that, since a rejected candidate reveals nothing about the key, so ML-DSA is
+reported, not failed.
+
+**What it is not.** A statistical test on one machine: a pass says no leak was
+seen at this many measurements, not that none exists. It times whole
+operations, so a leak smaller than the run's noise at this count goes unseen,
+and it does not trace secret-dependent branches or memory addresses, which
+ctgrind-style tools do; that is still missing. SLIP-39's GF(256) arithmetic is
+known not to be constant time (section 59) and is not a target, and the private
+key still passes through the Python process before it reaches `uol-signer`
+(section 45).
