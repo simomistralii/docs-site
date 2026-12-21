@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/refusals.md"
-commit: "273144769dac615eeac48200372425ad5dea89bf"
+source: "https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/docs/refusals.md"
+commit: "bafa3ad8a6be05b17b78382708c78f457e49a773"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/273144769dac615eeac48200372425ad5dea89bf/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/273144769dac615eeac48200372425ad5dea89bf"><code>2731447</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/bafa3ad8a6be05b17b78382708c78f457e49a773/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/bafa3ad8a6be05b17b78382708c78f457e49a773"><code>bafa3ad</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -500,7 +500,7 @@ raises, both fail the build.
 | `UOL-UR-001` | attach_signature takes the request's text (ur:eth-sign-request/...) or the map sign_request returned | `crates/uol-core/src/interp.rs` |
 | `UOL-UR-002` | this UR is one part of several (an animated QR code); UOL reads single-part | `sidecar/uol_ur.py` |
 | `UOL-UR-003` | a CBOR float or simple value UR types do not use | `sidecar/uol_ur.py` |
-| `UOL-UR-004` | the transaction is for mainnet (chain id %d): UOL is testnet and regtest only | `sidecar/uol_airgap.py` |
+| `UOL-UR-004` | UOL signs a single SOL transfer offline, with one signer, and this message is | `sidecar/uol_airgap_sol.py` |
 | `UOL-UR-005` | the request names no address, so the signature cannot be checked against one | `sidecar/uol_airgap.py` |
 
 ## WAIT
