@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/deviations.md"
-commit: "4145bf343fde37a29646f413eb73b90baa78fce1"
+source: "https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/deviations.md"
+commit: "f50c188b8bed0eb46f9f25bf17c7d11072f35eab"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4145bf343fde37a29646f413eb73b90baa78fce1"><code>4145bf3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/f50c188b8bed0eb46f9f25bf17c7d11072f35eab"><code>f50c188</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3130,7 +3130,7 @@ signature with it, so a copy of the sealed file or object does not sign twice
 either. The `keyed_mac` operation is gone: no request can open a sealed nonce
 outside `uol-signer`.
 
-The proofs: in Rust, a sealed nonce opens by hand to the nonce BIP-327's
+The proofs (the seal is ChaCha20-Poly1305 since section 90): in Rust, a sealed nonce opens by hand to the nonce BIP-327's
 NonceGen makes, is refused without its public nonce, with another one, or
 changed by one bit, and signs once; in Python, every NonceGen vector through
 `uol-signer` (opened in the test with the key the vector gives), a sealed nonce
@@ -3278,3 +3278,133 @@ from outside (snarkjs, rapidsnark). Only Groth16 on BN254; PLONK, FFLONK,
 STARKs and BLS12-381 are not built. The pairing is pure Python, about a second
 per check, and not constant time, which does not matter for public data.
 The compiled targets do not have `zk_verify`.
+
+## 90. Sealed nonces, authenticated: ChaCha20-Poly1305
+
+**What the specification asks.** Secrets handled only by audited code, with
+standard constructions (requirement 13), and MuSig2 and FROST between machines
+(requirement 11).
+
+**What this build does.** Sections 86 and 87 keep a MuSig2 secret nonce and
+FROST's two nonces sealed inside `uol-signer`, but the seal was UOL's own: the
+bytes XORed with an HMAC-SHA256 stream, whose integrity came only from checking,
+once opened, that the nonce gave back its public nonce. Now the owner having
+said yes to the crate (21 December 2026), `uol-signer` seals with RustCrypto's
+`chacha20poly1305` (RFC 8439), an authenticated cipher:
+
+- the key is HMAC-SHA256 of the private key (or the signing share) over the
+  label (`uol/musig/secnonce`, `uol/frost/nonces`) and `/aead`;
+- the 12-byte nonce is fresh from the operating system, and the label with the
+  public nonce (or the two commitments) is the associated data;
+- a sealed MuSig2 nonce is 125 bytes, FROST's 92: the nonce, the plaintext and a
+  16-byte tag. One changed byte, another key or another public nonce fails to open,
+  before any arithmetic, and the check of section 86 still follows.
+
+A nonce sealed by an earlier build (97 or 64 bytes, in a state directory between
+the rounds) still opens, once, through the old stream. Any other length is
+refused.
+
+The proofs: in Rust, a sealed MuSig2 nonce that opens by hand to BIP-327's
+NonceGen output and is 125 bytes, refused without its public nonce, with another
+one or one bit changed, and signing once; a nonce sealed the earlier way that
+still signs once, and a truncated one refused; in Python, the NonceGen vectors'
+public nonces through `uol-signer`, FROST's commitments equal to the
+reference's, and every MuSig2 and FROST flow (in one process, across machines,
+in parallel) unchanged, with the real-node spends of sections 64 to 67.
+
+**What it is not.** The Python reference, used when `uol-signer` is not built,
+still seals with the stream of earlier builds, since the standard library has no
+AEAD. The memory of used nonces still lasts as long as the signer process.
+
+## 91. Post-quantum backups: a box sealed to a hybrid ML-KEM-768 vault key
+
+**What the specification asks.** Post-quantum cryptography where it protects
+something today (requirement 10), and backups of a phrase that outlive the
+machine that made them (requirement 14).
+
+**What this build does.** A backup kept for years is the one thing an attacker
+can store now and open later, once a quantum computer breaks elliptic curves.
+Now the owner having said yes to the crate (21 December 2026), `uol-signer`
+seals text to a vault with RustCrypto's `ml-kem` (FIPS 203), in three builtins:
+
+- `pq_key(phrase[, passphrase])` derives the vault from a BIP-39 phrase: an
+  ML-KEM-768 key from HMAC-SHA512 of the seed over `uol/pqbox/ml-kem-768`, and a
+  secp256k1 key from HMAC-SHA256 of the seed over `uol/pqbox/secp256k1` and a
+  counter. It gives the public key (`uol-pqkey1:` then hex, 1217 bytes) and an
+  8-byte fingerprint. The key can be shared; only the phrase opens a box.
+- `pq_seal(key, text)` encapsulates to the ML-KEM half, makes an ephemeral
+  secp256k1 key for the other half, and derives the box key as HMAC-SHA256 of
+  both shared secrets over the key's hash, the ML-KEM ciphertext and the
+  ephemeral key, as the IETF's X-Wing and the TLS hybrids combine theirs. The
+  text (1 to 4096 bytes) is sealed with ChaCha20-Poly1305 under a fresh nonce.
+  It needs no secret and runs in any mode that may hold key material.
+- `pq_open(phrase, box[, passphrase])` gives the text and the fingerprint back.
+  Another vault, one changed byte or a truncated box is refused with
+  `UOL-PQ-004`, before any text is returned.
+
+The box holds while either half holds: a quantum computer that breaks
+secp256k1 still faces ML-KEM, and a flaw found in ML-KEM still faces
+secp256k1. The phrase and the text never reach the Python sidecar: the three
+calls are answered in-process by `uol-signer`, as the Shamir calls are. A read
+or audit program may not call them (`UOL-MODE-003`), a sign program only inside
+`secure { }` (`UOL-SEC-003`), and what `pq_open` returns must be `@secret`.
+
+The proofs: in Rust, NIST's ACVP vectors for ML-KEM-768 (key generation from
+seeds, encapsulation, decapsulation including modified ciphertexts, and the
+encapsulation-key check), a box that opens with its vault and is refused with
+another phrase, another passphrase, a changed byte or a cut one; end to end,
+`examples/pqbackup.uol` sealing and opening a sentence, and the mode, secure-block
+and wrong-vault refusals.
+
+**What it is not.** No chain accepts ML-KEM, so this protects backups, not
+transactions. A vault has no rotation: a new phrase means sealing every box
+again, and nothing lists which boxes exist. `ml-kem` 0.3 is checked against
+NIST's vectors, not audited, and is not measured by `uol-ct` yet.
+
+## 92. Ethereum's consensus light client: the sync committee's signature, checked
+
+**What the specification asks.** Light clients that check what a node reports
+instead of trusting it (requirement 16), on every chain UOL reads.
+
+**What this build does.** Bitcoin's headers are checked from a checkpoint
+(section 88), but an EVM block hash was still taken from the node, so an
+`account_proof` proved state against a root the node chose. Ethereum's answer is
+the consensus light client: 512 validators, the sync committee, sign each beacon
+block header, and the committee for the next 27 hours is proven in the state
+they sign. Now the owner having said yes to a BLS12-381 crate (21 December
+2026), `uol-signer` follows the light client sync protocol of the consensus
+specification, function by function (`initialize_light_client_store`,
+`validate_light_client_update`, `process_light_client_update`, the forced update
+after a period without finality, and `is_better_update`):
+
+- BLS signatures use zkcrypto's `bls12_381` 0.9 and Ethereum's ciphersuite
+  (`BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_`): every key is decompressed,
+  on the curve, in the subgroup and not the identity, and the aggregate is
+  checked with one pairing product;
+- headers, sync committees and execution payload headers are hashed as SSZ
+  `hash_tree_root`, in the layout of each header's fork (Capella's execution
+  payload, Deneb's blob fields), and Merkle branches are checked at Altair's or
+  Electra's generalized indices, padded branches included;
+- the signing domain is the fork version at the slot before the signature, with
+  the chain's genesis validators root. Mainnet's schedule is built in; any other
+  is a configuration of known forks. A fork after Fulu is refused.
+
+Objects are read in the beacon node REST API's JSON (`/eth/v1/beacon/light_client/...`).
+
+The proofs: the 73 BLS cases of `ethereum/bls12-381-tests` that apply
+(`FastAggregateVerify`, `Verify`, hash to G2, G1 and G2 deserialization); the 39
+light client sync cases of the consensus specification's tests (v1.6.0, minimal
+preset), from Altair to Fulu, with forks during a run and stores upgraded with
+older data, 129 updates in all, each step checked for the finalized and the
+optimistic header, their roots and their execution roots; and refusals of
+another trusted root, a committee not in the state, a changed state root, a
+changed header, one signer fewer, no signer, a signature from the future and an
+execution payload that is not the block's. `tools/lc_vectors.py` turns the
+specification's SSZ files into the JSON the tests read.
+
+**What it is not.** No program can call it yet: a beacon node in the language,
+and `account_proof` checked against the execution state root of a verified
+header, come next. It has not run against a mainnet beacon node (the minimal
+preset has 32 committee members, mainnet 512). The pairing is not constant
+time, which a verifier, holding no secret, does not need. `bls12_381` is
+checked against Ethereum's vectors, not audited.

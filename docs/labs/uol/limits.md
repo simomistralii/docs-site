@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/limits.md"
-commit: "4145bf343fde37a29646f413eb73b90baa78fce1"
+source: "https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/limits.md"
+commit: "f50c188b8bed0eb46f9f25bf17c7d11072f35eab"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4145bf343fde37a29646f413eb73b90baa78fce1/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4145bf343fde37a29646f413eb73b90baa78fce1"><code>4145bf3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/f50c188b8bed0eb46f9f25bf17c7d11072f35eab"><code>f50c188</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -122,8 +122,16 @@ Read this before believing anything above.
   most work wins (section 88); a block's contents and signet's block signature
   are not checked, and at most 10,000 headers are read. `account_proof(node,
   address)` checks an EIP-1186 proof against a header whose hash is recomputed;
-  the EVM block hash is not checked by a consensus light client
+  the EVM block hash is not checked by a consensus light client yet
   (`docs/deviations.md` sections 52 and 53).
+- **Ethereum's consensus light client is verified, not yet in the language.**
+  `uol-signer` follows the sync protocol (Altair to Fulu): a bootstrap must be the
+  block root a program trusts, and an update is taken only with the sync
+  committee's BLS signature and the Merkle branches into the signed state. It
+  passes the consensus specification's light client sync cases, on the minimal
+  preset; it has not run against a mainnet beacon node, no program can call it
+  yet, and a fork after Fulu is refused until its changes are read
+  (`docs/deviations.md` section 92).
 - **Reorgs are measured within twelve blocks.** `tip(node)` keeps the last
   twelve hashes; `reorg(node, earlier)` gives the depth inside that window and
   says when the fork is deeper. Solana is refused by `reorg`, and `health(node)`
@@ -226,14 +234,21 @@ Read this before believing anything above.
   refuses one without a trusted ML-DSA key. No chain UOL talks to accepts a
   post-quantum signature on a transaction, so transactions keep their curves.
   An attestation covers the file as it was when signed: a log that grows after
-  it must be signed again. No key encapsulation (ML-KEM) is used yet. The ML-DSA
-  code is RustCrypto `ml-dsa` 0.1, checked against NIST's ACVP vectors, not
-  audited (`docs/deviations.md` sections 58 and 60).
+  it must be signed again. The ML-DSA code is RustCrypto `ml-dsa` 0.1, checked
+  against NIST's ACVP vectors, not audited (`docs/deviations.md` sections 58 and 60).
+- **Post-quantum boxes seal a backup, not a transaction.** `pq_key(phrase)`
+  gives a vault key that joins ML-KEM-768 (FIPS 203) with secp256k1;
+  `pq_seal(key, text)` seals up to 4096 bytes to it and `pq_open(phrase, box)`
+  opens them, in `uol-signer`. The vault is its phrase: there is no other way to
+  open a box, no rotation of a vault key, and nothing that tracks which boxes
+  exist. The ML-KEM code is RustCrypto `ml-kem` 0.3, checked against NIST's ACVP
+  vectors, not audited (`docs/deviations.md` section 91).
 - **MuSig2 is n-of-n, on Bitcoin Taproot key paths.** `musig_key(chain, keys)`
   gives the shared address; `sign([a, b], chain, tx)` spends it in one program,
   and a PSBT with BIP-373 fields carries the two rounds between machines. Each
   machine keeps its secret nonce sealed in a state directory between the rounds
-  (sealed inside `uol-signer`, which alone opens it, once; section 86), so that
+  (sealed inside `uol-signer` with ChaCha20-Poly1305, which it alone opens,
+  once; sections 86 and 90), so that
   directory must stay private; the signers can fill copies in parallel
   and `uol psbt combine` merges them, refusing any field two copies disagree
   on (`docs/deviations.md` section 67). Script paths and threshold ECDSA for EVM are not
@@ -315,8 +330,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 733 Python tests: the demo in three languages, the chain table, the
-- 733 Python tests: the demo in three languages, the chain table, the
+- 735 Python tests: the demo in three languages, the chain table, the
+- 735 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
