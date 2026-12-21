@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/refusals.md"
-commit: "3d087cc9aa722263be950cea1039f44a8ad616eb"
+source: "https://github.com/simomistralii/uol/blob/0a3ddc65509ed59b64a4173c5079341c30b8d029/docs/refusals.md"
+commit: "0a3ddc65509ed59b64a4173c5079341c30b8d029"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3d087cc9aa722263be950cea1039f44a8ad616eb/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3d087cc9aa722263be950cea1039f44a8ad616eb"><code>3d087cc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0a3ddc65509ed59b64a4173c5079341c30b8d029/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0a3ddc65509ed59b64a4173c5079341c30b8d029"><code>0a3ddc6</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-242 codes in 42 groups.
+247 codes in 43 groups.
 
 ## ABI
 
@@ -158,7 +158,7 @@ raises, both fail the build.
 | `UOL-FEE-001` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
 | `UOL-FEE-002` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
 | `UOL-FEE-003` | _(message assembled at run time)_ | `sidecar/uol_btc.py` |
-| `UOL-FEE-004` | _(message assembled at run time)_ | `sidecar/uol_tx.py` |
+| `UOL-FEE-004` | _(message assembled at run time)_ | `sidecar/uol_airgap.py` |
 
 ## FMT
 
@@ -464,6 +464,16 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-TYPE-001` | unknown type {:?} | `crates/uol-core/src/sema.rs` |
 | `UOL-TYPE-002` | type {:?} is declared in the specification but not implemented in this build | `crates/uol-core/src/sema.rs` |
+
+## UR
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-UR-001` | attach_signature takes the request's text (ur:eth-sign-request/...) or the map sign_request returned | `crates/uol-core/src/interp.rs` |
+| `UOL-UR-002` | this UR is one part of several (an animated QR code); UOL reads single-part | `sidecar/uol_ur.py` |
+| `UOL-UR-003` | a CBOR float or simple value UR types do not use | `sidecar/uol_ur.py` |
+| `UOL-UR-004` | the transaction is for mainnet (chain id %d): UOL is testnet and regtest only | `sidecar/uol_airgap.py` |
+| `UOL-UR-005` | the request names no address, so the signature cannot be checked against one | `sidecar/uol_airgap.py` |
 
 ## WAIT
 
