@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/limits.md"
-commit: "c1b90cefd35bddcc03216f9307715da713ecbd29"
+source: "https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/limits.md"
+commit: "eee8bb28778c815c23b512b8c68f90a777c4061f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/c1b90cefd35bddcc03216f9307715da713ecbd29"><code>c1b90ce</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/eee8bb28778c815c23b512b8c68f90a777c4061f/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/eee8bb28778c815c23b512b8c68f90a777c4061f"><code>eee8bb2</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -167,8 +167,9 @@ Read this before believing anything above.
   gives the shared address; `sign([a, b], chain, tx)` spends it in one program,
   and a PSBT with BIP-373 fields carries the two rounds between machines. Each
   machine keeps its secret nonce sealed in a state directory between the rounds,
-  so that directory must stay private; the PSBT goes from signer to signer (no
-  combiner merges copies). Script paths and threshold ECDSA for EVM are not
+  so that directory must stay private; the signers can fill copies in parallel
+  and `uol psbt combine` merges them, refusing any field two copies disagree
+  on (`docs/deviations.md` section 67). Script paths and threshold ECDSA for EVM are not
   built (`docs/deviations.md` sections 57 and 64).
 - **FROST (k of n): a dealer, or a key generation with everyone online.**
   `uol frost deal` makes the key on one machine; `uol frost dkg` makes it with
@@ -217,8 +218,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 513 Python tests: the demo in three languages, the chain table, the
-- 513 Python tests: the demo in three languages, the chain table, the
+- 520 Python tests: the demo in three languages, the chain table, the
+- 520 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
