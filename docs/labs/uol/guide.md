@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/guide.md"
-commit: "4e148e40bca58c1e13ee21b0bddffb465aae9b01"
+source: "https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/docs/guide.md"
+commit: "8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4e148e40bca58c1e13ee21b0bddffb465aae9b01"><code>4e148e4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"><code>8dc4e55</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -54,7 +54,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/ROADMAP.md).
 
 ## Chains
 

@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/README.md"
-commit: "4e148e40bca58c1e13ee21b0bddffb465aae9b01"
+source: "https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/README.md"
+commit: "8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4e148e40bca58c1e13ee21b0bddffb465aae9b01"><code>4e148e4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083"><code>8dc4e55</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -28,7 +28,8 @@ interpreter; every address decoded in full before it is signed or read; real raw
 transactions on regtest, anvil and a Solana validator; PCC certificates for the
 arithmetic fragment; agents in a sandbox; and the `fmt`/`dbg`/`pkg`/`lsp`
 tooling, with a Python sidecar for every socket and a Rust signer (`k256`,
-`ed25519-dalek`) for every secret.
+`ed25519-dalek`) for every secret. Every block the `uol` process frees is wiped
+first, and on Linux it writes no core file and no other process can read it.
 Every gap is written down: [`docs/deviations.md`](deviations.md) one decision
 at a time, [`docs/limits.md`](limits.md) as a list. Nothing here claims
 mainnet readiness: mainnet is refused by chain ID, network name and genesis hash,
@@ -110,15 +111,15 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/CHANGELOG.md) | what changed in each release |
 
 ## License
 
 Apache-2.0, as the specification asks for the compiler and its tooling: the
 compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
-and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/NOTICE).
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/NOTICE).
 
 The standard library stays MIT, as the specification asks: its backends are the
-lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/4e148e40bca58c1e13ee21b0bddffb465aae9b01/vendor/VENDOR.md), each with its own
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/8dc4e55a49ccc4474d7feb5e5c6f959bc09ea083/vendor/VENDOR.md), each with its own
 MIT licence. Releases up to and including 0.2.0 were MIT and stay so.
