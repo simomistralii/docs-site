@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/refusals.md"
-commit: "8b26f504669a23a8e128e6cde201679e3634dd2e"
+source: "https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/refusals.md"
+commit: "9aa485670a030c6eec45f55da2f2820229748c61"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8b26f504669a23a8e128e6cde201679e3634dd2e"><code>8b26f50</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9aa485670a030c6eec45f55da2f2820229748c61"><code>9aa4856</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-211 codes in 37 groups.
+213 codes in 38 groups.
 
 ## ABI
 
@@ -141,6 +141,7 @@ raises, both fail the build.
 | `UOL-CODEGEN-030` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-CODEGEN-031` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-CODEGEN-032` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-033` | try runs in the interpreter only: the compiled targets do not catch refusals yet | `crates/uol-core/src/codegen_c.rs` |
 
 ## ENTROPY
 
@@ -408,6 +409,12 @@ raises, both fail the build.
 | `UOL-SPV-004` | transaction %s is not among the leaves the proof marks | `sidecar/uol_spv.py` |
 | `UOL-SPV-005` | the node's hash for block %d is not its header's hash | `sidecar/uol_spv.py` |
 | `UOL-SPV-006` | inclusion proves Bitcoin transactions, and {} is not Bitcoin | `crates/uol-core/src/interp.rs` |
+
+## TRY
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-TRY-001` | try and secure do not mix: a caught refusal is data, and a secure block's refusals stay inside it | `crates/uol-core/src/sema.rs` |
 
 ## TYPE
 

@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/guide.md"
-commit: "8b26f504669a23a8e128e6cde201679e3634dd2e"
+source: "https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/guide.md"
+commit: "9aa485670a030c6eec45f55da2f2820229748c61"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8b26f504669a23a8e128e6cde201679e3634dd2e"><code>8b26f50</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9aa485670a030c6eec45f55da2f2820229748c61"><code>9aa4856</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -54,7 +54,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/8b26f504669a23a8e128e6cde201679e3634dd2e/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/9aa485670a030c6eec45f55da2f2820229748c61/ROADMAP.md).
 
 ## Chains
 
@@ -163,7 +163,12 @@ nothing continues a half-finished agent.
 
 Variables with optional type annotations, `if`/`then`/`else`, `while`, `for ...
 in`, functions with `return`, lists, maps, string concatenation, comparison and
-boolean operators, `assert`, and `secure { ... }` blocks.
+boolean operators, `assert`, `secure { ... }` blocks, and `try ... catch err ...
+end` (`essayer ... attraper`, `حاول ... التقط`), which binds a refusal to `err`
+as a map of `code`, `message` and `line` so the run goes on
+(`examples/errors.uol`). A broken rule is never caught: security, mode, secret,
+key, capability, entropy, loop invariant and proof refusals go through, and
+`try` and `secure` do not mix.
 
 Builtins: `mnemonic`, `derive`, `sign`, `broadcast`, `balance`, `watch`, `quorum`,
 `audit`, `address`, `len`, `str`, `int`, `range`, `keys`, `type`, and for
