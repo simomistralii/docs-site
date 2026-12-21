@@ -1,11 +1,11 @@
 ---
 title: "Spécification UOL v1.1 : la spécification d'origine, corrigée"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/fr/spec-v1.1.md"
-commit: "a5598ea435b279f3915223a557dd8c4692ac1f9b"
+source: "https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/fr/spec-v1.1.md"
+commit: "c1b90cefd35bddcc03216f9307715da713ecbd29"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a5598ea435b279f3915223a557dd8c4692ac1f9b/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a5598ea435b279f3915223a557dd8c4692ac1f9b"><code>a5598ea</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/c1b90cefd35bddcc03216f9307715da713ecbd29/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/c1b90cefd35bddcc03216f9307715da713ecbd29"><code>c1b90ce</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Spécification UOL v1.1 : la spécification d'origine, corrigée
 
 La version 1.0 est la spécification d'origine du propriétaire du projet (en
