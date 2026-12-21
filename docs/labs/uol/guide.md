@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/guide.md"
-commit: "32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"
+source: "https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/guide.md"
+commit: "217f72ba27f92b02d01d82f998fa0c698e5a78af"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c"><code>32be8f2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/217f72ba27f92b02d01d82f998fa0c698e5a78af"><code>217f72b</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -54,7 +54,7 @@ mode audit   // no network, no signing: runnable on an air-gapped machine
 `UOL-MODE-001` (no mode declared), `UOL-MODE-002` (unknown mode) and
 `UOL-MODE-003` (a builtin outside the mode) are refusals, not warnings. The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/32be8f284a7b4fc09e6120770e4d410e3cb2ce1c/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/217f72ba27f92b02d01d82f998fa0c698e5a78af/ROADMAP.md).
 
 ## Chains
 
@@ -117,8 +117,10 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol agents --record <file>` | read back the agent runs a previous `uol run --agent-record <file>` wrote |
 | `uol run <file> --agent-steps <n>` | cap the steps every agent in the run may use together; a spawn past it is `skipped` with a code |
 | `uol run <file> --read-only` | refuse every builtin, agent and RPC method that is not a read (see `docs/deviations.md` 34) |
-| `uol pkg sign <dir>` | hash every file into a manifest and sign it with Ed25519 |
-| `uol pkg verify <dir> --trust <keys>` | check the signature against a key you trust, then every file hash |
+| `uol pkg sign <dir>` | hash every file into a manifest and sign it with Ed25519 and ML-DSA-65; prints the trust line to give users |
+| `uol pkg verify <dir> --trust <keys>` | check both signatures against keys you trust, then every file hash; `--strict-pqc` demands the ML-DSA key |
+| `uol attest sign <file> --key-file <seed>` | sign an audit log or an SBOM with Ed25519 and ML-DSA-65, into `<file>.sig` |
+| `uol attest verify <file> --trust <keys>` | check that file and its `.sig` against keys you trust; `--strict-pqc` demands the ML-DSA key |
 | `uol pkg install <dir> --trust <keys> --store <dir>` | verify first, then copy; there is no flag that skips verification |
 | `uol run <file> --require-proof` | refuse to run a program that has no certificate next to it |
 
