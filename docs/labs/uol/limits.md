@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/limits.md"
-commit: "26cb92ce56a808ae154c291ff48576d68bd788c1"
+source: "https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/limits.md"
+commit: "94e9111fd42a1faa617b322a492306fcbb77c4f7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/26cb92ce56a808ae154c291ff48576d68bd788c1/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/26cb92ce56a808ae154c291ff48576d68bd788c1"><code>26cb92c</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/94e9111fd42a1faa617b322a492306fcbb77c4f7/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/94e9111fd42a1faa617b322a492306fcbb77c4f7"><code>94e9111</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -163,11 +163,13 @@ Read this before believing anything above.
   it must be signed again. No key encapsulation (ML-KEM) is used yet. The ML-DSA
   code is RustCrypto `ml-dsa` 0.1, checked against NIST's ACVP vectors, not
   audited (`docs/deviations.md` sections 58 and 60).
-- **MuSig2 runs both rounds in one process.** `musig_key(chain, keys)` gives the
-  shared Taproot address from public keys alone, anywhere; `sign([a, b], chain,
-  tx)` spends it when every signer's key is in the same program. The exchange of
-  nonces and partial signatures between machines (BIP-373 PSBT fields) is not
-  built, nor FROST, nor threshold ECDSA for EVM (`docs/deviations.md` section 57).
+- **MuSig2 is n-of-n, on Bitcoin Taproot key paths.** `musig_key(chain, keys)`
+  gives the shared address; `sign([a, b], chain, tx)` spends it in one program,
+  and a PSBT with BIP-373 fields carries the two rounds between machines. Each
+  machine keeps its secret nonce sealed in a state directory between the rounds,
+  so that directory must stay private; the PSBT goes from signer to signer (no
+  combiner merges copies). Script paths, FROST (k-of-n) and threshold ECDSA for
+  EVM are not built (`docs/deviations.md` sections 57 and 64).
 - **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
   `psbt(node, from, tx)` builds one online with no key;
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
@@ -178,9 +180,11 @@ Read this before believing anything above.
   reference that tests compare against. The private key still passes through
   the Python process (`docs/deviations.md` section 45). Constant time is
   measured, not proven: `uol-ct`, a dudect-style test, sees no timing leak in
-  ECDSA, BIP-340, Ed25519 or BIP-32 derivation at 100,000 measurements on one
-  machine, and sees the leak of an early-exit compare, its control; ML-DSA
-  signing is not constant time by design (`docs/deviations.md` section 63). Without `uol-signer` built, the Python
+  BIP-340, Ed25519 or BIP-32 derivation, and sees the leak of an early-exit
+  compare, its control. ECDSA stays below the leak threshold but in the
+  "possible leak" band on cropped times (|t| 5 to 6), a value that did not grow
+  from 200,000 to 1,000,000 measurements as a real leak would; ML-DSA signing
+  is not constant time by design (`docs/deviations.md` section 63). Without `uol-signer` built, the Python
   reference signs and says so. Do not sign real funds with this build.
 - **The labs are wired through the index, not vendored.** `requirements.lock`
   pins `hd-wallet-lab`, `chainlab`, `watchlab`, `np-hard-lab`, `ecdlp-lab` and
@@ -206,8 +210,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 462 Python tests: the demo in three languages, the chain table, the
-- 462 Python tests: the demo in three languages, the chain table, the
+- 474 Python tests: the demo in three languages, the chain table, the
+- 474 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
