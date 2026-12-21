@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0a3ddc65509ed59b64a4173c5079341c30b8d029/docs/refusals.md"
-commit: "0a3ddc65509ed59b64a4173c5079341c30b8d029"
+source: "https://github.com/simomistralii/uol/blob/6af3f08f2bf524626c4fe31b8a31a5e4996aab98/docs/refusals.md"
+commit: "6af3f08f2bf524626c4fe31b8a31a5e4996aab98"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0a3ddc65509ed59b64a4173c5079341c30b8d029/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0a3ddc65509ed59b64a4173c5079341c30b8d029"><code>0a3ddc6</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6af3f08f2bf524626c4fe31b8a31a5e4996aab98/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6af3f08f2bf524626c4fe31b8a31a5e4996aab98"><code>6af3f08</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-247 codes in 43 groups.
+248 codes in 43 groups.
 
 ## ABI
 
@@ -424,6 +424,7 @@ raises, both fail the build.
 | `UOL-SHARE-001` | the phrase to split is not a valid BIP-39 phrase (word, count or checksum) | `sidecar/uol_slip39.py` |
 | `UOL-SHARE-002` | a threshold of 1 with several shares would make each share the whole secret; | `sidecar/uol_slip39.py` |
 | `UOL-SHARE-003` | Shamir shares are made and read by uol-signer, which is not built (cargo build) | `sidecar/uol_slip39.py` |
+| `UOL-SHARE-004` | group %r: a threshold of 1 with several members would give each member the | `sidecar/uol_slip39.py` |
 
 ## SIM
 
