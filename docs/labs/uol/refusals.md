@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/docs/refusals.md"
-commit: "9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"
+source: "https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/docs/refusals.md"
+commit: "474b5eb3c036b1d09a3431650308cee0e35953d6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"><code>9796cee</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/474b5eb3c036b1d09a3431650308cee0e35953d6"><code>474b5eb</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-304 codes in 52 groups.
+307 codes in 52 groups.
 
 ## ABI
 
@@ -53,6 +53,9 @@ raises, both fail the build.
 | `UOL-AGENT-007` | an agent needs a budget above zero | `crates/uol-core/src/sema.rs` |
 | `UOL-AGENT-008` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-AGENT-009` | _(message assembled at run time)_ | `crates/uol-core/src/interp.rs` |
+| `UOL-AGENT-010` | {} keeps an agent's memory, and this is not inside an agent | `crates/uol-core/src/sema.rs` |
+| `UOL-AGENT-011` | an agent's memory, which is written to disk | `crates/uol-core/src/sema.rs` |
+| `UOL-AGENT-012` | agent {:?} would keep {} bytes, and an agent keeps at most {} | `crates/uol-core/src/interp.rs` |
 
 ## AIRGAP
 

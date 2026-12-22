@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/docs/deviations.md"
-commit: "9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"
+source: "https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/docs/deviations.md"
+commit: "474b5eb3c036b1d09a3431650308cee0e35953d6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"><code>9796cee</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/474b5eb3c036b1d09a3431650308cee0e35953d6"><code>474b5eb</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3705,3 +3705,60 @@ loaded through one is not resolved; durable-nonce transactions and
 transactions older than an endpoint's history are not distinguished from
 unknown ones (`UOL-SPV-012`); and Litecoin and Dogecoin, whose headers follow
 other rules, are still refused by `inclusion` (`UOL-SPV-006`).
+
+## 99. The first crypto agent: `reorg_guardian`, with an agent's memory
+
+**What the specification asks.** Agents as first-class values with `memory`,
+and seven crypto agents, among them `reorg_guardian(chain)`, which alerts on deep
+reorganisations; Phase 4's demonstration has it alert on a reorganisation of
+three blocks (requirement 9, Phase 4).
+
+**What this build does.**
+
+- **An agent's memory.** Inside an agent's body, `remember(key, value)`
+  (`mémoriser`, `احفظ`) and `recall(key)` (`rappeler`, `استرجع`) keep a map that
+  outlives the process: one file per agent name in the user's state directory
+  (`agents/<first 20 bytes of SHA-256("agent:" + name)>.json`), written whole and
+  renamed into place, 0600 in a 0700 directory, at most 64 KiB. `recall` of a key
+  never kept is null. Outside an agent both are refused (`UOL-AGENT-010`): a
+  program has no name to file a memory under. A `@secret` cannot be remembered
+  (`UOL-AGENT-011`), because the memory is a plain file. A file that is not this
+  agent's memory, too large, or not readable is refused rather than overwritten,
+  and so is a write that fails or would pass the limit (`UOL-AGENT-012`).
+- **A node passed to an agent.** An agent's parameter typed `node` takes a
+  declared node at `spawn`, and the node reads accept it as their first
+  argument; an untyped parameter still does not (`UOL-NODE-001`).
+- **Agents that ship with UOL.** `reorg_guardian(node, depth)`
+  (`gardien_reorg`, `حارس_إعادة_التنظيم`) is written in UOL
+  (`crates/uol-core/src/stdlib/reorg_guardian.uol`) and added to a program that
+  spawns it without declaring an agent of that name, before the semantic pass:
+  it is checked, budgeted and sandboxed like the program's own agents, its mode
+  is `read`, and a dump of the program shows its body. A program's own agent of
+  the same name wins. Its three names give the same AST.
+- **What the guardian does.** Each run reads the node's tip (`tip`), compares it
+  with the tip it kept for that chain on its last run (`reorg`, which writes a
+  reorganisation to the audit log), keeps the new tip, and returns the height,
+  whether the chain reorganised, how deep, and `alert`: a reorganisation of
+  `depth` blocks or more, or one deeper than the twelve hashes kept. The first
+  run on a chain only keeps the tip.
+
+The proofs: on bitcoind regtest, the guardian run from
+`examples/reorg_guardian.uol` in separate processes keeps the tip, finds no
+reorganisation, then alerts on the three-block reorganisation that
+`invalidateblock` makes; against a node the test rewrites between runs, two
+replaced blocks are no alert, three are, a twenty-block fork
+is, the alert is not repeated, the memory file is 0600, and a memory file
+replaced by another agent's is refused and left as it was. The conformance
+tests check the three names, the splice, a program's own agent winning, the
+refusals and the typed node parameter.
+
+**What it is not.** The guardian sees what changed between two runs, not while
+none is running: how soon it alerts is how often it is run, and UOL has no
+clock to run it (section 39; cron or a systemd timer does). It reads one
+endpoint, the first that answers, so a node that lies about its chain is
+believed, as by `reorg`; `health(node)` compares endpoints. Solana is refused,
+as by `reorg` (`UOL-REORG-001`). The memory is trusted as this machine's own
+record: whoever can write the user's state directory can change it, and two
+programs that spawn agents of the same name share one memory. `plan` and `act`,
+and the six other crypto agents (`watch`, `detect_attack`, `propose_patch`,
+`audit_curve`, `scam_detector`, `pqc_migrator`), are not built.
