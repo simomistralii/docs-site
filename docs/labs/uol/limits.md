@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/da666316dc4edc3b446c0e1c07341a738856df48/docs/limits.md"
-commit: "da666316dc4edc3b446c0e1c07341a738856df48"
+source: "https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/docs/limits.md"
+commit: "9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da666316dc4edc3b446c0e1c07341a738856df48/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da666316dc4edc3b446c0e1c07341a738856df48"><code>da66631</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"><code>9796cee</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -122,6 +122,15 @@ Read this before believing anything above.
   client verified, at most 8,192 blocks below it. Blob and EIP-7702
   transactions are encoded as their EIPs say but have not been met on a node,
   and a pre-Byzantium receipt is refused (`docs/deviations.md` section 95).
+- **A Solana transaction is proven by its signatures, not by a block.**
+  `inclusion(node, signature)` on Solana checks every signature the message
+  requires and that the first is the one asked for, so the signers, the
+  accounts and the instructions (a transfer's recipient and lamports) are
+  proven. Whether it is in a finalized block, its slot and whether it succeeded
+  are the endpoints' word, listed under `node_reported`: Solana has no light
+  client UOL can run. With several endpoints they must all agree, which narrows
+  the trust without removing it. Lookup tables are named, not read
+  (`docs/deviations.md` section 98).
 - **Light clients prove inclusion; Bitcoin's chain, from a checkpoint.**
   `inclusion(node, txid)` checks a Bitcoin merkle proof, the work and the links
   of the headers above the block. Given a checkpoint
@@ -354,8 +363,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 747 Python tests: the demo in three languages, the chain table, the
-- 747 Python tests: the demo in three languages, the chain table, the
+- 760 Python tests: the demo in three languages, the chain table, the
+- 760 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
