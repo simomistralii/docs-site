@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/refusals.md"
-commit: "0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"
+source: "https://github.com/simomistralii/uol/blob/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5/docs/refusals.md"
+commit: "a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"><code>0e34b5d</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5"><code>a584da0</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-312 codes in 53 groups.
+313 codes in 53 groups.
 
 ## ABI
 
@@ -270,6 +270,7 @@ raises, both fail the build.
 | `UOL-MODE-001` | this program declares no execution mode | `crates/uol-core/src/sema.rs` |
 | `UOL-MODE-002` | unknown mode {:?}; a program is read, sign or audit | `crates/uol-core/src/sema.rs` |
 | `UOL-MODE-003` | {} is not available in a {} program: {} | `crates/uol-core/src/sema.rs` |
+| `UOL-MODE-004` | {:?} changes state or handles keys on the node, and a read program never does | `crates/uol-core/src/interp.rs` |
 
 ## MODEL
 

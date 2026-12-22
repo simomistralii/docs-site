@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/limits.md"
-commit: "0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"
+source: "https://github.com/simomistralii/uol/blob/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5/docs/limits.md"
+commit: "a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"><code>0e34b5d</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5"><code>a584da0</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -391,7 +391,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 123 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 125 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
