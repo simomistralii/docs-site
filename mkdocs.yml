@@ -217,5 +217,8 @@ nav:
               - labs/uol/roadmap.md
               - labs/uol/spec-v1.1.md
               - labs/uol/status.md
+      - Security:
+          - sec-lab:
+              - labs/sec-lab/index.md
   - About this site: about.md
 # nav:end
