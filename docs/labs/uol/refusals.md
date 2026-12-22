@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/refusals.md"
-commit: "f50c188b8bed0eb46f9f25bf17c7d11072f35eab"
+source: "https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/refusals.md"
+commit: "a59ade78beaf46cd7af592280e408b746a514cb0"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/f50c188b8bed0eb46f9f25bf17c7d11072f35eab/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/f50c188b8bed0eb46f9f25bf17c7d11072f35eab"><code>f50c188</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a59ade78beaf46cd7af592280e408b746a514cb0"><code>a59ade7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-290 codes in 52 groups.
+294 codes in 52 groups.
 
 ## ABI
 
@@ -238,6 +238,9 @@ raises, both fail the build.
 | `UOL-LC-004` | the update was signed in a period the store has no committee for | `crates/uol-signer/src/beacon.rs` |
 | `UOL-LC-005` | the update's next sync committee is not the one the store knows | `crates/uol-signer/src/beacon.rs` |
 | `UOL-LC-006` | the sync committee's signature does not verify | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-007` | the update tells the store nothing new | `crates/uol-signer/src/beacon.rs` |
+| `UOL-LC-008` | account_proof's anchor takes beacon, checkpoint and, on a devnet, config | `crates/uol-core/src/interp.rs` |
+| `UOL-LC-009` | the beacon node has no light client bootstrap for %s | `sidecar/uol_beacon.py` |
 
 ## LEX
 
@@ -376,6 +379,7 @@ raises, both fail the build.
 | `UOL-PROOF-103` | a header field of %d bytes where %d are expected | `sidecar/uol_mpt.py` |
 | `UOL-PROOF-104` | the proof says the account is absent, the node says it holds something | `sidecar/uol_mpt.py` |
 | `UOL-PROOF-105` | account_proof proves EVM state, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
+| `UOL-PROOF-106` | block %d on the node is not the block the light client verified | `sidecar/uol_mpt.py` |
 
 ## PSBT
 
