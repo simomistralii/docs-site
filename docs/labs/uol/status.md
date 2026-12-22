@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/status.md"
-commit: "b90d971760396e6065be2ea23b78d3ececed0099"
+source: "https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/status.md"
+commit: "3e608b4faf4555f157d636714a363ff73eff3fe1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b90d971760396e6065be2ea23b78d3ececed0099"><code>b90d971</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e608b4faf4555f157d636714a363ff73eff3fe1"><code>3e608b4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -36,13 +36,13 @@ compiler enforces the mode rather than trusting the program.
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 122 Rust tests, 8 ABI
+Every one of those is tested on every push. The suite is 123 Rust tests, 8 ABI
 tests and 776 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 311 of them, each with a code
+Refusals are the design, not the gaps. There are 312 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -132,5 +132,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/ROADMAP.md)
 (what is next, and why).

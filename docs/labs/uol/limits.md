@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/limits.md"
-commit: "b90d971760396e6065be2ea23b78d3ececed0099"
+source: "https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/limits.md"
+commit: "3e608b4faf4555f157d636714a363ff73eff3fe1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b90d971760396e6065be2ea23b78d3ececed0099"><code>b90d971</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e608b4faf4555f157d636714a363ff73eff3fe1"><code>3e608b4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -355,7 +355,10 @@ Read this before believing anything above.
   value, a loop variable, and a user function given it, whose body is checked
   with that parameter secret. What a builtin such as `derive` or `sign` returns
   is public. A name that once held a secret stays secret for the rest of the
-  check (`docs/deviations.md` sections 12 and 106).
+  check. Such a value is also refused as anything sent to a node or a model,
+  as the transaction given to `sign`, and as an argument of `spawn`; `print`
+  still shows it on the user's own screen (`docs/deviations.md` sections 12,
+  106 and 107).
 - **Secrets are handled by `uol-signer`, in Rust.** Derivation and signatures
   go to RustCrypto `k256` and `ed25519-dalek`; the Python crypto stays as a
   reference that tests compare against. The seed and the private keys stay
@@ -387,7 +390,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 122 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 123 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
