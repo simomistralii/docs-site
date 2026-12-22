@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/refusals.md"
-commit: "b90d971760396e6065be2ea23b78d3ececed0099"
+source: "https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/refusals.md"
+commit: "3e608b4faf4555f157d636714a363ff73eff3fe1"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b90d971760396e6065be2ea23b78d3ececed0099"><code>b90d971</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e608b4faf4555f157d636714a363ff73eff3fe1"><code>3e608b4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-311 codes in 53 groups.
+312 codes in 53 groups.
 
 ## ABI
 
@@ -493,6 +493,7 @@ raises, both fail the build.
 | `UOL-SECRET-001` | a conditional branch | `crates/uol-core/src/sema.rs` |
 | `UOL-SECRET-002` | an array index | `crates/uol-core/src/sema.rs` |
 | `UOL-SECRET-003` | {:?} receives key material and must be annotated @secret | `crates/uol-core/src/sema.rs` |
+| `UOL-SECRET-004` | {} would send a secret to {} | `crates/uol-core/src/sema.rs` |
 
 ## SHARE
 
