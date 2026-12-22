@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/docs/progress.md"
-commit: "5734a474e42193db7fe3ded7f3afed8b49f0b310"
+source: "https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/progress.md"
+commit: "b90d971760396e6065be2ea23b78d3ececed0099"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/5734a474e42193db7fe3ded7f3afed8b49f0b310"><code>5734a47</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b90d971760396e6065be2ea23b78d3ececed0099/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b90d971760396e6065be2ea23b78d3ececed0099"><code>b90d971</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
@@ -56,12 +56,12 @@ hardening).
 | 10 | post-quantum | 48 % |
 | 11 | threshold and multisig | 60 % |
 | 12 | zero knowledge | 10 % |
-| 13 | constant time | 70 % |
+| 13 | constant time | 72 % |
 | 14 | entropy | 85 % |
 | 15 | hardware wallets, HSM | 15 % |
 | 16 | light clients | 87 % |
 | 17 | contracts without an explorer | 65 % |
-| 18 | capabilities | 50 % |
+| 18 | capabilities | 53 % |
 | 19 | air-gapped workflow | 80 % |
 | 20 | audit log | 95 % |
 | 21 | supply chain | 55 % |
