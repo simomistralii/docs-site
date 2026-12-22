@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/78d0445bbd5b209419c81618d87005efadc47317/docs/refusals.md"
-commit: "78d0445bbd5b209419c81618d87005efadc47317"
+source: "https://github.com/simomistralii/uol/blob/2de2ed9a6b7165842794359f0322f2e675a6684d/docs/refusals.md"
+commit: "2de2ed9a6b7165842794359f0322f2e675a6684d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78d0445bbd5b209419c81618d87005efadc47317/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78d0445bbd5b209419c81618d87005efadc47317"><code>78d0445</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/2de2ed9a6b7165842794359f0322f2e675a6684d/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/2de2ed9a6b7165842794359f0322f2e675a6684d"><code>2de2ed9</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-307 codes in 52 groups.
+308 codes in 52 groups.
 
 ## ABI
 
@@ -370,6 +370,7 @@ raises, both fail the build.
 | `UOL-PQ-002` | the ML-KEM half of the vault key is not a valid key | `crates/uol-signer/src/pqbox.rs` |
 | `UOL-PQ-003` | the ephemeral key was out of range; try again | `crates/uol-signer/src/pqbox.rs` |
 | `UOL-PQ-004` | the box does not open with this phrase: it is for another vault, or it was changed | `crates/uol-signer/src/pqbox.rs` |
+| `UOL-PQ-005` | exposure does not know the addresses of {} | `crates/uol-core/src/interp.rs` |
 
 ## PROOF
 
