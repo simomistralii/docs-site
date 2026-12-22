@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/deviations.md"
-commit: "6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"
+source: "https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/deviations.md"
+commit: "3a8cfa772a19ebcb3209c732e67692e6f6f4b227"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"><code>6f5dac3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3a8cfa772a19ebcb3209c732e67692e6f6f4b227"><code>3a8cfa7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3560,3 +3560,50 @@ status) and other chains' own transaction types (an OP Stack deposit, for
 example) are refused. Without an anchor, the block's place in the chain is the
 node's word; with one, it is the sync committee's, on Ethereum only. A Solana
 transaction is not proven.
+
+## 96. ML-KEM on GitHub's runner: judged against an A/A control
+
+**What the specification asks.** Constant time measured, not assumed
+(requirement 13), and a measurement that can tell a leak from noise.
+
+**What this build does.** Section 94's correction left ML-KEM decapsulation
+"not called constant time" after one run on GitHub's runner gave |t| 14.8 for
+the key and 23.6 for rejection. To tell a leak from the machine, `uol-ct` now has
+`ml-kem-768-decapsulate-control`, an A/A test: both classes are random keys
+with a ciphertext each rejects, drawn from the same distribution, so any |t|
+it shows is the machine's. Six runs on the runner, 1,000,000 measurements each
+(cropped |t|, with raw |t| at most 2.7 in every run):
+
+| run | control | key | rejection |
+| --- | --- | --- | --- |
+| 1 | 32.6 | 27.4 | 29.9 |
+| 2 | 13.7 | 14.1 | 11.3 |
+| 3 | 9.3 | 10.1 | 9.8 |
+| 4, classes alternating in memory | 9.6 | 8.4 | 11.7 |
+| 5, same | 3.1 | 10.3 | 1.9 |
+| 6, same | 4.1 | 8.0 | 6.5 |
+
+The control, which has nothing to find, reaches the same values as the two
+real targets, and the signs change from run to run. The first three runs kept
+each class in its own half of memory, which the control shows to cost up to
+|t| 32 by itself; the classes now alternate in memory, and the control's
+largest value fell to 9.6. The development machine is quieter but not quiet:
+two runs of 1,000,000 measurements, classes alternating, gave the control |t|
+4.64 and 8.32, the key 4.36 and 2.98, and rejection 2.23 and 1.87.
+
+So the weekly check judges the two ML-KEM targets against the control run just
+before them. A leak is a |t| above 10 and above twice the control's, and it
+fails the job; a test that checks itself confirms that the textbook leak of the
+early-exit compare is still caught beside a control at |t| 32. When the control
+itself is above 10, or the target is above 10 but not twice the control, the
+run is printed as "inconclusive", never as a pass, and the job log says so. The
+control's own line reads "noise floor".
+
+Nothing here shows that ML-KEM decapsulation leaks, and nothing shows that it
+does not: the runner is too noisy to tell a leak smaller than |t| 30 or so, and
+the development machine one smaller than about 8. So it is not called constant
+time; it is called "no leak seen above the noise", with the noise measured.
+
+**What it is not.** A measurement, not a proof. A leak smaller than the
+runner's noise for this operation (about |t| 10 at a million measurements)
+would not be seen there; the development machine sees smaller ones.

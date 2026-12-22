@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/limits.md"
-commit: "6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"
+source: "https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/limits.md"
+commit: "3a8cfa772a19ebcb3209c732e67692e6f6f4b227"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"><code>6f5dac3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3a8cfa772a19ebcb3209c732e67692e6f6f4b227"><code>3a8cfa7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -320,11 +320,12 @@ Read this before believing anything above.
   from 200,000 to 1,000,000 measurements as a real leak would; ML-DSA signing
   is not constant time by design (`docs/deviations.md` section 63), and ML-KEM key
   expansion is not measured: its time follows the public matrix seed. ML-KEM-768
-  decapsulation, used to open a post-quantum box, is **not** called constant
-  time: on GitHub's runner at 1,000,000 measurements it crosses the threshold,
-  for the key (|t| 14.8) and for valid against rejected ciphertexts (|t| 23.6),
-  while on the development machine it does not; the cause is not found
-  (section 94). Without `uol-signer` built, the Python
+  decapsulation, used to open a post-quantum box, is **not called constant
+  time**: no leak is seen above the noise, but the noise is large. An A/A
+  control, two classes of the same random keys, reaches |t| 32 on GitHub's
+  runner and 8.3 on the development machine on its own, so a leak smaller than
+  that would not be seen. The weekly test calls such a run inconclusive, never a
+  pass, and still fails on a leak well above its control (sections 94 and 96). Without `uol-signer` built, the Python
   reference signs and says so. Do not sign real funds with this build.
 - **The labs are wired through the index, not vendored.** `requirements.lock`
   pins `hd-wallet-lab`, `chainlab`, `watchlab`, `np-hard-lab`, `ecdlp-lab` and
