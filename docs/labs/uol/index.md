@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/README.md"
-commit: "9482deb868f57ae7421c8a56ed8ae363741cb87b"
+source: "https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/README.md"
+commit: "5734a474e42193db7fe3ded7f3afed8b49f0b310"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9482deb868f57ae7421c8a56ed8ae363741cb87b"><code>9482deb</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/5734a474e42193db7fe3ded7f3afed8b49f0b310"><code>5734a47</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -17,7 +17,7 @@ what a scheduled machine proves and what is not started - read
 [`docs/status.md`](status.md). It is one page.
 
 This is **v0.2.0**. Measured against the original specification, which has seven
-phases (0 to 6) and 27 requirements, about **60 %** is implemented and
+phases (0 to 6) and 27 requirements, about **61 %** is implemented and
 tested: the language core, the three modes, the security refusals, and signed
 writes on three chain families, on test networks only. [`docs/progress.md`](progress.md)
 gives the figure phase by phase and requirement by requirement, and counts
@@ -27,8 +27,9 @@ What is here: a Rust lexer, parser, canonical AST, semantic checker and
 interpreter; every address decoded in full before it is signed or read; real raw
 transactions on regtest, anvil and a Solana validator; PCC certificates for the
 arithmetic fragment; agents in a sandbox, with a memory kept between runs, and
-`watch`, `audit_curve`, `detect_attack`, `reorg_guardian`, `scam_detector` and
-`pqc_migrator`, six of the specification's seven crypto agents, written in UOL; and the `fmt`/`dbg`/`pkg`/`lsp` tooling, with a Python sidecar for every socket and a Rust signer (`k256`,
+the specification's seven crypto agents, written in UOL (`watch`,
+`audit_curve`, `detect_attack`, `propose_patch`, `reorg_guardian`,
+`scam_detector`, `pqc_migrator`); and the `fmt`/`dbg`/`pkg`/`lsp` tooling, with a Python sidecar for every socket and a Rust signer (`k256`,
 `ed25519-dalek`) for every secret. Every block the `uol` process frees is wiped
 first, and on Linux it writes no core file and no other process can read it.
 Every gap is written down: [`docs/deviations.md`](deviations.md) one decision
@@ -106,21 +107,21 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/SPEC.md`](SPEC.md) | the specification and its addenda |
 | [`docs/deviations.md`](deviations.md) | every deviation, and why |
 | [`docs/PROVENANCE.md`](PROVENANCE.md) | who decides each chain's identity, who carries it, what was proven |
-| [`docs/refusals.md`](refusals.md) | all 310 refusal codes, generated from the code |
+| [`docs/refusals.md`](refusals.md) | all 311 refusal codes, generated from the code |
 | [`docs/orchestra.md`](orchestra.md) | the demo stack in one command |
 | [`docs/fr/index.md`](fr/index.md) · [`docs/ar/index.md`](ar/index.md) | the essentials in French and Arabic |
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/CHANGELOG.md) | what changed in each release |
 
 ## License
 
 Apache-2.0, as the specification asks for the compiler and its tooling: the
 compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
-and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/NOTICE).
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/NOTICE).
 
 The standard library stays MIT, as the specification asks: its backends are the
-lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/vendor/VENDOR.md), each with its own
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/5734a474e42193db7fe3ded7f3afed8b49f0b310/vendor/VENDOR.md), each with its own
 MIT licence. Releases up to and including 0.2.0 were MIT and stay so.
