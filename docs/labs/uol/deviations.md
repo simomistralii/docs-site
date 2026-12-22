@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/docs/deviations.md"
-commit: "474b5eb3c036b1d09a3431650308cee0e35953d6"
+source: "https://github.com/simomistralii/uol/blob/78d0445bbd5b209419c81618d87005efadc47317/docs/deviations.md"
+commit: "78d0445bbd5b209419c81618d87005efadc47317"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/474b5eb3c036b1d09a3431650308cee0e35953d6"><code>474b5eb</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78d0445bbd5b209419c81618d87005efadc47317/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78d0445bbd5b209419c81618d87005efadc47317"><code>78d0445</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3762,3 +3762,40 @@ record: whoever can write the user's state directory can change it, and two
 programs that spawn agents of the same name share one memory. `plan` and `act`,
 and the six other crypto agents (`watch`, `detect_attack`, `propose_patch`,
 `audit_curve`, `scam_detector`, `pqc_migrator`), are not built.
+
+## 100. The second crypto agent: `scam_detector`
+
+**What the specification asks.** `agent scam_detector(address_or_bytecode)`
+for address poisoning and malicious bytecode (requirement 9), and a Phase 4
+demonstration in which it identifies a look-alike address. Sections 49, 50 and
+78 built the checks; section 78 said no agent ran them.
+
+**What this build does.** `scam_detector(node, address, known)`
+(`détecteur_arnaque`, `كاشف_الاحتيال`) ships with UOL, written in UOL
+(`crates/uol-core/src/stdlib/scam_detector.uol`), and is added to a program as
+section 99 describes. One run:
+
+- compares the address with the user's own list (`lookalike`): one that
+  resembles a known address without being it is a high finding, named first;
+- on an EVM chain, reads the address's code (`inspect`; a contract that can
+  destroy itself, be replaced or delegate its calls is a medium finding) and
+  runs `checkup` (a delegated account, approvals still in force, fake tokens),
+  whose high and medium findings it counts and names;
+- gives a verdict: `dangerous` with a high finding, `check` with a medium one,
+  `clean` with none, and `unknown` when the code or the checkup could not be
+  read, so an address that was not checked is never called clean;
+- keeps the verdict for the address in its memory, and says on a later run
+  whether it changed and from what.
+
+On a chain other than EVM only the look-alike check applies, and the result
+says `evm: false`. The proofs: `examples/scam_detector.uol` on the mock node
+names the look-alike, the approval to an address with no code and the unlimited
+approval, and is `dangerous`; with the address on the known list the look-alike
+is gone and the verdict, still `dangerous`, is not reported as changed; a
+Bitcoin address is `clean` with `evm: false`; the three names give one AST.
+
+**What it is not.** It reads what the user's node and list say: a scam that
+copies no address the user knows and holds no approval or code is not found.
+It does not decide what bytecode does beyond the patterns of section 50, and
+it is the agent the specification names run when the program runs it, not on
+its own.
