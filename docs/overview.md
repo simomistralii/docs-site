@@ -8,7 +8,7 @@ The labs start from mathematics and end at a chain read on your own node. The fi
 
 ![How the labs relate: one row per group, arrows for the code dependencies and dashed arrows for links that are only planned](assets/map.svg)
 
-## The five groups
+## The six groups
 
 **Complexity and proof.** [np-lab](labs/np-lab/index.md) shows where brute force hits the exponential wall, and [pcc-lab](labs/pcc-lab/index.md) writes proofs that a small checker re-checks without trusting the verifier.
 
@@ -19,6 +19,8 @@ The labs start from mathematics and end at a chain read on your own node. The fi
 **Reading chains.** [watchlab](labs/watchlab/index.md) reads balances of public addresses and refuses keys, [chainlab](labs/chainlab/index.md) reads chains through nodes you run yourself, and [explorerlab](labs/explorerlab/index.md) is a block explorer built on chainlab that reads nothing else.
 
 **Chain infrastructure.** [registry-lab](labs/registry-lab/index.md) is the one table of chain IDs, genesis hashes, endpoints, tokens and ABIs the other labs can share, with a pinned source quoted for every fact. [rpc-mesh](labs/rpc-mesh/index.md) turns several nodes you run into one dependable endpoint, with fallback, health checks and quorum. [indexer-lab](labs/indexer-lab/index.md) builds each address's history on EVM chains, Bitcoin, Litecoin, Dogecoin and Solana from your own nodes, checking every block before it stores it. [orchestra-lab](labs/orchestra-lab/index.md) starts Bitcoin Core, geth, a Solana validator, rpc-mesh and indexer-lab with one command, on Docker Compose or Kubernetes, then sends transactions on every chain and checks that the nodes, the mesh and the index all agree.
+
+**Security.** [sec-lab](labs/sec-lab/index.md) attacks the other labs from outside: a coverage-guided fuzzer on every parser that reads bytes it did not write, differential tests wherever two labs implement the same format, and dudect timing and code-path checks on the code that handles secrets. Every finding is fixed in the lab it came from and kept as a regression test.
 
 ## The links between them
 

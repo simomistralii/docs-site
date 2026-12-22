@@ -152,8 +152,11 @@ def install_md(data: dict) -> str:
 def map_svg(data: dict) -> str:
     groups = data["groups"]
     by_group = {g["id"]: [lab for lab in data["labs"] if lab["group"] == g["id"]] for g in groups}
-    W, top, row_h, left = 1200, 96, 118, 250
+    top, row_h, left = 96, 118, 250
     node_w, node_h, gap = 196, 56, 34
+    widest = max((len(v) for v in by_group.values()), default=1)
+    # Wide enough for the longest row, so no box is clipped at the right edge.
+    W = max(1200, left + widest * node_w + (widest - 1) * gap + 40)
     H = top + row_h * len(groups) + 90
     pos: dict[str, tuple[float, float]] = {}
     for i, g in enumerate(groups):
