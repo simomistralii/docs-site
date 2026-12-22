@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/1fd734f296a2b6eddbaf127b9b7ee7715869b730/docs/refusals.md"
-commit: "1fd734f296a2b6eddbaf127b9b7ee7715869b730"
+source: "https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/refusals.md"
+commit: "0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/1fd734f296a2b6eddbaf127b9b7ee7715869b730/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/1fd734f296a2b6eddbaf127b9b7ee7715869b730"><code>1fd734f</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"><code>0e34b5d</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -54,7 +54,7 @@ raises, both fail the build.
 | `UOL-AGENT-008` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-AGENT-009` | _(message assembled at run time)_ | `crates/uol-core/src/interp.rs` |
 | `UOL-AGENT-010` | {} keeps an agent's memory, and this is not inside an agent | `crates/uol-core/src/sema.rs` |
-| `UOL-AGENT-011` | an agent's memory, which is written to disk | `crates/uol-core/src/sema.rs` |
+| `UOL-AGENT-011` | a secret may not be used in an agent's memory, which is written to disk | `crates/uol-core/src/sema.rs` |
 | `UOL-AGENT-012` | agent {:?} would keep {} bytes, and an agent keeps at most {} | `crates/uol-core/src/interp.rs` |
 
 ## AIRGAP

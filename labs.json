@@ -215,7 +215,7 @@
     },
     {
       "repo": "uol",
-      "commit": "1fd734f296a2b6eddbaf127b9b7ee7715869b730",
+      "commit": "0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f",
       "group": "infra",
       "tagline": "One language, eleven chains, and a refusal for every way to get it wrong.",
       "accent": "#2ee6d6",

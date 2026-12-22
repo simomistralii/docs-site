@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/1fd734f296a2b6eddbaf127b9b7ee7715869b730/docs/deviations.md"
-commit: "1fd734f296a2b6eddbaf127b9b7ee7715869b730"
+source: "https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/deviations.md"
+commit: "0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/1fd734f296a2b6eddbaf127b9b7ee7715869b730/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/1fd734f296a2b6eddbaf127b9b7ee7715869b730"><code>1fd734f</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0e34b5dc02bc77935ae1326b83c79bb5a4d7d18f"><code>0e34b5d</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3726,7 +3726,8 @@ three blocks (requirement 9, Phase 4).
   renamed into place, 0600 in a 0700 directory, at most 64 KiB. `recall` of a key
   never kept is null. Outside an agent both are refused (`UOL-AGENT-010`): a
   program has no name to file a memory under. A `@secret` cannot be remembered
-  (`UOL-AGENT-011`), because the memory is a plain file. A file that is not this
+  (`UOL-AGENT-011`), because the memory is a plain file. (*22 December 2026:*
+  neither as the key nor as a value made from it, section 106.) A file that is not this
   agent's memory, too large, or not readable is refused rather than overwritten,
   and so is a write that fails or would pass the limit (`UOL-AGENT-012`).
 - **A node passed to an agent.** An agent's parameter typed `node` takes a
@@ -4030,12 +4031,26 @@ not it is annotated:
 - a `let`, an assignment or a `for` variable whose value is made from a secret
   becomes secret; "made from" covers the name itself, operators, indexing,
   fields, list and map literals, `str`, `int`, `len` and `keys`, and the call
-  of a user function given a secret;
+  of a user function given a secret (*22 December 2026:* and `range`,
+  `address`, `calldata`, `lookalike` and `patch`, which return their argument
+  or an encoding of it; `calldata(sig, [phrase])` in a transaction's `data`
+  passed the check of section 107 until then);
 - a call of a user function that passes a secret checks the function's body
   again with those parameters secret, so a branch or an index on them inside is
   refused at check time, with a hint naming the function; its result is secret;
 - every other builtin is a boundary: what `derive` or `sign` returns (an
-  address, a public key, a signed transaction) is public, as before.
+  address, a public key, a signed transaction) is public, as before;
+- (*22 December 2026:*) a call that returns key material (`mnemonic`,
+  `key_handle`, `shamir_split`, `shamir_combine`, `guardians`, `pq_open`) is a
+  secret wherever it stands, not only when it is bound straight to an
+  `@secret` name. Before, `let w = [mnemonic()]`, a later `w = mnemonic()` into
+  a plain name, or `len(mnemonic())` in a condition escaped both the
+  annotation rule (`UOL-SECRET-003`) and the branch rule; each is now refused.
+- (*22 December 2026:*) a user function that reads a secret it was not given,
+  a name from an enclosing scope, directly or through another function it
+  calls, returns a secret whatever it is called with. Before, `fn g() return k
+  end` with an `@secret` `k` outside it let `if g() == ...` and `balance(node,
+  g())` through; both are now refused, the branch with a message naming `g`.
 
 The proofs: the program above, an assignment, a computed value used as an
 index, a loop variable, a function that branches on its parameter and a
