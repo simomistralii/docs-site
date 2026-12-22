@@ -1,11 +1,11 @@
 ---
 title: "The differential sweep"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/fuzz.md"
-commit: "a59ade78beaf46cd7af592280e408b746a514cb0"
+source: "https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/fuzz.md"
+commit: "6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a59ade78beaf46cd7af592280e408b746a514cb0"><code>a59ade7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"><code>6f5dac3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # The differential sweep
 
 UOL's promise is that a program behaves the same way however it is run. The

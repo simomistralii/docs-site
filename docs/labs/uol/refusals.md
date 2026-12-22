@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/refusals.md"
-commit: "a59ade78beaf46cd7af592280e408b746a514cb0"
+source: "https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/refusals.md"
+commit: "6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a59ade78beaf46cd7af592280e408b746a514cb0"><code>a59ade7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"><code>6f5dac3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-294 codes in 52 groups.
+298 codes in 52 groups.
 
 ## ABI
 
@@ -239,7 +239,7 @@ raises, both fail the build.
 | `UOL-LC-005` | the update's next sync committee is not the one the store knows | `crates/uol-signer/src/beacon.rs` |
 | `UOL-LC-006` | the sync committee's signature does not verify | `crates/uol-signer/src/beacon.rs` |
 | `UOL-LC-007` | the update tells the store nothing new | `crates/uol-signer/src/beacon.rs` |
-| `UOL-LC-008` | account_proof's anchor takes beacon, checkpoint and, on a devnet, config | `crates/uol-core/src/interp.rs` |
+| `UOL-LC-008` | the verified header is from before Capella and names no execution block | `crates/uol-core/src/interp.rs` |
 | `UOL-LC-009` | the beacon node has no light client bootstrap for %s | `sidecar/uol_beacon.py` |
 
 ## LEX
@@ -380,6 +380,10 @@ raises, both fail the build.
 | `UOL-PROOF-104` | the proof says the account is absent, the node says it holds something | `sidecar/uol_mpt.py` |
 | `UOL-PROOF-105` | account_proof proves EVM state, and {} is not an EVM chain | `crates/uol-core/src/interp.rs` |
 | `UOL-PROOF-106` | block %d on the node is not the block the light client verified | `sidecar/uol_mpt.py` |
+| `UOL-PROOF-107` | a pre-Byzantium receipt (a state root, no status) is not checked | `sidecar/uol_evmproof.py` |
+| `UOL-PROOF-108` | transaction %d's fields do not hash to the hash the node gave | `sidecar/uol_evmproof.py` |
+| `UOL-PROOF-109` | the receipts do not rebuild the block's receipts root | `sidecar/uol_evmproof.py` |
+| `UOL-PROOF-110` | block %d is after the finalized block %d the light client verified | `sidecar/uol_evmproof.py` |
 
 ## PSBT
 
@@ -504,7 +508,7 @@ raises, both fail the build.
 | `UOL-SPV-003` | the merkle block carries flag bytes the tree does not use | `sidecar/uol_spv.py` |
 | `UOL-SPV-004` | transaction %s is not among the leaves the proof marks | `sidecar/uol_spv.py` |
 | `UOL-SPV-005` | the node's header for block %d does not hash to the hash it named | `sidecar/uol_headers.py` |
-| `UOL-SPV-006` | inclusion proves Bitcoin transactions, and {} is not Bitcoin | `crates/uol-core/src/interp.rs` |
+| `UOL-SPV-006` | inclusion proves Bitcoin and EVM transactions, and {} is neither | `crates/uol-core/src/interp.rs` |
 | `UOL-SPV-007` | this testnet's genesis block is neither testnet3's nor testnet4's | `sidecar/uol_headers.py` |
 | `UOL-SPV-008` | %d headers from the checkpoint to the tip; at most %d are read, so give a | `sidecar/uol_headers.py` |
 | `UOL-SPV-009` | block %s is not on the chain with the most work from the checkpoint | `sidecar/uol_spv.py` |

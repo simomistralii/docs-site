@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/deviations.md"
-commit: "a59ade78beaf46cd7af592280e408b746a514cb0"
+source: "https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/deviations.md"
+commit: "6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a59ade78beaf46cd7af592280e408b746a514cb0/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a59ade78beaf46cd7af592280e408b746a514cb0"><code>a59ade7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/6f5dac3266991c7a45d6e7980d5c5ac9c53e03c0"><code>6f5dac3</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3457,3 +3457,106 @@ them can stall the client but not mislead it. There is no forced update after a
 period without finality, no persistence of the store between runs, and no
 `eth_call` or transaction receipt checked against the verified header yet. It
 has not run against a mainnet beacon node.
+
+## 94. Post-quantum boxes and sealed nonces, measured for constant time
+
+**What the specification asks.** Every operation on a secret in constant time
+(requirement 13), measured and not assumed.
+
+**What this build does.** Sections 90 and 91 added two operations on secrets
+that `uol-ct` did not measure. It now has two more targets, run weekly with the
+others at 200,000 measurements:
+
+- `ml-kem-768-decapsulate`: the ML-KEM half of opening a post-quantum box. The
+  ciphertext is one made for the fixed key, so class 0 decapsulates it and
+  class 1, random keys, takes FIPS 203's implicit rejection, which must cost the
+  same. Locally, at 200,000 measurements: |t| 3.05 cropped, 1.02 raw, no leak
+  seen.
+- `chacha20poly1305-seal`: sealing a MuSig2 nonce under a fixed or a random
+  key. Locally: |t| 1.92, no leak seen.
+
+How the first target was built is part of the result. Expanding the key from
+the vault's seed inside the measured operation gave |t| 50, and one fixed key
+against a pool of random keys gave |t| 170 even on valid ciphertexts: the
+first is ML-KEM's key expansion, which samples its matrix by rejection from
+`rho`, part of the public key, so its time follows public data; the second is
+the cache, one key always warm against 256 that are not. With 256 copies of the
+fixed key beside 256 random keys, both classes reach memory alike, and the
+difference disappears. Key expansion is therefore not a target: its timing
+follows a public value, as FIPS 203 allows.
+
+**What it is not.** Measured on one machine, not proven, and blind to leaks
+smaller than the timer resolves, as for every `uol-ct` target.
+
+**Correction, the same day.** The weekly job ran `uol-ct --check` into `tee`
+without `pipefail`, so its exit code was `tee`'s and a leak could never fail it.
+The job now runs under bash with `pipefail`, and can be started on demand with a
+number of measurements and a list of targets. Its first run of the ML-KEM
+target on GitHub's runner, at 200,000 measurements, gave |t| 24.1 on cropped
+times (raw 2.3), where the development machine had given 3.05. The target mixed
+two secrets, the key and whether the ciphertext is valid, so it is now two:
+
+- `ml-kem-768-decapsulate-key`: one ciphertext, made for a third key, so every
+  key rejects it; the fixed key against random keys;
+- `ml-kem-768-decapsulate-rejection`: the fixed key, decapsulating valid
+  ciphertexts against the same with one byte changed.
+
+At 1,000,000 measurements on the development machine, two seeds each: the key
+|t| 1.98 and 2.25, rejection |t| 6.19 and 4.34, signs changing between runs.
+On GitHub's runner, one run: the key |t| 14.8 (raw 4.54), rejection |t| 23.6
+(raw 3.73), both above the threshold of 10, a difference of about 13 ns in
+14 µs. RustCrypto's `ml-kem` 0.3.8 computes both the real and the rejection key
+and picks one with `ct_select` after a `ct_eq`, with its public matrix cached,
+so the code shows no branch on a secret; data-dependent frequency changes
+(Hertzbleed) or the runner's own behaviour may explain it, and nothing here
+proves either. Until the cause is found, ML-KEM decapsulation is not called
+constant time, the targets stay in the weekly job, and the job fails while they
+do. Exploiting it would take an attacker who can have the vault open many boxes
+of their choosing and time each opening.
+
+## 95. An EVM transaction and its receipt, proven from the block's roots
+
+**What the specification asks.** Light clients and direct-to-node reads that
+believe the node on nothing (requirements 5 and 16): "did my payment go
+through?" answered by proof.
+
+**What this build does.** `inclusion(node, txid)` proved Bitcoin transactions
+only (section 52); an EVM transaction's receipt was the node's word, through
+`wait_tx`. Now `inclusion(node, txhash)` on an EVM chain asks the node for the
+transaction's block with every transaction in it, and for the block's receipts
+(`eth_getBlockReceipts`, or each receipt where a node lacks it), and checks:
+
+- the block's fields hash to its hash;
+- each transaction, encoded again from its fields by its EIP-2718 type (legacy,
+  access list, EIP-1559, blob and EIP-7702), hashes to the hash the node gave,
+  and all of them rebuild the block's transactions root in a Merkle Patricia
+  trie keyed by index, so the transaction sits at its index in that block;
+- every receipt, encoded again, rebuilds the receipts root, so the status
+  (`success` or `reverted`), the gas the transaction used and its logs are the
+  block's own.
+
+With `{"beacon": node, "checkpoint": root}`, the consensus light client of
+section 93 runs first, and each header from its finalized execution block down
+to the transaction's is read, its hash recomputed and linked by parent hash (at
+most 8,192 blocks); `finalized` is then true and `verified` starts with
+`light_client` and `header_chain`. Codes: `UOL-PROOF-107` (a type or field UOL
+does not encode), `108` (the transactions), `109` (the receipts), `110` (the
+chain to the verified block).
+
+The proofs: the trie is checked against the Ethereum Foundation's trie vectors
+(12 cases); an EIP-1559 transaction encodes byte for byte as UOL's own signer
+builds it, by a separate path; on a block made in the tests with one
+transaction of each type, every transaction and receipt is proven, and a
+changed value, a dropped transaction, a reverted status reported as a success,
+a changed log, a missing receipt and a changed header field are each refused;
+an anchored proof walks to the verified block and is refused on a forged chain
+or a block after it. On anvil (`nodes.yml`), a UOL transfer, a legacy
+transaction, one with an access list and a contract creation that logs are
+each proven, from Python and from a program.
+
+**What it is not.** Blob and EIP-7702 transactions follow their EIPs but have
+not been met on a real node; pre-Byzantium receipts (a state root instead of a
+status) and other chains' own transaction types (an OP Stack deposit, for
+example) are refused. Without an anchor, the block's place in the chain is the
+node's word; with one, it is the sync committee's, on Ethereum only. A Solana
+transaction is not proven.
