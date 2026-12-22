@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/7eb5b4c1c65c44dc90f6fe2daf487d18d208813a/docs/phase0-spec.md"
-commit: "7eb5b4c1c65c44dc90f6fe2daf487d18d208813a"
+source: "https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/docs/phase0-spec.md"
+commit: "9482deb868f57ae7421c8a56ed8ae363741cb87b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/7eb5b4c1c65c44dc90f6fe2daf487d18d208813a/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/7eb5b4c1c65c44dc90f6fe2daf487d18d208813a"><code>7eb5b4c</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9482deb868f57ae7421c8a56ed8ae363741cb87b/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9482deb868f57ae7421c8a56ed8ae363741cb87b"><code>9482deb</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -151,6 +151,7 @@ Builtin names are localized by the same mechanism:
 | REORG | reorg | réorganisation | إعادة_تنظيم |
 | HEALTH | health | santé | صحة |
 | EXPOSURE | exposure | exposition | انكشاف |
+| SIGNATURES | signatures | signatures | تواقيع |
 | REMEMBER | remember | mémoriser | احفظ |
 | RECALL | recall | rappeler | استرجع |
 | LOOKALIKE | lookalike | ressemblante | مشابه |
@@ -332,10 +333,11 @@ Status: one construct exists. `agent name(params) mode M budget N ... end` plus
 ceiling, no access to the caller's secrets and no nesting; see
 `docs/deviations.md` section 21 for what is enforced and what is not. An agent
 keeps a memory from one run to the next with `remember(key, value)` and
-`recall(key)`, and a node reaches it through a parameter typed `node`. Five of
+`recall(key)`, and a node reaches it through a parameter typed `node`. Six of
 the specification's crypto agents ship with UOL, written in UOL: `watch(address,
 nodes)` (`surveiller`, `راقب`, the builtin's own spellings), section 102,
 `audit_curve(curves)` (`auditer_courbe`, `دقق_المنحنى`), section 103,
+`detect_attack(node, txs)` (`détecter_attaque`, `اكشف_الهجوم`), section 104,
 `reorg_guardian(node, depth)` (`gardien_reorg`, `حارس_إعادة_التنظيم`), section
 99, `scam_detector(node, address, known)` (`détecteur_arnaque`,
 `كاشف_الاحتيال`), section 100, and `pqc_migrator(node, addresses)`
