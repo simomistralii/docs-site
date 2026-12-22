@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/deviations.md"
-commit: "3a8cfa772a19ebcb3209c732e67692e6f6f4b227"
+source: "https://github.com/simomistralii/uol/blob/da666316dc4edc3b446c0e1c07341a738856df48/docs/deviations.md"
+commit: "da666316dc4edc3b446c0e1c07341a738856df48"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3a8cfa772a19ebcb3209c732e67692e6f6f4b227"><code>3a8cfa7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da666316dc4edc3b446c0e1c07341a738856df48/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da666316dc4edc3b446c0e1c07341a738856df48"><code>da66631</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -3607,3 +3607,39 @@ time; it is called "no leak seen above the noise", with the noise measured.
 **What it is not.** A measurement, not a proof. A leak smaller than the
 runner's noise for this operation (about |t| 10 at a million measurements)
 would not be seen there; the development machine sees smaller ones.
+
+## 97. The light client keeps what it verified, from one run to the next
+
+**What the specification asks.** Light clients that a user can rely on day
+after day (requirement 16).
+
+**What this build does.** Section 93's `light_client(beacon, root)` started from
+the trusted root on every run. A root must be younger than the weak
+subjectivity period (a few weeks), so a program written with one root stopped
+being safe to run a few weeks later, and every run fetched and checked every
+period since the root again. Now a run saves the store it verified (the
+finalized and optimistic headers, the current and next sync committees, and the
+participation counts) and the next run with the same chain and root carries on
+from it:
+
+- the file is `lightclient/<first 20 bytes of SHA-256(chain:root)>.json` in the
+  user's state directory (`UOL_STATE_DIR`, or `$XDG_STATE_HOME/uol`, or
+  `~/.local/state/uol`), written whole and renamed into place, readable by the
+  user alone (0600, in a 0700 directory);
+- a run that finds it asks the beacon node for no bootstrap, only for the
+  updates from the saved finalized header's period on, and checks them as
+  before; its result says `"resumed": true`;
+- a saved state for another chain, of another version, or whose headers fail
+  their checks is refused (`UOL-LC-010`), and `{"fresh": true}` starts from the
+  root again.
+
+The proofs: a second run of the same program against the test beacon node ends
+on the same verified headers, says it resumed, and never asks for the
+bootstrap; the file is 0600; `{"fresh": true}` asks for it again; and a state
+file replaced by one for another chain is refused.
+
+**What it is not.** The saved state is trusted as this machine's own record:
+someone who can write to the user's state directory can replace it, as they
+could replace the program. It is not signed or encrypted. A store that fell
+behind by more than 128 periods (about 4.5 months) needs another run to catch
+up, and nothing removes old state files.

@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/refusals.md"
-commit: "3a8cfa772a19ebcb3209c732e67692e6f6f4b227"
+source: "https://github.com/simomistralii/uol/blob/da666316dc4edc3b446c0e1c07341a738856df48/docs/refusals.md"
+commit: "da666316dc4edc3b446c0e1c07341a738856df48"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3a8cfa772a19ebcb3209c732e67692e6f6f4b227/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3a8cfa772a19ebcb3209c732e67692e6f6f4b227"><code>3a8cfa7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/da666316dc4edc3b446c0e1c07341a738856df48/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/da666316dc4edc3b446c0e1c07341a738856df48"><code>da66631</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-298 codes in 52 groups.
+299 codes in 52 groups.
 
 ## ABI
 
@@ -241,6 +241,7 @@ raises, both fail the build.
 | `UOL-LC-007` | the update tells the store nothing new | `crates/uol-signer/src/beacon.rs` |
 | `UOL-LC-008` | the verified header is from before Capella and names no execution block | `crates/uol-core/src/interp.rs` |
 | `UOL-LC-009` | the beacon node has no light client bootstrap for %s | `sidecar/uol_beacon.py` |
+| `UOL-LC-010` | the saved light client state is for another chain | `crates/uol-signer/src/beacon.rs` |
 
 ## LEX
 
