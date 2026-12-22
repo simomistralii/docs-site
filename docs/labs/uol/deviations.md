@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/deviations.md"
-commit: "3e608b4faf4555f157d636714a363ff73eff3fe1"
+source: "https://github.com/simomistralii/uol/blob/1fd734f296a2b6eddbaf127b9b7ee7715869b730/docs/deviations.md"
+commit: "1fd734f296a2b6eddbaf127b9b7ee7715869b730"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e608b4faf4555f157d636714a363ff73eff3fe1/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e608b4faf4555f157d636714a363ff73eff3fe1"><code>3e608b4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/1fd734f296a2b6eddbaf127b9b7ee7715869b730/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/1fd734f296a2b6eddbaf127b9b7ee7715869b730"><code>1fd734f</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4086,3 +4086,31 @@ are not; every example still passes.
 wallet that creates a phrase has to show it once to be written down, and the
 terminal is this machine. A program that writes the phrase where the user can
 see it can be copied from there; that is the user's screen, not the network.
+
+## 108. A diagnostic, a trace or an agent's report never repeats a secret
+
+**What was wrong.** A refusal at run time quotes the value it refused, which is
+what makes it useful: `int(phrase)` was refused with the whole recovery phrase
+in its message, on standard error and in `uol run --json`, where a CI log or a
+monitoring system would keep it. `uol dbg` printed every binding, `@secret`
+ones included (`line 4: let s = sport hamster ...`).
+
+**What this build does.** The interpreter keeps the text of every value bound
+under `@secret` in the run (each string of eight characters or more, inside a
+list or a map too) and replaces it with `[secret]`, the longest first:
+
+- in the message and the hint of the diagnostic a run ends with, so in the
+  terminal and in `--json` alike;
+- in each line of the trace `uol dbg` prints, so a copy made from the secret
+  shows as `[secret]` with whatever was added to it;
+- in the message of a failed agent's report.
+
+The proofs: `int(phrase)` fails with `"[secret]" is not an integer`, in both
+output forms, and neither the phrase nor its first two words appear; `uol dbg`
+shows `let s = [secret]` and `let y = [secret]!`.
+
+**What it is not.** `print` shows a secret, as section 107 says. Only values
+bound with `@secret` are kept: a value the program computes from a secret and
+that no longer contains its text (its length, say) is not replaced, and is not
+the secret either. A secret shorter than eight characters is not replaced,
+because it would blank ordinary words in every message.
