@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/README.md"
-commit: "9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"
+source: "https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/README.md"
+commit: "474b5eb3c036b1d09a3431650308cee0e35953d6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0"><code>9796cee</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/474b5eb3c036b1d09a3431650308cee0e35953d6"><code>474b5eb</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -26,8 +26,9 @@ nothing that exists only as a documented refusal.
 What is here: a Rust lexer, parser, canonical AST, semantic checker and
 interpreter; every address decoded in full before it is signed or read; real raw
 transactions on regtest, anvil and a Solana validator; PCC certificates for the
-arithmetic fragment; agents in a sandbox; and the `fmt`/`dbg`/`pkg`/`lsp`
-tooling, with a Python sidecar for every socket and a Rust signer (`k256`,
+arithmetic fragment; agents in a sandbox, with a memory kept between runs, and
+`reorg_guardian`, the first of the specification's crypto agents, written in
+UOL; and the `fmt`/`dbg`/`pkg`/`lsp` tooling, with a Python sidecar for every socket and a Rust signer (`k256`,
 `ed25519-dalek`) for every secret. Every block the `uol` process frees is wiped
 first, and on Linux it writes no core file and no other process can read it.
 Every gap is written down: [`docs/deviations.md`](deviations.md) one decision
@@ -105,21 +106,21 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/SPEC.md`](SPEC.md) | the specification and its addenda |
 | [`docs/deviations.md`](deviations.md) | every deviation, and why |
 | [`docs/PROVENANCE.md`](PROVENANCE.md) | who decides each chain's identity, who carries it, what was proven |
-| [`docs/refusals.md`](refusals.md) | all 304 refusal codes, generated from the code |
+| [`docs/refusals.md`](refusals.md) | all 307 refusal codes, generated from the code |
 | [`docs/orchestra.md`](orchestra.md) | the demo stack in one command |
 | [`docs/fr/index.md`](fr/index.md) · [`docs/ar/index.md`](ar/index.md) | the essentials in French and Arabic |
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/CHANGELOG.md) | what changed in each release |
 
 ## License
 
 Apache-2.0, as the specification asks for the compiler and its tooling: the
 compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
-and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/NOTICE).
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/NOTICE).
 
 The standard library stays MIT, as the specification asks: its backends are the
-lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/9796ceeeecddb1d6c3cfa99f8fa5e8d1f7a038f0/vendor/VENDOR.md), each with its own
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/474b5eb3c036b1d09a3431650308cee0e35953d6/vendor/VENDOR.md), each with its own
 MIT licence. Releases up to and including 0.2.0 were MIT and stay so.
