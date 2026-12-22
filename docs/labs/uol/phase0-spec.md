@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/8a8d9690ffc36c153463bc2ecb2c07ddecd7a45e/docs/phase0-spec.md"
-commit: "8a8d9690ffc36c153463bc2ecb2c07ddecd7a45e"
+source: "https://github.com/simomistralii/uol/blob/7eb5b4c1c65c44dc90f6fe2daf487d18d208813a/docs/phase0-spec.md"
+commit: "7eb5b4c1c65c44dc90f6fe2daf487d18d208813a"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8a8d9690ffc36c153463bc2ecb2c07ddecd7a45e/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8a8d9690ffc36c153463bc2ecb2c07ddecd7a45e"><code>8a8d969</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/7eb5b4c1c65c44dc90f6fe2daf487d18d208813a/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/7eb5b4c1c65c44dc90f6fe2daf487d18d208813a"><code>7eb5b4c</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -332,9 +332,10 @@ Status: one construct exists. `agent name(params) mode M budget N ... end` plus
 ceiling, no access to the caller's secrets and no nesting; see
 `docs/deviations.md` section 21 for what is enforced and what is not. An agent
 keeps a memory from one run to the next with `remember(key, value)` and
-`recall(key)`, and a node reaches it through a parameter typed `node`. Four of
+`recall(key)`, and a node reaches it through a parameter typed `node`. Five of
 the specification's crypto agents ship with UOL, written in UOL: `watch(address,
 nodes)` (`surveiller`, `راقب`, the builtin's own spellings), section 102,
+`audit_curve(curves)` (`auditer_courbe`, `دقق_المنحنى`), section 103,
 `reorg_guardian(node, depth)` (`gardien_reorg`, `حارس_إعادة_التنظيم`), section
 99, `scam_detector(node, address, known)` (`détecteur_arnaque`,
 `كاشف_الاحتيال`), section 100, and `pqc_migrator(node, addresses)`
