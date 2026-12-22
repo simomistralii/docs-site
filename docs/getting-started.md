@@ -40,15 +40,15 @@ The Python labs need Python 3.10 or newer; walletlab needs Node.js, and orchestr
 | [np-lab](labs/np-lab/index.md) | `pip install np-hard-lab` | Python 3.10+ |
 | [pcc-lab](labs/pcc-lab/index.md) | `pip install pcc-lab` | Python 3.10+ |
 | [ecdlp-lab](labs/ecdlp-lab/index.md) | `pip install ecdlp-lab` | Python 3.10+ |
-| [curvecheck](labs/curvecheck/index.md) | `python -m curvecheck report` (from a clone) | Python 3.10+ |
+| [curvecheck](labs/curvecheck/index.md) | `pip install curvecheck` | Python 3.10+ |
 | [hd-wallet-lab](labs/hd-wallet-lab/index.md) | `pip install hd-wallet-lab` | Python 3.10+ |
 | [walletlab](labs/walletlab/index.md) | `npm install && npm run dev` (from a clone) | Node.js |
 | [watchlab](labs/watchlab/index.md) | `pip install watchlab` | Python 3.10+ |
 | [chainlab](labs/chainlab/index.md) | `pip install chainlab` | Python 3.10+ |
-| [explorerlab](labs/explorerlab/index.md) | `explorerlab serve` (from a clone) | Python 3.10+ |
-| [registry-lab](labs/registry-lab/index.md) | `pip install git+https://github.com/simomistralii/registry-lab` | Python 3.10+ |
-| [rpc-mesh](labs/rpc-mesh/index.md) | `pip install git+https://github.com/simomistralii/rpc-mesh` | Python 3.10+ |
-| [indexer-lab](labs/indexer-lab/index.md) | `pip install git+https://github.com/simomistralii/indexer-lab` | Python 3.10+ |
+| [explorerlab](labs/explorerlab/index.md) | `pip install explorerlab` | Python 3.10+ |
+| [registry-lab](labs/registry-lab/index.md) | `pip install registry-lab` | Python 3.10+ |
+| [rpc-mesh](labs/rpc-mesh/index.md) | `pip install rpc-mesh` | Python 3.10+ |
+| [indexer-lab](labs/indexer-lab/index.md) | `pip install "indexer-lab[fast]"` | Python 3.10+ |
 | [orchestra-lab](labs/orchestra-lab/index.md) | `./orchestra demo` (from a clone) | Docker with Compose v2, x86-64 |
 | [uol](labs/uol/index.md) | `cargo build --release` (Rust 1.75+ and Python 3.10+; no network access needed to build) | Python 3.10+ |
 <!-- install:end -->

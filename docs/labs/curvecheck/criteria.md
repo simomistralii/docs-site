@@ -1,11 +1,11 @@
 ---
 title: "The criteria"
 lab: "curvecheck"
-source: "https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/docs/criteria.md"
-commit: "a4d829636c9e87cbd8226880ccf9b670f5472c67"
+source: "https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/docs/criteria.md"
+commit: "f8211f1b2a5dce6d917a060235c89a38bdfa3682"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/docs/criteria.md"><code>simomistralii/curvecheck/docs/criteria.md</code></a> at commit <a href="https://github.com/simomistralii/curvecheck/tree/a4d829636c9e87cbd8226880ccf9b670f5472c67"><code>a4d8296</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/docs/criteria.md"><code>simomistralii/curvecheck/docs/criteria.md</code></a> at commit <a href="https://github.com/simomistralii/curvecheck/tree/f8211f1b2a5dce6d917a060235c89a38bdfa3682"><code>f8211f1</code></a>. This page is a copy: the repository is the source of truth.</div>
 # The criteria
 
 Thirteen checks per curve. Each says whether the answer was **computed** here or **cited** from a

@@ -1,11 +1,11 @@
 ---
 title: "indexer-lab"
 lab: "indexer-lab"
-source: "https://github.com/simomistralii/indexer-lab/blob/de973c3728cb3ce589d7d6b71d8b748ffb2544bb/README.md"
-commit: "de973c3728cb3ce589d7d6b71d8b748ffb2544bb"
+source: "https://github.com/simomistralii/indexer-lab/blob/fe8331f4acf02b8fdca8802abf67c456b04a04d8/README.md"
+commit: "fe8331f4acf02b8fdca8802abf67c456b04a04d8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/indexer-lab/blob/de973c3728cb3ce589d7d6b71d8b748ffb2544bb/README.md"><code>simomistralii/indexer-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb"><code>de973c3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/indexer-lab/blob/fe8331f4acf02b8fdca8802abf67c456b04a04d8/README.md"><code>simomistralii/indexer-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/indexer-lab/tree/fe8331f4acf02b8fdca8802abf67c456b04a04d8"><code>fe8331f</code></a>. This page is a copy: the repository is the source of truth.</div>
 <p align="center" markdown="1">
   <img src="assets/banner.svg" alt="indexer-lab: blocks from your own nodes, checked before they are stored, into a local index" width="100%">
 </p>
@@ -17,7 +17,7 @@ commit: "de973c3728cb3ce589d7d6b71d8b748ffb2544bb"
   <img alt="Explorers and hosted APIs: none" src="https://img.shields.io/badge/explorers%20%26%20hosted%20APIs-none-fb7185">
   <img alt="Chains: EVM, Bitcoin, Litecoin, Dogecoin, Solana" src="https://img.shields.io/badge/chains-EVM%20%C2%B7%20BTC%20%C2%B7%20LTC%20%C2%B7%20DOGE%20%C2%B7%20SOL-34d399">
   <img alt="Typed: mypy clean" src="https://img.shields.io/badge/typing-mypy%20clean-2a6db2">
-  <a href="https://github.com/simomistralii/indexer-lab/blob/de973c3728cb3ce589d7d6b71d8b748ffb2544bb/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/simomistralii/indexer-lab/blob/fe8331f4acf02b8fdca8802abf67c456b04a04d8/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center" markdown="1">
@@ -64,14 +64,14 @@ chain identity and token ABIs from [registry-lab](../registry-lab/index.md).
 | **Resumes** | each batch is one SQLite transaction; a crash leaves the index at the last whole batch |
 | **Gives you** | a Python API, a CLI, and a read-only local HTTP API for [explorerlab](../explorerlab/index.md) |
 | **Depends on** | registry-lab and rpc-mesh; [pycryptodome, coincurve and PyNaCl](#speed) optional, for speed |
-| **Tested by** | 235 tests: recorded answers from a real geth node, Bitcoin Core's and Dogecoin Core's own test vectors, RFC 8032, and fake nodes for every family that lie, fork and fall behind on purpose |
+| **Tested by** | 282 tests: recorded answers from a real geth node, Bitcoin Core's and Dogecoin Core's own test vectors, RFC 8032, and fake nodes for every family that lie, fork and fall behind on purpose |
 
 ## Quick start
 
-indexer-lab is not on PyPI. Install it from this repository:
+indexer-lab is on PyPI:
 
 ```console
-$ pip install "indexer-lab[fast] @ git+https://github.com/simomistralii/indexer-lab"
+$ pip install "indexer-lab[fast]"
 ```
 
 Point it at your node (or nodes), in `indexer.json`:

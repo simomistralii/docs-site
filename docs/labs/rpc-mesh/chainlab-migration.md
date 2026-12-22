@@ -1,11 +1,11 @@
 ---
 title: "Moving chainlab onto rpc-mesh"
 lab: "rpc-mesh"
-source: "https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/docs/chainlab-migration.md"
-commit: "20583d264b7b5fe32d250f83d67ae63b7eb9341e"
+source: "https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/docs/chainlab-migration.md"
+commit: "3d48d61c13235f3037c8ca61691d600b16be3d2b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/docs/chainlab-migration.md"><code>simomistralii/rpc-mesh/docs/chainlab-migration.md</code></a> at commit <a href="https://github.com/simomistralii/rpc-mesh/tree/20583d264b7b5fe32d250f83d67ae63b7eb9341e"><code>20583d2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/docs/chainlab-migration.md"><code>simomistralii/rpc-mesh/docs/chainlab-migration.md</code></a> at commit <a href="https://github.com/simomistralii/rpc-mesh/tree/3d48d61c13235f3037c8ca61691d600b16be3d2b"><code>3d48d61</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Moving chainlab onto rpc-mesh
 
 chainlab keeps its own fallback and quorum today, in `src/chainlab/endpoints.py`

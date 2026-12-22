@@ -1,11 +1,11 @@
 ---
 title: "registry-lab"
 lab: "registry-lab"
-source: "https://github.com/simomistralii/registry-lab/blob/18df3e9e5fcbccf15d9d39b1634ff053a2943430/README.md"
-commit: "18df3e9e5fcbccf15d9d39b1634ff053a2943430"
+source: "https://github.com/simomistralii/registry-lab/blob/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4/README.md"
+commit: "a7f70ecdead6f2b2ddcfb9394486ebf63de46af4"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/registry-lab/blob/18df3e9e5fcbccf15d9d39b1634ff053a2943430/README.md"><code>simomistralii/registry-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/registry-lab/tree/18df3e9e5fcbccf15d9d39b1634ff053a2943430"><code>18df3e9</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/registry-lab/blob/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4/README.md"><code>simomistralii/registry-lab/README.md</code></a> at commit <a href="https://github.com/simomistralii/registry-lab/tree/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4"><code>a7f70ec</code></a>. This page is a copy: the repository is the source of truth.</div>
 <p align="center" markdown="1">
   <img src="assets/banner.svg" alt="registry-lab: every chain in a ring around one registry, every fact cited" width="100%">
 </p>
@@ -14,7 +14,7 @@ commit: "18df3e9e5fcbccf15d9d39b1634ff053a2943430"
   <a href="https://github.com/simomistralii/registry-lab/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/simomistralii/registry-lab/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/simomistralii/registry-lab/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/simomistralii/registry-lab/actions/workflows/codeql.yml/badge.svg"></a>
   <a href="https://github.com/simomistralii/registry-lab/actions/workflows/verify-sources.yml"><img alt="sources verified" src="https://github.com/simomistralii/registry-lab/actions/workflows/verify-sources.yml/badge.svg"></a>
-  <a href="https://github.com/simomistralii/registry-lab/blob/18df3e9e5fcbccf15d9d39b1634ff053a2943430/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/simomistralii/registry-lab/blob/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Runtime dependencies: none" src="https://img.shields.io/badge/runtime%20dependencies-none-2ee6d6">
   <img alt="Network at runtime: none" src="https://img.shields.io/badge/network%20at%20runtime-none-9b6bff">
   <img alt="Typed: mypy strict" src="https://img.shields.io/badge/typing-mypy%20strict-4c8dff">
@@ -62,7 +62,7 @@ can be re-derived, the tests derive it again.
 ## Quick start
 
 ```console
-$ pip install git+https://github.com/simomistralii/registry-lab
+$ pip install registry-lab
 $ registry-lab show polygon
 name          Polygon PoS
 key           polygon (aliases: matic, pol, polygon-pos)

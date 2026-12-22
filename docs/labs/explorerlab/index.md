@@ -1,11 +1,11 @@
 ---
 title: "explorerlab"
 lab: "explorerlab"
-source: "https://github.com/simomistralii/explorerlab/blob/c32899bbf37db37f720b3593acef08eb2c5dd2d5/README.md"
-commit: "c32899bbf37db37f720b3593acef08eb2c5dd2d5"
+source: "https://github.com/simomistralii/explorerlab/blob/ddad175a150e14be17423a08cf526d09949b1e29/README.md"
+commit: "ddad175a150e14be17423a08cf526d09949b1e29"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/explorerlab/blob/c32899bbf37db37f720b3593acef08eb2c5dd2d5/README.md"><code>simomistralii/explorerlab/README.md</code></a> at commit <a href="https://github.com/simomistralii/explorerlab/tree/c32899bbf37db37f720b3593acef08eb2c5dd2d5"><code>c32899b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/explorerlab/blob/ddad175a150e14be17423a08cf526d09949b1e29/README.md"><code>simomistralii/explorerlab/README.md</code></a> at commit <a href="https://github.com/simomistralii/explorerlab/tree/ddad175a150e14be17423a08cf526d09949b1e29"><code>ddad175</code></a>. This page is a copy: the repository is the source of truth.</div>
 <div align="center" markdown="1">
 
 <img src="_files/assets/banner.svg" alt="explorerlab: a trustless multi-chain block explorer that reads only from your own nodes" width="100%">
@@ -70,17 +70,19 @@ and does not fork the adapters.
 
 ## ⟡ Quick start
 
-explorerlab is not on PyPI: install it from this repository. It needs
-[chainlab](https://pypi.org/project/chainlab/) 0.3.0 or later, which pip fetches.
+explorerlab is on PyPI. `pip install explorerlab` gives you the CLI, the JSON
+API and the browser UI, and pip fetches
+[chainlab](https://pypi.org/project/chainlab/) 0.3.0 or later with it.
 
 ```bash
-git clone https://github.com/simomistralii/explorerlab
-cd explorerlab
-pip install -e .                 # also installs chainlab>=0.3.0
-cd web && npm ci && npm run build && cd ..
+pip install explorerlab
 cp explorerlab.example.json explorerlab.json   # then edit the endpoints
 explorerlab check --config explorerlab.json    # asks each node for its height
 explorerlab serve --config explorerlab.json    # http://127.0.0.1:8090
+
+# from a checkout instead, if you want to change the code:
+git clone https://github.com/simomistralii/explorerlab
+cd explorerlab && pip install -e . && cd web && npm ci && npm run build && cd ..
 ```
 
 `python -m explorerlab` works as well as the `explorerlab` command.
@@ -111,6 +113,12 @@ An installed wheel serves the page from inside the package; a checkout serves
 `web/dist`; `--web-root` or `$EXPLORERLAB_WEB` overrides both. CI builds the
 wheel this way, installs it into a clean environment and runs the end-to-end
 tests against it.
+
+What that means for you: a wheel built this way, and the sdist built from the
+same tree, both carry the built page, so an install of the package needs no node
+and no npm. A wheel or sdist built from a checkout that has not run
+`bundle_web.py` carries no page at all, and `serve` refuses to start with the
+missing path and the build command rather than serving a blank screen.
 
 </details>
 

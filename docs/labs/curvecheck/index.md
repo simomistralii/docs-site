@@ -1,11 +1,11 @@
 ---
 title: "curvecheck"
 lab: "curvecheck"
-source: "https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/README.md"
-commit: "a4d829636c9e87cbd8226880ccf9b670f5472c67"
+source: "https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/README.md"
+commit: "f8211f1b2a5dce6d917a060235c89a38bdfa3682"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/README.md"><code>simomistralii/curvecheck/README.md</code></a> at commit <a href="https://github.com/simomistralii/curvecheck/tree/a4d829636c9e87cbd8226880ccf9b670f5472c67"><code>a4d8296</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/README.md"><code>simomistralii/curvecheck/README.md</code></a> at commit <a href="https://github.com/simomistralii/curvecheck/tree/f8211f1b2a5dce6d917a060235c89a38bdfa3682"><code>f8211f1</code></a>. This page is a copy: the repository is the source of truth.</div>
 <p align="center" markdown="1">
   <img src="assets/banner.svg" alt="curvecheck: P-521's seed flows through SHA-1 into its coefficient, and six curves are scored against thirteen criteria" width="100%">
 </p>
@@ -13,7 +13,7 @@ commit: "a4d829636c9e87cbd8226880ccf9b670f5472c67"
 <p align="center" markdown="1">
   <a href="https://github.com/simomistralii/curvecheck/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/simomistralii/curvecheck/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/simomistralii/curvecheck/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/simomistralii/curvecheck/actions/workflows/codeql.yml/badge.svg"></a>
-  <a href="https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10%20%E2%80%93%203.13-2a6db2">
   <img alt="Dependencies: standard library only" src="https://img.shields.io/badge/dependencies-stdlib%20only-22c79a">
   <img alt="selftest: 38 published answers" src="https://img.shields.io/badge/selftest-38%20published%20answers-3ad1e6">
@@ -84,6 +84,12 @@ claim is the whole point. See [`docs/p521-claim.md`](p521-claim.md) and
 computed, cites what cannot, and says which is which. Nothing here breaks a curve, and nothing
 here proves one safe.
 
+**What it does, and does not do.** It re-derives each curve's parameters from its published seed,
+scores them against the SafeCurves criteria, and prints what the best known attack on each curve
+would cost in group operations (2^125 to 2^260 at these sizes). It ships no attack: no key is
+recovered at any real size, and a strong verdict means no published attack in that cost model
+beats the generic bound, not that the curve is proven safe.
+
 ## What it finds
 
 <p align="center" markdown="1">
@@ -151,10 +157,10 @@ P-521: 34905 outcomes reveal at most 15.09 bits; rho cost falls from 2^260.3 to 
 
 ## Install and run
 
-curvecheck is not on PyPI yet. Install it from GitHub:
+curvecheck is on PyPI:
 
 ```
-pip install "git+https://github.com/simomistralii/curvecheck"
+pip install curvecheck
 curvecheck report                 # the whole evaluation
 curvecheck report --format markdown  # the verdict table as Markdown
 curvecheck curve P-521            # one curve, in full
@@ -254,7 +260,7 @@ tests/           unit, regression, README and end-to-end tests
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/CONTRIBUTING.md). The short version: every number in the report must
+See [`CONTRIBUTING.md`](https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/CONTRIBUTING.md). The short version: every number in the report must
 either be computed in the package or cited with a URL, and the selftest must pass.
 
 ## Licence

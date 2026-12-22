@@ -1,11 +1,11 @@
 ---
 title: "rpc-mesh"
 lab: "rpc-mesh"
-source: "https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/README.md"
-commit: "20583d264b7b5fe32d250f83d67ae63b7eb9341e"
+source: "https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/README.md"
+commit: "3d48d61c13235f3037c8ca61691d600b16be3d2b"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/README.md"><code>simomistralii/rpc-mesh/README.md</code></a> at commit <a href="https://github.com/simomistralii/rpc-mesh/tree/20583d264b7b5fe32d250f83d67ae63b7eb9341e"><code>20583d2</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/README.md"><code>simomistralii/rpc-mesh/README.md</code></a> at commit <a href="https://github.com/simomistralii/rpc-mesh/tree/3d48d61c13235f3037c8ca61691d600b16be3d2b"><code>3d48d61</code></a>. This page is a copy: the repository is the source of truth.</div>
 <p align="center" markdown="1">
   <img src="assets/banner.svg" alt="rpc-mesh: many nodes in, health-checked, verified and outvoted, one answer out" width="100%">
 </p>
@@ -17,7 +17,7 @@ commit: "20583d264b7b5fe32d250f83d67ae63b7eb9341e"
   <img alt="Runtime dependencies: none" src="https://img.shields.io/badge/runtime%20deps-0-34d399">
   <img alt="Hosted RPC and explorers: refused" src="https://img.shields.io/badge/hosted%20RPC%20%26%20explorers-refused-fb7185">
   <img alt="Typed: mypy clean" src="https://img.shields.io/badge/typing-mypy%20clean-2a6db2">
-  <a href="https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center" markdown="1">
@@ -56,19 +56,19 @@ refused hosts is enforced in code before a socket opens.
 | **Chains** | Bitcoin family, EVM, Solana: 24 built in, more from a registry file or [registry-lab](../registry-lab/index.md) |
 | **Gives you** | a Python API, a CLI where every command takes `--json`, and a local JSON-RPC endpoint per chain |
 | **Depends on** | nothing at runtime: the standard library only |
-| **Tested by** | 260 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
+| **Tested by** | 270 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
 
 ## Quick start
 
-rpc-mesh is not on PyPI. Install it from this repository:
+rpc-mesh is on PyPI:
 
 ```console
-$ pip install git+https://github.com/simomistralii/rpc-mesh
+$ pip install rpc-mesh
 $ rpc-mesh --version
 rpc-mesh 0.1.0
 ```
 
-Write a config with the nodes you run (see [`examples/mesh.json`](https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/examples/mesh.json)):
+Write a config with the nodes you run (see [`examples/mesh.json`](https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/examples/mesh.json)):
 
 ```json
 {
@@ -113,7 +113,7 @@ tx_hash = mesh.send("eth_sendRawTransaction", "0x02f8…")   # one node, never r
 ## What the mesh decides
 
 This is the scenario the banner is drawn from: eight fake nodes from
-[`tools/fakenode.py`](https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/tools/fakenode.py) behind one mesh, five of them bad.
+[`tools/fakenode.py`](https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/tools/fakenode.py) behind one mesh, five of them bad.
 `tools/figures.py` runs it and writes this block, and a test fails if the
 block and the code ever disagree.
 
@@ -258,9 +258,18 @@ are recomputed from their published block headers by a test.
 
 Add your own in the config (`"chain": {"family": "evm", "chain_id": 1337}`),
 from a bundle file (`"registry": "chains.json"`), or from any object with a
-`chain(key)` method. That last one is how
-[registry-lab](../registry-lab/index.md) plugs in, without
-rpc-mesh importing it:
+`chain(key)` method. A bundle can be the file `registry-lab export` writes
+(format `registry-lab/1`): each chain's genesis hash, genesis block and Bitcoin
+network name become the same identity checks registry-lab itself runs.
+
+```console
+$ registry-lab export --out chains.json
+$ rpc-mesh chains --registry chains.json
+```
+
+The object route is how
+[registry-lab](../registry-lab/index.md) plugs in from
+Python, without rpc-mesh importing it:
 
 ```python
 from rpcmesh.chains import from_registry
@@ -320,5 +329,5 @@ $ python tools/figures.py            # redraw docs/assets/*.svg and the README b
 $ python tools/fakenode.py --behaviour lying --port 9545   # a misbehaving node to play with
 ```
 
-MIT licensed. See [SECURITY.md](https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/SECURITY.md) to report a problem and
-[CONTRIBUTING.md](https://github.com/simomistralii/rpc-mesh/blob/20583d264b7b5fe32d250f83d67ae63b7eb9341e/CONTRIBUTING.md) to help.
+MIT licensed. See [SECURITY.md](https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/SECURITY.md) to report a problem and
+[CONTRIBUTING.md](https://github.com/simomistralii/rpc-mesh/blob/3d48d61c13235f3037c8ca61691d600b16be3d2b/CONTRIBUTING.md) to help.

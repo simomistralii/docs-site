@@ -1,11 +1,11 @@
 ---
 title: "Defects in FIPS 186-5 and SP 800-186"
 lab: "curvecheck"
-source: "https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/docs/standards-errata.md"
-commit: "a4d829636c9e87cbd8226880ccf9b670f5472c67"
+source: "https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/docs/standards-errata.md"
+commit: "f8211f1b2a5dce6d917a060235c89a38bdfa3682"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/curvecheck/blob/a4d829636c9e87cbd8226880ccf9b670f5472c67/docs/standards-errata.md"><code>simomistralii/curvecheck/docs/standards-errata.md</code></a> at commit <a href="https://github.com/simomistralii/curvecheck/tree/a4d829636c9e87cbd8226880ccf9b670f5472c67"><code>a4d8296</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/curvecheck/blob/f8211f1b2a5dce6d917a060235c89a38bdfa3682/docs/standards-errata.md"><code>simomistralii/curvecheck/docs/standards-errata.md</code></a> at commit <a href="https://github.com/simomistralii/curvecheck/tree/f8211f1b2a5dce6d917a060235c89a38bdfa3682"><code>f8211f1</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Defects in FIPS 186-5 and SP 800-186
 
 The posts that carry the P-521 backdoor claim also cite specific errors in the two

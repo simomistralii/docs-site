@@ -1,11 +1,11 @@
 ---
 title: "Data format"
 lab: "registry-lab"
-source: "https://github.com/simomistralii/registry-lab/blob/18df3e9e5fcbccf15d9d39b1634ff053a2943430/docs/data-format.md"
-commit: "18df3e9e5fcbccf15d9d39b1634ff053a2943430"
+source: "https://github.com/simomistralii/registry-lab/blob/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4/docs/data-format.md"
+commit: "a7f70ecdead6f2b2ddcfb9394486ebf63de46af4"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/registry-lab/blob/18df3e9e5fcbccf15d9d39b1634ff053a2943430/docs/data-format.md"><code>simomistralii/registry-lab/docs/data-format.md</code></a> at commit <a href="https://github.com/simomistralii/registry-lab/tree/18df3e9e5fcbccf15d9d39b1634ff053a2943430"><code>18df3e9</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/registry-lab/blob/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4/docs/data-format.md"><code>simomistralii/registry-lab/docs/data-format.md</code></a> at commit <a href="https://github.com/simomistralii/registry-lab/tree/a7f70ecdead6f2b2ddcfb9394486ebf63de46af4"><code>a7f70ec</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Data format
 
 The registry is the JSON under `src/registrylab/data/`. JSON schemas for the two file kinds are in

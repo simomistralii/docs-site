@@ -1,11 +1,11 @@
 ---
 title: "What explorerlab would use"
 lab: "indexer-lab"
-source: "https://github.com/simomistralii/indexer-lab/blob/de973c3728cb3ce589d7d6b71d8b748ffb2544bb/docs/explorerlab.md"
-commit: "de973c3728cb3ce589d7d6b71d8b748ffb2544bb"
+source: "https://github.com/simomistralii/indexer-lab/blob/fe8331f4acf02b8fdca8802abf67c456b04a04d8/docs/explorerlab.md"
+commit: "fe8331f4acf02b8fdca8802abf67c456b04a04d8"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/indexer-lab/blob/de973c3728cb3ce589d7d6b71d8b748ffb2544bb/docs/explorerlab.md"><code>simomistralii/indexer-lab/docs/explorerlab.md</code></a> at commit <a href="https://github.com/simomistralii/indexer-lab/tree/de973c3728cb3ce589d7d6b71d8b748ffb2544bb"><code>de973c3</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/indexer-lab/blob/fe8331f4acf02b8fdca8802abf67c456b04a04d8/docs/explorerlab.md"><code>simomistralii/indexer-lab/docs/explorerlab.md</code></a> at commit <a href="https://github.com/simomistralii/indexer-lab/tree/fe8331f4acf02b8fdca8802abf67c456b04a04d8"><code>fe8331f</code></a>. This page is a copy: the repository is the source of truth.</div>
 # What explorerlab would use
 
 explorerlab reads only the user's own nodes, so today it cannot list an
