@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/99b9776aa2132699d402cda1a39ea644a6c79619/docs/refusals.md"
-commit: "99b9776aa2132699d402cda1a39ea644a6c79619"
+source: "https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/refusals.md"
+commit: "0dc916ad037e571cab024c06f82ecc6598cb23f7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/99b9776aa2132699d402cda1a39ea644a6c79619/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/99b9776aa2132699d402cda1a39ea644a6c79619"><code>99b9776</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0dc916ad037e571cab024c06f82ecc6598cb23f7"><code>0dc916a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-319 codes in 54 groups.
+321 codes in 54 groups.
 
 ## ABI
 
@@ -346,6 +346,7 @@ raises, both fail the build.
 | `UOL-PARSE-010` | unexpected {} in an annotation argument | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-011` | an annotation must precede let or fn, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-012` | expected a positive step budget, found {} | `crates/uol-core/src/parser.rs` |
+| `UOL-PARSE-013` | this is nested more than {} deep | `crates/uol-core/src/parser.rs` |
 
 ## PATCH
 
@@ -470,6 +471,7 @@ raises, both fail the build.
 | `UOL-RUN-013` | signatures' second argument must be a list of transaction hashes, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-014` | account_proof's slots must be a list, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-015` | integer overflow: {} {:?} {} does not fit in a 64-bit Int | `crates/uol-core/src/interp.rs` |
+| `UOL-RUN-016` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-RUN-020` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_c.rs` |
 
 ## SCAM
