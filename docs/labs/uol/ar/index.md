@@ -1,11 +1,11 @@
 ---
 title: "UOL بالعربية: الأساسيات"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/ar/index.md"
-commit: "b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"
+source: "https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/ar/index.md"
+commit: "ea30e381617432300a720db93c56634f26209171"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/ar/index.md"><code>simomistralii/uol/docs/ar/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"><code>b292548</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/ar/index.md"><code>simomistralii/uol/docs/ar/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ea30e381617432300a720db93c56634f26209171"><code>ea30e38</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL بالعربية: الأساسيات
 
 UOL (لغة واحدة للجميع) لغة لكتابة المحافظ والعمليات على السلاسل: ملف مصدري واحد
