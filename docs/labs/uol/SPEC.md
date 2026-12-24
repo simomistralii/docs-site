@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/SPEC.md"
-commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
+source: "https://github.com/simomistralii/uol/blob/8aa534a49fc9aefc2fedde4c3ab822456ee17582/docs/SPEC.md"
+commit: "8aa534a49fc9aefc2fedde4c3ab822456ee17582"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8aa534a49fc9aefc2fedde4c3ab822456ee17582/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8aa534a49fc9aefc2fedde4c3ab822456ee17582"><code>8aa534a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -100,8 +100,15 @@ is a property a reader can check by reading one line.
 
 ## 5. Type names
 
-Every name in the owner's list is recognised by the type checker. Implemented
-types are enforced. Types that are recognised but not implemented are refused
+Every name in the owner's list is recognised by the type checker, on a `let`,
+a parameter and a function's result alike. The value types (`Int`, `Float`,
+`Str`, `Bool`, `List`, `Map`, `Node`) are enforced where a value is bound: a
+`let`, a later assignment to it, each argument of a call and what a function
+returns, including a function with a declared result that ends without a
+`return`. A value of another type is refused with `UOL-TYPE-003`; an Int given
+to a `Float` widens, as arithmetic does. The nominal types (`Address`,
+`Signature`, ...) name what a value is for; the builtins that take one check its
+contents. Types that are recognised but not implemented are refused
 with `UOL-TYPE-002`, whose message says the type exists in the specification and
 is not implemented in this build. `uol types` prints the two lists.
 
