@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/SPEC.md"
-commit: "0dc916ad037e571cab024c06f82ecc6598cb23f7"
+source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/SPEC.md"
+commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0dc916ad037e571cab024c06f82ecc6598cb23f7"><code>0dc916a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -235,7 +235,7 @@ backend:
 | `UOL-CODEGEN-003` | an agent or `spawn`: the sandbox is not emitted |
 | `UOL-CODEGEN-004` | a secure zone or entropy: key material never reaches this backend |
 | `UOL-CODEGEN-005` | `mode sign`: signing and broadcasting are not compiled |
-| `UOL-CODEGEN-011` | a function: the WebAssembly backend emits no frames |
+| `UOL-CODEGEN-011` | `--target wasm`: a function without declared Int or Bool parameters and result, one that can end without `return`, or one declared inside a block |
 | `UOL-CODEGEN-012` | a string, float, list, map or `for`: no memory model |
 | `UOL-CODEGEN-013` | a name with no local slot |
 | `UOL-CODEGEN-014` | `--target wasm` without `--out`: it writes a binary |
@@ -258,9 +258,15 @@ a test runs both and compares the output line for line.
 64-bit integers and booleans, checked arithmetic (a result that does not fit
 traps where the interpreter refuses with `UOL-RUN-015`), comparisons, `and` and
 `or` that short-circuit, `not`, `if`, `while` with block scoping, assignment,
-`assert` (a failed assertion traps) and `print` of an Int through one host
-import, `env.print(i64)`. A Bool is not printed (it would print `1`), and a name
-keeps the type it was declared with (`UOL-CODEGEN-025`).
+`assert` (a failed assertion traps), functions and `print` of an Int through one
+host import, `env.print(i64)`. A Bool is not printed (it would print `1`), and a
+name keeps the type it was declared with (`UOL-CODEGEN-025`). A function declared
+at the top with Int or Bool parameters and an Int or Bool result is a WebAssembly
+function of i64s; functions may call each other and themselves, and a chain of
+more than 1,000 calls traps where the interpreter refuses with `UOL-RUN-016`. A
+function must end every path with `return` (the interpreter gives `null` to one
+that falls off its end, and an i64 has no null), and it sees only its own
+parameters and `let`s (`UOL-CODEGEN-013`).
 The module exports `run`. Everything else is refused by code (`UOL-CODEGEN-011`
 to `-014`), because strings and collections need a linear-memory model that does
 not exist yet. A test instantiates the module under node and diffs its output
