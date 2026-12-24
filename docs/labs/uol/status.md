@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/status.md"
-commit: "ea30e381617432300a720db93c56634f26209171"
+source: "https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/docs/status.md"
+commit: "3e16fefff9002638edd6bb34d334685494ea9bcc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ea30e381617432300a720db93c56634f26209171"><code>ea30e38</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e16fefff9002638edd6bb34d334685494ea9bcc"><code>3e16fef</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -28,7 +28,7 @@ compiler enforces the mode rather than trusting the program.
 | --- | --- |
 | run a program | `uol run file.uol` - interpreter, with the mode system, `@secret`, declared entropy, agents with budgets |
 | build one | `uol build file.uol --target js\|wasm\|c` - C covers numbers, strings, lists, loops and printing; WebAssembly is numbers only |
-| call it from another language | Python and JavaScript bindings over the C ABI |
+| call it from another language | Python, JavaScript and Go bindings over the C ABI |
 | read a chain | eleven chains across three families, each identity checked against a pinned registry before the first read |
 | sign and send | EVM EIP-1559, Bitcoin P2WPKH, Solana transfer - each proven by a real node accepting the transaction |
 | trust an address | every address decoded in full before it is signed or read: checksum, network, type (`UOL-ADDR-*`) |
@@ -102,7 +102,7 @@ were skipping.
 
 ## How much of the specification that is
 
-About 61 %, measured requirement by requirement in
+About 62 %, measured requirement by requirement in
 [`progress.md`](progress.md), which also lists what the specification itself
 needs corrected.
 
@@ -132,5 +132,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/ROADMAP.md)
 (what is next, and why).
