@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5/docs/deviations.md"
-commit: "a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5"
+source: "https://github.com/simomistralii/uol/blob/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea/docs/deviations.md"
+commit: "d9ab7776c0987b6c5645b002f8b3634e6a6f0cea"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a584da0e4eaee7de3bc69fc8a1505c0a3b0347e5"><code>a584da0</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea"><code>d9ab777</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4193,3 +4193,26 @@ above pass the check in a read program.
 addresses only) is what keeps a program on its own node, and it is unchanged. A
 provider's bare name with no dot or dash after it, `"infura"` alone, is no
 longer refused: it is not an endpoint, and an endpoint that uses it is.
+
+## 111. A node is asked directly, never through a proxy from the environment
+
+**What was wrong.** The sidecar's own HTTP client (the one `raw_rpc`'s direct
+path, a local model and the beacon client use) was built with urllib's default
+handlers, which read `HTTP_PROXY` and `HTTPS_PROXY` from the environment. The
+egress rule checks the node's address, but with a proxy set the call went to
+the proxy instead, with the node's credentials from `UOL_RPC_AUTH` in its
+headers. urllib's `no_proxy` matches host names, not address ranges, so a node
+at `10.1.2.3` was sent through the proxy even where `no_proxy` listed
+`10.0.0.0/8`.
+
+**What this build does.** That client is built with an empty proxy table, as
+rpc-mesh's transport already was: a node, a model or a beacon endpoint is asked
+at the address the program names, or not at all.
+
+The proof: with `HTTP_PROXY` pointing at a closed port and `no_proxy` empty, a
+call to a node on 127.0.0.1 is answered by the node; before the change the same
+call failed at the proxy.
+
+**What it is not.** A machine whose only way out is a proxy cannot reach a
+remote node through it, which is the egress rule's intent: UOL talks to the
+operator's own nodes.
