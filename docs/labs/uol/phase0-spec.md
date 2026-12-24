@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea/docs/phase0-spec.md"
-commit: "d9ab7776c0987b6c5645b002f8b3634e6a6f0cea"
+source: "https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/phase0-spec.md"
+commit: "b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea"><code>d9ab777</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"><code>b292548</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -39,7 +39,7 @@ section 3; `PUNCT` are the literal symbols listed in section 2.1.
 program     = { statement } EOF ;
 
 statement   = let | assign | if | while | for | fn | return | print
-            | assert | break | continue | secure | node | expr-stmt ;
+            | assert | break | continue | secure | node | budget | expr-stmt ;
 
 let         = LET IDENT [ ":" type ] "=" expr [ ";" ] ;
 assign      = IDENT "=" expr [ ";" ] ;
@@ -58,6 +58,7 @@ return      = RETURN [ expr ] [ ";" ] ;
 print       = PRINT expr [ ";" ] ;
 assert      = ASSERT expr [ ";" ] ;
 secure      = SECURE "{" { statement } "}" ;
+budget      = BUDGET STRING ( INT | STRING ) [ ";" ] ;   (* top level only *)
 node        = NODE IDENT "=" RPC "(" STRING ")" [ CHAIN STRING ]
               [ FALLBACK "[" [ STRING { "," STRING } ] "]" ] [ ";" ] ;
 expr-stmt   = expr [ ";" ] ;

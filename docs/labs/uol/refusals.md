@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea/docs/refusals.md"
-commit: "d9ab7776c0987b6c5645b002f8b3634e6a6f0cea"
+source: "https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/refusals.md"
+commit: "b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d9ab7776c0987b6c5645b002f8b3634e6a6f0cea"><code>d9ab777</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"><code>b292548</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-313 codes in 53 groups.
+317 codes in 54 groups.
 
 ## ABI
 
@@ -513,6 +513,15 @@ raises, both fail the build.
 | `UOL-SIM-002` | _(message assembled at run time)_ | `sidecar/uol_sol.py` |
 | `UOL-SIM-003` | the call reverts in simulation (%s); nothing was signed | `sidecar/uol_effects.py` |
 | `UOL-SIM-004` | the simulation has more than %d calls; it is not shown | `sidecar/uol_effects.py` |
+
+## SPEND
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-SPEND-001` | this signature would bring what the run signs away on {} to {} (value and fee), over its budget of {}; nothing was returned or sent | `crates/uol-core/src/interp.rs` |
+| `UOL-SPEND-002` | the budget for {:?} is declared inside a block; a budget covers the whole run | `crates/uol-core/src/sema.rs` |
+| `UOL-SPEND-003` | this signature on {} moves an amount UOL cannot read, and {} has a budget | `crates/uol-core/src/interp.rs` |
+| `UOL-SPEND-004` | the budget for {:?} is declared twice | `crates/uol-core/src/sema.rs` |
 
 ## SPV
 
