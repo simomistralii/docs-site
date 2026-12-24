@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/deviations.md"
-commit: "b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"
+source: "https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/deviations.md"
+commit: "ea30e381617432300a720db93c56634f26209171"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b292548f714fa03ee3d50ae332bb0a8aebc2b4cd"><code>b292548</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ea30e381617432300a720db93c56634f26209171"><code>ea30e38</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4257,3 +4257,28 @@ declaration's rules hold in all three languages.
 native value, so it is charged only its fee; token budgets are not built. The
 budget lasts one run: it is not a daily limit kept on disk. A key rotation's
 sweep goes to the program's own new key and is not charged.
+
+## 113. The language server speaks the document's language
+
+**What was missing.** `uol lsp` published every refusal in English, so a
+program written in French or Arabic was answered in a language its author had
+not written it in. `--locale` already explained each refusal in French and
+Arabic on the command line; the editor did not.
+
+**What this build does.** The server picks a language for each document: the
+document's own when it is written in French or Arabic (the same detection the
+compiler reports), otherwise the editor's, read from the `locale` the client
+sends in `initialize` (`fr-FR`, `ar-MA` and the like), and English otherwise.
+A diagnostic keeps its code and its English detail, because the detail is
+generated and the code is what a reader searches for, and adds the meaning of
+the refusal in that language on the next line, from the same tables as
+`--locale`. A hover on a keyword is introduced in that language too.
+
+The proofs, over the real protocol to the real binary: a French document's
+refusal carries the French explanation, an Arabic document's an Arabic one, an
+English document gets none unless the editor's locale is French, and then its
+refusal and its hover are in French.
+
+**What it is not.** Only the explanation and the hover's wording are
+translated; the generated detail stays English. Formatting already kept the
+document's language (section 23), and still does.
