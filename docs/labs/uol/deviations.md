@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/deviations.md"
-commit: "629ba16542ee0d477ac8a085a545bd035301956d"
+source: "https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/deviations.md"
+commit: "69aa5b9e989b7b9e915ede03c5711b1d6694ef70"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/629ba16542ee0d477ac8a085a545bd035301956d"><code>629ba16</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/69aa5b9e989b7b9e915ede03c5711b1d6694ef70"><code>69aa5b9</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4552,3 +4552,17 @@ further does it with `while`. The C and WebAssembly targets have no `range`.
 the limit, and builds a range at the limit and an empty one. The runtime
 conformance table runs a loop over a range past the limit through the
 interpreter, the C target and node.
+
+## 121. In C, `type()` evaluates its argument
+
+**What was wrong.** The C target compiled `type(x)` to the name of `x`'s static
+type and dropped `x` itself. `type(1 / 0)` printed `Int` where the interpreter
+refuses the division (`UOL-RUN-013`), and `type(-1)` produced C that failed to
+compile, because the checked negation it called for was emitted but never used.
+The differential sweep found it at 400 generated programs (seed 12345).
+
+**What this build does.** `type(x)` compiles to `((void)(x), "Int")`: the argument
+is evaluated, with every check it carries, and then the type's name is the
+value. Both shrunk programs are kept in `fuzz/cases/` as regression cases, and
+sweeps of 400 (seed 12345) and 500 (seed 777) generated programs show no
+divergence.
