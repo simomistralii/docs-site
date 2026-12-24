@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/README.md"
-commit: "ea30e381617432300a720db93c56634f26209171"
+source: "https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/README.md"
+commit: "3e16fefff9002638edd6bb34d334685494ea9bcc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ea30e381617432300a720db93c56634f26209171"><code>ea30e38</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e16fefff9002638edd6bb34d334685494ea9bcc"><code>3e16fef</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -17,7 +17,7 @@ what a scheduled machine proves and what is not started - read
 [`docs/status.md`](status.md). It is one page.
 
 This is **v0.2.0**. Measured against the original specification, which has seven
-phases (0 to 6) and 27 requirements, about **61 %** is implemented and
+phases (0 to 6) and 27 requirements, about **62 %** is implemented and
 tested: the language core, the three modes, the security refusals, and signed
 writes on three chain families, on test networks only. [`docs/progress.md`](progress.md)
 gives the figure phase by phase and requirement by requirement, and counts
@@ -66,8 +66,8 @@ $ ./target/release/uol run examples/wallet.en.uol --nodes nodes.toml
 
 A module can also be called from another language in process, with the same
 checks and the same error codes: `import uol; uol.load("examples/bindings.uol").add(2, 3)`
-returns `5` in Python, and `uol build examples/bindings.uol --target js --exports`
-gives Node an ES module whose `add(2, 3)` is also `5`. See
+returns `5` in Python, `module.Call("add", 2, 3)` returns `int64(5)` in Go, and `uol build
+examples/bindings.uol --target js --exports` gives Node an ES module whose `add(2, 3)` is also `5`. See
 [`docs/bindings.md`](bindings.md).
 
 A program with no chain, no key and no network can also be compiled instead of
@@ -113,15 +113,15 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/CHANGELOG.md) | what changed in each release |
 
 ## License
 
 Apache-2.0, as the specification asks for the compiler and its tooling: the
 compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
-and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/NOTICE).
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/NOTICE).
 
 The standard library stays MIT, as the specification asks: its backends are the
-lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/vendor/VENDOR.md), each with its own
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/vendor/VENDOR.md), each with its own
 MIT licence. Releases up to and including 0.2.0 were MIT and stay so.

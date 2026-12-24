@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/deviations.md"
-commit: "ea30e381617432300a720db93c56634f26209171"
+source: "https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/docs/deviations.md"
+commit: "3e16fefff9002638edd6bb34d334685494ea9bcc"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ea30e381617432300a720db93c56634f26209171/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ea30e381617432300a720db93c56634f26209171"><code>ea30e38</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e16fefff9002638edd6bb34d334685494ea9bcc"><code>3e16fef</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4282,3 +4282,31 @@ refusal and its hover are in French.
 **What it is not.** Only the explanation and the hover's wording are
 translated; the generated detail stays English. Formatting already kept the
 document's language (section 23), and still does.
+
+## 114. Go bindings: `uol.Load` and `module.Call`
+
+**What was missing.** The specification asks for bindings in several host
+languages; Python and JavaScript existed, Go was listed as not built.
+
+**What this build does.** `bindings/go` is a Go package (module
+`github.com/simomistralii/uol/bindings/go`, no dependency) over the same C ABI
+the Python package uses (section on bindings, `docs/bindings.md`). It opens
+`libuol_abi` at run time, through `UOL_ABI` or the checkout's `target/debug` and
+`target/release`, and calls the same interpreter `uol run` uses, so the codes
+are the same: `UOL-ARITY-001`, `UOL-NAME-004`, `UOL-BIND-003` at load for a
+module that prints, `UOL-BIND-004` for one with a node, `UOL-BIND-005` for a
+function that reaches the sidecar, `UOL-BIND-002` after `Close`. A Go value with
+no UOL counterpart (bytes, a struct, a map without string keys, a float that is
+not finite, a `uint64` too large for an int) is refused with `UOL-BIND-001`
+before the call. Calls into one module are serialised and pinned to one OS
+thread for the call and the read of its error, because the library keeps its
+last error per thread, so one module can be shared between goroutines.
+
+The proofs: the package's tests run the same seven calls through `uol run` and
+compare what it prints with what Go returns, check the codes above, refuse each
+value with no UOL type, carry maps and lists both ways, and call one module from
+eight goroutines at once; CI runs them under the race detector on every push.
+
+**What it is not.** It is a binding to the interpreter, as the Python one is:
+a call is interpreted, not compiled. It uses `dlopen`, so it is for Linux and
+macOS; only Linux runs in CI.
