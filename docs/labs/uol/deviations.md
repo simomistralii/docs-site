@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e/docs/deviations.md"
-commit: "4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e"
+source: "https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/deviations.md"
+commit: "629ba16542ee0d477ac8a085a545bd035301956d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e"><code>4be0ba0</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/629ba16542ee0d477ac8a085a545bd035301956d"><code>629ba16</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4535,3 +4535,20 @@ by one whose parameter is also `fee`, changes a top-level total from inside a
 function called by one with a parameter of the same name, and checks that the
 caller's names are intact after a refusal caught by `try`. Another refuses the
 second definition at its line.
+
+## 120. A range too long to hold is refused before it is built
+
+**What was wrong.** `range(a, b)` builds a list in memory. `range(0,
+9223372036854775807)` asked the allocator for more than any machine has and the
+process stopped with a panic, and a range of a few hundred million items could
+take the machine's memory before anything failed.
+
+**What this build does.** A range of more than 1,000,000 items (`MAX_RANGE`) is
+refused with `UOL-RUN-017` before any item is made, in the interpreter and in the
+JavaScript target, naming the range and its size. A loop that needs to count
+further does it with `while`. The C and WebAssembly targets have no `range`.
+
+**The proofs.** A conformance test refuses the largest range and one item past
+the limit, and builds a range at the limit and an empty one. The runtime
+conformance table runs a loop over a range past the limit through the
+interpreter, the C target and node.

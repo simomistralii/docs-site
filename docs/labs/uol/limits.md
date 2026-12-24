@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e/docs/limits.md"
-commit: "4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e"
+source: "https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/limits.md"
+commit: "629ba16542ee0d477ac8a085a545bd035301956d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e"><code>4be0ba0</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/629ba16542ee0d477ac8a085a545bd035301956d"><code>629ba16</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -391,7 +391,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 131 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 132 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -429,6 +429,8 @@ more than 1,000 function calls (`UOL-RUN-016`), a source nested more than 1,000
 deep, which includes a chain of more than 1,000 of one operator
 (`UOL-PARSE-013`), and, in the interpreter only, more than 20,000 expressions and
 blocks evaluated inside one another across calls (`UOL-RUN-016`).
+A `range` holds at most 1,000,000 items, because it is a list in memory
+(`UOL-RUN-017`, section 120).
 
 
 The C target allocates built strings from a fixed one-megabyte arena. A program

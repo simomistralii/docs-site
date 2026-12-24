@@ -1,11 +1,11 @@
 ---
 title: "Progress against the specification, measured"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e/docs/progress.md"
-commit: "4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e"
+source: "https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/progress.md"
+commit: "629ba16542ee0d477ac8a085a545bd035301956d"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/4be0ba05e663d59c6e7d844ebe6bbff53db2cc3e"><code>4be0ba0</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/629ba16542ee0d477ac8a085a545bd035301956d/docs/progress.md"><code>simomistralii/uol/docs/progress.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/629ba16542ee0d477ac8a085a545bd035301956d"><code>629ba16</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Progress against the specification, measured
 
 This page answers one question: how much of the original UOL specification is
