@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/phase0-spec.md"
-commit: "0dc916ad037e571cab024c06f82ecc6598cb23f7"
+source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/phase0-spec.md"
+commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0dc916ad037e571cab024c06f82ecc6598cb23f7"><code>0dc916a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not

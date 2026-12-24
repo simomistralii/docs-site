@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/refusals.md"
-commit: "0dc916ad037e571cab024c06f82ecc6598cb23f7"
+source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/refusals.md"
+commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0dc916ad037e571cab024c06f82ecc6598cb23f7"><code>0dc916a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -143,8 +143,8 @@ raises, both fail the build.
 | `UOL-CODEGEN-004` | a secure zone holds key material, which this backend never sees | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-005` | mode sign programs sign and broadcast, and this backend has no key and no chain; \
              compile a mode read or mode audit program instead | `crates/uol-core/src/codegen_c.rs` |
-| `UOL-CODEGEN-006` | this statement has no WebAssembly form yet: {:?} | `crates/uol-core/src/codegen_wasm.rs` |
-| `UOL-CODEGEN-011` | fn {:?} needs a function type and a frame this backend does not emit | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-006` | a return outside a function has no WebAssembly form | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-011` | fn {:?} can end without a return, where the interpreter gives null, which an i64 cannot hold: end every path with return | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-012` | only an Int prints here: a Bool prints as true or false, which needs a string | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-013` | {} is assigned but never declared here | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-014` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
@@ -152,7 +152,7 @@ raises, both fail the build.
 | `UOL-CODEGEN-022` | a map lookup answers Null for a missing key, and this backend has no value that \
                      is either a value or null; a tagged value model is what would unlock maps | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-023` | continue outside a loop has no C form | `crates/uol-core/src/codegen_c.rs` |
-| `UOL-CODEGEN-024` | fn {:?} is declared twice, and C has one definition per name | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-024` | fn {:?} is declared twice, and a module has one function per name | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-025` | let {:?} is declared {:?} but its value is {:?}; C cannot widen that silently | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-026` | {} takes {} argument(s) and is called with {} | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-027` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_js.rs` |
@@ -310,7 +310,7 @@ raises, both fail the build.
 | `UOL-NAME-001` | {:?} is already declared in this scope | `crates/uol-core/src/sema.rs` |
 | `UOL-NAME-002` | assignment to undeclared name {:?} | `crates/uol-core/src/interp.rs` |
 | `UOL-NAME-003` | unknown name {:?} | `crates/uol-core/src/interp.rs` |
-| `UOL-NAME-004` | call to unknown function {:?} | `crates/uol-core/src/interp.rs` |
+| `UOL-NAME-004` | call to unknown function {:?} | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-NAME-005` | unknown builtin {:?} | `crates/uol-core/src/interp.rs` |
 
 ## NET

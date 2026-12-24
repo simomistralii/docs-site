@@ -1,11 +1,11 @@
 ---
 title: "Bindings: calling a UOL module from another language"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/bindings.md"
-commit: "0dc916ad037e571cab024c06f82ecc6598cb23f7"
+source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/bindings.md"
+commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/bindings.md"><code>simomistralii/uol/docs/bindings.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0dc916ad037e571cab024c06f82ecc6598cb23f7"><code>0dc916a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/bindings.md"><code>simomistralii/uol/docs/bindings.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Bindings: calling a UOL module from another language
 
 A UOL module is a set of functions. The bindings make those functions callable

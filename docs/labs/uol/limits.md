@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/limits.md"
-commit: "0dc916ad037e571cab024c06f82ecc6598cb23f7"
+source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/limits.md"
+commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/0dc916ad037e571cab024c06f82ecc6598cb23f7/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/0dc916ad037e571cab024c06f82ecc6598cb23f7"><code>0dc916a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -30,7 +30,7 @@ Read this before believing anything above.
 - **The tooling is thin.** `uol fmt`, `uol dbg`, `uol pkg` and `uol lsp` exist.
   `uol dbg` is a trace, not a debugger: no breakpoints, no stepping, no pause.
   There is no package manager with a registry (see the `uol pkg` entry above).
-  Code generation exists for JavaScript, WebAssembly (numbers only) and C, and
+  Code generation exists for JavaScript, WebAssembly (integers, booleans and their functions) and C, and
   bindings for Python and JavaScript; Kotlin and Swift refuse by name with the
   reason, and there is no OCI codegen.
 - **The formatter keeps your language, and your comments.** Comments are kept
@@ -405,8 +405,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 789 Python tests: the demo in three languages, the chain table, the
-- 789 Python tests: the demo in three languages, the chain table, the
+- 790 Python tests: the demo in three languages, the chain table, the
+- 790 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
