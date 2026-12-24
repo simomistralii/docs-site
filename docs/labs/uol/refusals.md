@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/docs/refusals.md"
-commit: "3e16fefff9002638edd6bb34d334685494ea9bcc"
+source: "https://github.com/simomistralii/uol/blob/99b9776aa2132699d402cda1a39ea644a6c79619/docs/refusals.md"
+commit: "99b9776aa2132699d402cda1a39ea644a6c79619"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e16fefff9002638edd6bb34d334685494ea9bcc/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e16fefff9002638edd6bb34d334685494ea9bcc"><code>3e16fef</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/99b9776aa2132699d402cda1a39ea644a6c79619/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/99b9776aa2132699d402cda1a39ea644a6c79619"><code>99b9776</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-317 codes in 54 groups.
+319 codes in 54 groups.
 
 ## ABI
 
@@ -145,7 +145,7 @@ raises, both fail the build.
              compile a mode read or mode audit program instead | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-006` | this statement has no WebAssembly form yet: {:?} | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-011` | fn {:?} needs a function type and a frame this backend does not emit | `crates/uol-core/src/codegen_wasm.rs` |
-| `UOL-CODEGEN-012` | a float would change the value's type; this backend is 64-bit integers only | `crates/uol-core/src/codegen_wasm.rs` |
+| `UOL-CODEGEN-012` | only an Int prints here: a Bool prints as true or false, which needs a string | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-013` | {} is assigned but never declared here | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-014` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-CODEGEN-021` | fn {:?} parameter {:?} has no C type; C needs one declared | `crates/uol-core/src/codegen_c.rs` |
@@ -162,6 +162,7 @@ raises, both fail the build.
 | `UOL-CODEGEN-031` | _(message assembled at run time)_ | `crates/uol-cli/src/main.rs` |
 | `UOL-CODEGEN-032` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-033` | try runs in the interpreter only: the compiled targets do not catch refusals yet | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-034` | {} is beyond 2^53 - 1, past which a JavaScript number cannot hold every Int exactly | `crates/uol-core/src/codegen_js.rs` |
 
 ## ENTROPY
 
@@ -456,7 +457,7 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-RUN-001` | assertion failed: {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-002` | cannot loop over a {} | `crates/uol-core/src/interp.rs` |
-| `UOL-RUN-003` | cannot negate a {} | `crates/uol-core/src/interp.rs` |
+| `UOL-RUN-003` | cannot negate a {} | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-RUN-004` | index {} out of range for a list of {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-005` | cannot index a {} with a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-006` | musig_key's second argument must be a list of public keys, got a {} | `crates/uol-core/src/interp.rs` |
@@ -468,6 +469,7 @@ raises, both fail the build.
 | `UOL-RUN-012` | history's third argument must be a limit, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-013` | signatures' second argument must be a list of transaction hashes, got a {} | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-014` | account_proof's slots must be a list, got a {} | `crates/uol-core/src/interp.rs` |
+| `UOL-RUN-015` | integer overflow: {} {:?} {} does not fit in a 64-bit Int | `crates/uol-core/src/interp.rs` |
 | `UOL-RUN-020` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_c.rs` |
 
 ## SCAM
