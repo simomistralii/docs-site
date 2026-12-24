@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/limits.md"
-commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
+source: "https://github.com/simomistralii/uol/blob/8aa534a49fc9aefc2fedde4c3ab822456ee17582/docs/limits.md"
+commit: "8aa534a49fc9aefc2fedde4c3ab822456ee17582"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8aa534a49fc9aefc2fedde4c3ab822456ee17582/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8aa534a49fc9aefc2fedde4c3ab822456ee17582"><code>8aa534a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -391,7 +391,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 128 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 129 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -405,8 +405,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 790 Python tests: the demo in three languages, the chain table, the
-- 790 Python tests: the demo in three languages, the chain table, the
+- 791 Python tests: the demo in three languages, the chain table, the
+- 791 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

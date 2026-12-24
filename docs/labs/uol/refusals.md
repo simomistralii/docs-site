@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/refusals.md"
-commit: "568ee4168fdfeb9709aa152752024bea7b63ccd7"
+source: "https://github.com/simomistralii/uol/blob/8aa534a49fc9aefc2fedde4c3ab822456ee17582/docs/refusals.md"
+commit: "8aa534a49fc9aefc2fedde4c3ab822456ee17582"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/568ee4168fdfeb9709aa152752024bea7b63ccd7/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/568ee4168fdfeb9709aa152752024bea7b63ccd7"><code>568ee41</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/8aa534a49fc9aefc2fedde4c3ab822456ee17582/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/8aa534a49fc9aefc2fedde4c3ab822456ee17582"><code>8aa534a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-321 codes in 54 groups.
+322 codes in 54 groups.
 
 ## ABI
 
@@ -574,6 +574,7 @@ raises, both fail the build.
 | --- | --- | --- |
 | `UOL-TYPE-001` | unknown type {:?} | `crates/uol-core/src/sema.rs` |
 | `UOL-TYPE-002` | type {:?} is declared in the specification but not implemented in this build | `crates/uol-core/src/sema.rs` |
+| `UOL-TYPE-003` | {} and is given a Float | `crates/uol-core/src/codegen_js.rs` |
 
 ## TYPED
 
