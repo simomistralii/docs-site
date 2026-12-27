@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/guide.md"
-commit: "a3e501b6c7ef6758c10aa82821876ae692927963"
+source: "https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/guide.md"
+commit: "b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a3e501b6c7ef6758c10aa82821876ae692927963"><code>a3e501b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"><code>b92f71f</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/ROADMAP.md).
 
 ## Chains
 
@@ -263,6 +263,25 @@ contracts `read_contract`, `events` and `calldata`, which take the function or
 event as its Solidity signature, or by name in an ABI (`erc20:balanceOf`, or
 `out/Token.json:transfer` for a JSON ABI file), and encode and decode it locally
 (`examples/contract.uol`).
+
+The specification's dotted constructors are accepted as sugar: `Node.rpc(url)`
+(after `node eth =` or `let eth =`), `EntropySource.hardware()` (and
+`seed_file`, `deterministic`) on a line of its own, `Wallet.from_mnemonic(phrase,
+chain)` and `KeyHandle.software_export(handle)` are read as `node eth =
+rpc(url)`, `entropy hardware`, `derive(phrase, chain)` and
+`software_export(handle)`, in French (`Nœud`, `SourceEntropie`,
+`Portefeuille.depuis_mnémonique`) and Arabic (`عقدة`, `مصدر_العشوائية`,
+`محفظة.من_عبارة`) too. `uol ast` cannot tell the spellings apart and `uol fmt`
+prints the canonical one (`examples/dotted.uol`). Any other `x.f(...)` is
+refused: UOL has no method calls.
+
+Besides `Int`, `Float`, `Str`, `Bool`, `List`, `Map` and `Node`, five declared
+types are checked with their contents: `Hash` and `GenesisHash` (32 bytes of
+hex), `Finality` (`pending`, `confirmed(n)`, `safe`, `finalized`,
+`unfinalized`, `rooted`), `Network` (`mainnet`, `testnet`, `regtest`, `devnet`
+or a network a chain names, such as `amoy`) and `Amount` (an Int that is not
+negative, or digits with at most one point; never a Float). A wrong value is
+`UOL-TYPE-003` (`examples/typed_values.uol`).
 
 A node may declare what a program is allowed to ask it, and a run may be
 read-only:

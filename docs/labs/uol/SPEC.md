@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/SPEC.md"
-commit: "a3e501b6c7ef6758c10aa82821876ae692927963"
+source: "https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/SPEC.md"
+commit: "b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a3e501b6c7ef6758c10aa82821876ae692927963"><code>a3e501b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"><code>b92f71f</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -106,7 +106,10 @@ a parameter and a function's result alike. The value types (`Int`, `Float`,
 `let`, a later assignment to it, each argument of a call and what a function
 returns, including a function with a declared result that ends without a
 `return`. A value of another type is refused with `UOL-TYPE-003`; an Int given
-to a `Float` widens, as arithmetic does. The nominal types (`Address`,
+to a `Float` widens, as arithmetic does. `Hash`, `GenesisHash`, `Finality`,
+`Network` and `Amount` are checked the same way, and their contents too: 32
+bytes of hex, a finality word, a known network, an amount that is not negative
+and never a Float (`docs/deviations.md` section 132). The nominal types (`Address`,
 `Signature`, ...) name what a value is for; the builtins that take one check its
 contents. Types that are recognised but not implemented are refused
 with `UOL-TYPE-002`, whose message says the type exists in the specification and

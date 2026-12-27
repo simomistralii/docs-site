@@ -1,11 +1,11 @@
 ---
 title: "Spécification UOL v1.1 : la spécification d'origine, corrigée"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/fr/spec-v1.1.md"
-commit: "a3e501b6c7ef6758c10aa82821876ae692927963"
+source: "https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/fr/spec-v1.1.md"
+commit: "b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a3e501b6c7ef6758c10aa82821876ae692927963"><code>a3e501b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"><code>b92f71f</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Spécification UOL v1.1 : la spécification d'origine, corrigée
 
 La version 1.0 est la spécification d'origine du propriétaire du projet (en
@@ -81,6 +81,14 @@ déclaré comme un nœud**, et c'est un module ultérieur.
 Solana). *Fait* sous le nom `finality_detail`, à côté de l'ancien champ. `sign(clé, tx)` et `broadcast(nœud, tx)` sont les formes canoniques ;
 les constructeurs pointés (`Node.rpc`, `Wallet.from_mnemonic`) n'en sont que du
 sucre (issue #6).
+*Fait :* l'analyseur lit `Node.rpc(url)`, `EntropySource.hardware()` (et
+`seed_file`, `deterministic`), `Wallet.from_mnemonic(phrase, chaîne)` et
+`KeyHandle.software_export(poignée)` comme `node n = rpc(url)`, `entropy
+hardware`, `derive(phrase, chaîne)` et `software_export(poignée)`, en anglais,
+en français (`Nœud.rpc`, `SourceEntropie`, `Portefeuille.depuis_mnémonique`) et
+en arabe, avec un AST identique ; `uol fmt` écrit la forme canonique.
+`Finality`, `Network`, `Hash`, `GenesisHash` et `Amount` sont des types déclarés
+dont le contenu est vérifié (écarts, section 132).
 
 **§4 Multi-chaîne.**
 - La méthode d'écriture de Solana est `sendTransaction`, avec une transaction en
