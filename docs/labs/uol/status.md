@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/status.md"
-commit: "d4cd2d7517f9046c534658535b037315e4f5b4c6"
+source: "https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/status.md"
+commit: "41b3587074368915df44d92ca58c1eb9ee5dbcac"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d4cd2d7517f9046c534658535b037315e4f5b4c6"><code>d4cd2d7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/41b3587074368915df44d92ca58c1eb9ee5dbcac"><code>41b3587</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -26,7 +26,7 @@ compiler enforces the mode rather than trusting the program.
 
 | you can | how |
 | --- | --- |
-| run a program | `uol run file.uol` - interpreter, with the mode system, `@secret`, declared entropy, agents with budgets that propose plans the program decides to act (`plan`, `act`) |
+| run a program | `uol run file.uol` - interpreter, with the mode system, `@secret`, declared entropy, agents with budgets that propose plans the program decides to act (`plan`, `act`), send each other messages and run together in rounds (`send`, `receive`, `schedule`) |
 | build one | `uol build file.uol --target js\|wasm\|c\|rust` - Rust covers the whole fragment with no chain and JavaScript nearly all of it; C covers numbers, strings, lists, loops and printing; WebAssembly covers integers, booleans and functions of them |
 | call it from another language | Python, JavaScript and Go bindings over the C ABI |
 | read a chain | eleven chains across three families, each identity checked against a pinned registry before the first read |
@@ -37,13 +37,13 @@ compiler enforces the mode rather than trusting the program.
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace, or breakpoints and stepping with `--break`), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover, in the document's language), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 143 Rust tests, 8 ABI
-tests and 816 Python tests; `python tools/counts.py --check` compares that
+Every one of those is tested on every push. The suite is 156 Rust tests, 8 ABI
+tests and 825 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 338 of them, each with a code
+Refusals are the design, not the gaps. There are 343 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -103,15 +103,15 @@ were skipping.
 
 ## How much of the specification that is
 
-About 62 %, measured requirement by requirement in
+About 63 %, measured requirement by requirement in
 [`progress.md`](progress.md), which also lists what the specification itself
 needs corrected.
 
 ## What is not started
 
-Mainnet. A registry for `uol pkg`. A debugger with breakpoints. Scheduling
-beyond one plan's steps (`plan`/`act` run those, in order, within a budget),
-messaging, persistence or concurrency for agents. Code generation for Kotlin, Swift or
+Mainnet. A registry for `uol pkg`. A debugger with breakpoints. A clock,
+concurrency or durable queues for agents (`schedule` runs agents in rounds, in
+one process, with messages between rounds; a timer is the host's). Code generation for Kotlin, Swift or
 OCI. ZK circuits are recognised as a type name and refused, not implemented
 (MuSig2, FROST, with a dealer or a distributed key generation, and Shamir
 backups are built). Post-quantum signatures sign
@@ -134,5 +134,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/ROADMAP.md)
 (what is next, and why).

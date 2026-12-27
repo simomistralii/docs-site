@@ -1,11 +1,11 @@
 ---
 title: "Roadmap: what comes next, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/roadmap.md"
-commit: "d4cd2d7517f9046c534658535b037315e4f5b4c6"
+source: "https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/roadmap.md"
+commit: "41b3587074368915df44d92ca58c1eb9ee5dbcac"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/roadmap.md"><code>simomistralii/uol/docs/roadmap.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d4cd2d7517f9046c534658535b037315e4f5b4c6"><code>d4cd2d7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/roadmap.md"><code>simomistralii/uol/docs/roadmap.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/41b3587074368915df44d92ca58c1eb9ee5dbcac"><code>41b3587</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Roadmap: what comes next, and why
 
 Not promises, and not a wish list: the pieces of work that are decided, with the
@@ -57,6 +57,8 @@ that is written to a file and read back (`--agent-record`, `uol agents`). The
 lifecycle the specification describes (`plan`, `act`, `memory`) is built:
 an agent keeps a memory (section 99 of `deviations.md`), and `plan` and `act`
 let it propose steps that the program decides to run under the agent's mode
-and budget (section 127). What is not: no scheduling beyond one plan's steps,
-nothing resumes a half-finished agent, and no inter-agent messaging. Those are
-a runtime, and they stay open in [`limits.md`](limits.md).
+and budget (section 127). Agents send each other messages and run together in
+rounds, a bounded, deterministic schedule (section 128). What is not: no clock
+(a timer is the host's), no concurrency, and nothing resumes a half-finished
+agent or a schedule after the process ends. Those are a runtime, and they stay
+open in [`limits.md`](limits.md).
