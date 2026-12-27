@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/01c5068abb12b03af1565bec57f5a3c2809faeeb/docs/status.md"
-commit: "01c5068abb12b03af1565bec57f5a3c2809faeeb"
+source: "https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/status.md"
+commit: "a3e501b6c7ef6758c10aa82821876ae692927963"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/01c5068abb12b03af1565bec57f5a3c2809faeeb/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/01c5068abb12b03af1565bec57f5a3c2809faeeb"><code>01c5068</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a3e501b6c7ef6758c10aa82821876ae692927963"><code>a3e501b</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -38,8 +38,8 @@ compiler enforces the mode rather than trusting the program.
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace, or breakpoints and stepping with `--break`), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover, in the document's language), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 156 Rust tests, 8 ABI
-tests and 836 Python tests; `python tools/counts.py --check` compares that
+Every one of those is tested on every push. The suite is 158 Rust tests, 8 ABI
+tests and 847 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
@@ -95,6 +95,14 @@ so the list cannot drift.
   merkle blocks, RLP, trie nodes, bytecode, addresses, mnemonics) reads an input
   or refuses it. 250 mutated and generated inputs per parser on every push,
   20 000 a week ([`fuzz.md`](fuzz.md)).
+- **Coverage-guided fuzzing, without a fuzzing library.** UOL's Rust readers of
+  untrusted input (the lexer and parser, `uol fmt`, the language server, the C
+  ABI, addresses, `nodes.toml`, the signer's protocol and texts, SLIP-39,
+  post-quantum boxes, the light client's JSON) are fuzzed with LLVM's
+  coverage counters on stable rustc and a loop of UOL's own, four minutes per
+  target a week. It found an abort in the language server and four ways `uol fmt`
+  printed a different program than it read, all fixed with tests; it has no
+  sanitizer (ASan needs nightly) ([`deviations.md`](deviations.md) section 131).
 
 ## What a scheduled machine proves
 
@@ -139,11 +147,12 @@ python3 tools/targets.py --check            # the target table matches `uol buil
 python3 tools/ctgrind.py                    # no branch or index on a secret (needs valgrind)
 python3 fuzz/run.py --cases 40              # the differential sweep, small and seeded
 python3 fuzz/parsers.py --cases 300         # every parser reads or refuses, seeded
+python3 tools/covfuzz.py --seconds 30       # coverage-guided, every Rust reader (needs no nightly)
 ```
 
 The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/01c5068abb12b03af1565bec57f5a3c2809faeeb/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/ROADMAP.md)
 (what is next, and why).

@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/01c5068abb12b03af1565bec57f5a3c2809faeeb/docs/limits.md"
-commit: "01c5068abb12b03af1565bec57f5a3c2809faeeb"
+source: "https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/limits.md"
+commit: "a3e501b6c7ef6758c10aa82821876ae692927963"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/01c5068abb12b03af1565bec57f5a3c2809faeeb/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/01c5068abb12b03af1565bec57f5a3c2809faeeb"><code>01c5068</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a3e501b6c7ef6758c10aa82821876ae692927963"><code>a3e501b</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -240,8 +240,10 @@ Read this before believing anything above.
   Bech32 or Base58Check address is refused; an EVM address catches a changed
   letter case always, but another wrong hex digit only most of the time (EIP-55,
   measured under 1 %), and a Solana address has no checksum. Use `known` for the
-  addresses you pay. The parser fuzz is a Python mutation fuzzer, not a
-  coverage-guided one (`docs/deviations.md` section 55).
+  addresses you pay. The Python parsers are fuzzed by blind mutation
+  (`docs/deviations.md` section 55); UOL's Rust readers are fuzzed with coverage
+  guidance, but with no sanitizer: a memory error that does not crash is not
+  seen, as ASan needs a nightly compiler (`docs/deviations.md` section 131).
 - **Shamir backup splits a BIP-39 phrase, in SLIP-39 shares.** One group of up
   to 16 shares. What is split is the phrase's entropy, so `shamir_combine` gives
   the same phrase back; a SLIP-39 wallet such as Trezor's would derive other keys
@@ -437,7 +439,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 156 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 158 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -451,8 +453,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 836 Python tests: the demo in three languages, the chain table, the
-- 836 Python tests: the demo in three languages, the chain table, the
+- 847 Python tests: the demo in three languages, the chain table, the
+- 847 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
