@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/deviations.md"
-commit: "69aa5b9e989b7b9e915ede03c5711b1d6694ef70"
+source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/deviations.md"
+commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/69aa5b9e989b7b9e915ede03c5711b1d6694ef70"><code>69aa5b9</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -2011,8 +2011,8 @@ functions and agents defined there included (`UOL-TRY-001`).
 
 **What it is not.** Asynchrony and streaming, the other two parts of the
 requirement, are not built here; section 68 adds a bounded wait and section 71
-streams of blocks and events. The compiled targets do not catch: JavaScript,
-WebAssembly and C refuse a program with `try` (`UOL-CODEGEN-033`), and
+streams of blocks and events. WebAssembly and C do not catch: they refuse a program with `try`
+(`UOL-CODEGEN-033`; JavaScript catches since section 123), and
 `certify` refuses it as outside the certified fragment. There is no `finally`,
 no typed catch by group, and no way to raise a refusal of one's own; a program
 compares `err["code"]` instead.
@@ -4566,3 +4566,70 @@ is evaluated, with every check it carries, and then the type's name is the
 value. Both shrunk programs are kept in `fuzz/cases/` as regression cases, and
 sweeps of 400 (seed 12345) and 500 (seed 777) generated programs show no
 divergence.
+
+## 122. `uol dbg` is a debugger: breakpoints, stepping, the names in sight
+
+**What was missing.** Phase 5 asks for a debugger. `uol dbg` printed a trace
+of every binding after the run: no breakpoint, no pause, no way to look at a
+value where it mattered.
+
+**What this build does.** `uol dbg file.uol --break N` (repeat `--break` for
+more lines) runs the program and stops before line N. At a stop it reads one
+command per line from standard input: `continue`, `step` (into a call too),
+`next` (over a call), `print NAME`, `locals` (every name in sight, innermost
+first), `where` (the line and the functions running), `break N`, `delete N`,
+`quit` (the run ends there, and nothing after that line runs) and `help`. Each
+command has a one-letter form. What the program printed since the last stop is
+shown with the stop. When the input ends, the program runs to its end, so a
+script piped into it never waits. Without `--break`, `uol dbg` prints the trace
+as before.
+
+A debugger is a way for values to leave the process, so it sees them through
+the same scrubbing as a trace: every secret the program bound, and any value
+containing one, shows as `[secret]`, in `print`, in `locals` and in the program
+output it relays. A `KeyHandle` shows as its type. The interpreter asks the
+debugger before each statement through a small hook (`DebugHook`), so the
+language itself carries no debugging code path that a program could reach.
+
+**The proofs.** A test drives a loop that calls a function: it stops at a
+breakpoint twice, steps over the call with `next`, steps into it with `step`,
+reads a parameter and a local, moves a breakpoint, prints the total and quits
+before the final `print`; another runs the same program with empty input to
+its end. A test sets breakpoints inside a `secure` block and checks that the
+phrase, its copy and the program's output of it all show `[secret]` and that no
+two words of the phrase appear anywhere.
+
+**What it is not.** It reads commands from standard input; it does not speak
+the Debug Adapter Protocol, so an editor cannot drive it yet. It has no
+watchpoints and no conditional breakpoints, and it does not stop inside a
+compiled target.
+
+## 123. `try` in the JavaScript target
+
+**What was missing.** `try ... catch` worked in the interpreter only. Every
+compiled target refused a program with it (`UOL-CODEGEN-033`), so a program
+that handled one refusal and went on could not reach JavaScript at all.
+
+**What this build does.** The JavaScript target compiles `try` to a JavaScript
+`try`/`catch`. The catch variable is the interpreter's map: `code`, `message`
+and `line`, in that order, so printing it prints the same thing. It is caught
+on the same terms: a refusal of an uncatchable group (a secret, a mode, a loop
+check, a capability and the rest of the interpreter's list, which the target
+reads from the same constant) goes through, and so does any error that is not a
+refusal. To give the interpreter's line, a program with a `try` records the line
+of each statement it runs and of each `while` condition it checks; a refusal
+keeps the line where it was raised, inside a call too, and a refusal after a
+call returns has the caller's line. A program without `try` records nothing and
+runs as before.
+
+**The proofs.** A test compiles six programs and diffs their output under node
+against `uol run`: a division by zero caught where it happens, one inside a
+call and one after it, one in a `while` condition, the whole map printed, a
+typed function that ends without `return`, and two nested `try`s. Another checks
+that a loop invariant that breaks is not caught in either, and that C and
+WebAssembly still refuse `try` with `UOL-CODEGEN-033`.
+
+**What it is not.** The message is the target's own words. They are the
+interpreter's for the refusals both raise the same way, but not for an Int past
+2^53 - 1, which this target refuses with its own explanation (section 115).
+C and WebAssembly do not catch yet.

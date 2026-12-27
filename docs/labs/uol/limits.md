@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/limits.md"
-commit: "69aa5b9e989b7b9e915ede03c5711b1d6694ef70"
+source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/limits.md"
+commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/69aa5b9e989b7b9e915ede03c5711b1d6694ef70"><code>69aa5b9</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -28,7 +28,9 @@ Read this before believing anything above.
   `UOL-PKG-006`. Nothing is silently skipped. A signature is only accepted from a key listed in the trust file you
   pass; a key carried inside the package proves nothing and is refused.
 - **The tooling is thin.** `uol fmt`, `uol dbg`, `uol pkg` and `uol lsp` exist.
-  `uol dbg` is a trace, not a debugger: no breakpoints, no stepping, no pause.
+  `uol dbg` prints a trace, or with `--break` stops at breakpoints and takes
+  commands from standard input (step, next, print, locals, where); it does not
+  attach to an editor (no Debug Adapter Protocol), and it has no watchpoints.
   There is no package manager with a registry (see the `uol pkg` entry above).
   Code generation exists for JavaScript, WebAssembly (integers, booleans and their functions) and C, and
   bindings for Python and JavaScript; Kotlin and Swift refuse by name with the
@@ -198,9 +200,11 @@ Read this before believing anything above.
   delegatecall, upgradeable, owner controls, EIP-7702 delegation). Neither
   recompiles source, and the flags inform a program rather than stop a send
   (`docs/deviations.md` sections 49 and 50).
-- **`try` catches refusals in the interpreter only.** The compiled targets
-  (JavaScript, WebAssembly, C) refuse a program with `try`
-  (`UOL-CODEGEN-033`), and so does `certify`. A broken rule is never caught,
+- **`try` catches refusals in the interpreter and in JavaScript only.**
+  WebAssembly and C refuse a program with `try` (`UOL-CODEGEN-033`), and so
+  does `certify`. In JavaScript the caught map has the interpreter's code and
+  line; its message is that target's own wording, which differs for an Int past
+  2^53 - 1 (section 123). A broken rule is never caught,
   `try` and `secure` do not mix, and there is no `finally` and no way to raise
   a refusal of one's own (`docs/deviations.md` section 62).
 - **A contract's ABI is the one the program gives.** `read_contract`, `events`
@@ -405,8 +409,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 791 Python tests: the demo in three languages, the chain table, the
-- 791 Python tests: the demo in three languages, the chain table, the
+- 794 Python tests: the demo in three languages, the chain table, the
+- 794 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
