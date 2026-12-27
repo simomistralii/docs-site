@@ -1,11 +1,11 @@
 ---
 title: "UOL specification v1.1: the owner's specification, corrected"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/spec-v1.1.md"
-commit: "a3e501b6c7ef6758c10aa82821876ae692927963"
+source: "https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/spec-v1.1.md"
+commit: "b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a3e501b6c7ef6758c10aa82821876ae692927963/docs/spec-v1.1.md"><code>simomistralii/uol/docs/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a3e501b6c7ef6758c10aa82821876ae692927963"><code>a3e501b</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/spec-v1.1.md"><code>simomistralii/uol/docs/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"><code>b92f71f</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification v1.1: the owner's specification, corrected
 
 Version 1.0 is the owner's original specification (in French, 20 December 2026).
@@ -78,6 +78,13 @@ a later module.
 *Built* as `finality_detail` on every balance, beside the old field.
 `sign(key, tx)` and `broadcast(node, tx)` are the canonical spellings; dotted
 constructors (`Node.rpc`, `Wallet.from_mnemonic`) are sugar for them (issue #6).
+*Built:* the parser reads `Node.rpc(url)`, `EntropySource.hardware()` (and
+`seed_file`, `deterministic`), `Wallet.from_mnemonic(phrase, chain)` and
+`KeyHandle.software_export(handle)` as `node n = rpc(url)`, `entropy hardware`,
+`derive(phrase, chain)` and `software_export(handle)`, in EN/FR/AR, with an
+identical AST; `uol fmt` prints the canonical spelling. `Finality`, `Network`,
+`Hash`, `GenesisHash` and `Amount` are declared types whose contents are
+checked (deviations section 132).
 
 **§4 Multi-chain.**
 - Solana's write method is `sendTransaction` with a base64 transaction (1.0 said
