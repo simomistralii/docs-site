@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/limits.md"
-commit: "a91646454ae65be0361161dd4f4c960d66f4ca94"
+source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/limits.md"
+commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a91646454ae65be0361161dd4f4c960d66f4ca94"><code>a916464</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -411,6 +411,15 @@ Read this before believing anything above.
   diagnostic, the `uol dbg` trace and an agent's report show `[secret]` in its
   place; `print` still shows it on the user's own screen (`docs/deviations.md`
   sections 12 and 106 to 108).
+- **Capabilities are checked by the interpreter, not the operating system.**
+  `@capability(...)` on a function or an agent is checked through every call
+  before the program runs, and again as it runs for what only the run decides
+  (a computed `raw_rpc` method or `watch` argument, a plan's steps). The
+  sidecar and the signer still run with the rights of the run, so these checks
+  have no second wall behind them. A capability is an annotation, not a value:
+  `Capability` and `SecureZone` are still refused as types (`UOL-TYPE-002`), and
+  a capability names no node and no path. A function without `@capability` is
+  bounded by its mode only (`docs/deviations.md` section 134).
 - **Secrets are handled by `uol-signer`, in Rust.** Derivation and signatures
   go to RustCrypto `k256` and `ed25519-dalek`; the Python crypto stays as a
   reference that tests compare against. The seed and the private keys stay
@@ -459,7 +468,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 165 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 173 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -473,8 +482,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 873 Python tests: the demo in three languages, the chain table, the
-- 873 Python tests: the demo in three languages, the chain table, the
+- 882 Python tests: the demo in three languages, the chain table, the
+- 882 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

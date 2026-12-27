@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/SPEC.md"
-commit: "a91646454ae65be0361161dd4f4c960d66f4ca94"
+source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/SPEC.md"
+commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a91646454ae65be0361161dd4f4c960d66f4ca94"><code>a916464</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -77,6 +77,8 @@ can be argued with rather than discovered.
 | --- | --- | --- |
 | execution mode | `mode read` / `mode sign` / `mode audit` as the first statement | implemented |
 | annotation | `@secret let x = ...` and `@secret fn f(...)` | implemented; scope of enforcement in `docs/deviations.md` |
+| capability | `@capability(net.read, wallet.sign) fn f(...)` or before `agent`; nine names, `@capability()` for none | implemented, checked statically through calls and at run time (`docs/deviations.md` section 134) |
+| zone | `@zone(secure) fn f(...)`: its body is a secure zone, called only from one | implemented (`docs/deviations.md` section 134) |
 | entropy source | `entropy hardware` / `entropy seed_file("...")` / `@test-only entropy deterministic("...")` | implemented |
 | network selector | `network testnet` on a node, and a `Network` type on results | in progress |
 | finality | `Finality` value on every returned block, header and transaction | done for node reads |
