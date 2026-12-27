@@ -1,11 +1,11 @@
 ---
 title: "Driving the stack orchestra-lab starts"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/orchestra.md"
-commit: "59f5968384929f3284369de1cd2ac804457f578e"
+source: "https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/orchestra.md"
+commit: "d4cd2d7517f9046c534658535b037315e4f5b4c6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/orchestra.md"><code>simomistralii/uol/docs/orchestra.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/orchestra.md"><code>simomistralii/uol/docs/orchestra.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d4cd2d7517f9046c534658535b037315e4f5b4c6"><code>d4cd2d7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Driving the stack orchestra-lab starts
 
 [orchestra-lab](../orchestra-lab/index.md) starts Bitcoin

@@ -1,11 +1,11 @@
 ---
 title: "Roadmap: what comes next, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/roadmap.md"
-commit: "59f5968384929f3284369de1cd2ac804457f578e"
+source: "https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/roadmap.md"
+commit: "d4cd2d7517f9046c534658535b037315e4f5b4c6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/roadmap.md"><code>simomistralii/uol/docs/roadmap.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/roadmap.md"><code>simomistralii/uol/docs/roadmap.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d4cd2d7517f9046c534658535b037315e4f5b4c6"><code>d4cd2d7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Roadmap: what comes next, and why
 
 Not promises, and not a wish list: the pieces of work that are decided, with the
@@ -54,7 +54,9 @@ the claim that UOL follows it is untested.
 
 `agent` and `spawn` give a real sandbox, and a run can leave a terminal record
 that is written to a file and read back (`--agent-record`, `uol agents`). The
-lifecycle the specification describes (`plan`, `act`, `memory`) is not
-implemented: no scheduling, nothing resumes a half-finished agent, and no
-inter-agent messaging. That is a language feature and a runtime, and it is the
-largest open item in [`limits.md`](limits.md).
+lifecycle the specification describes (`plan`, `act`, `memory`) is built:
+an agent keeps a memory (section 99 of `deviations.md`), and `plan` and `act`
+let it propose steps that the program decides to run under the agent's mode
+and budget (section 127). What is not: no scheduling beyond one plan's steps,
+nothing resumes a half-finished agent, and no inter-agent messaging. Those are
+a runtime, and they stay open in [`limits.md`](limits.md).

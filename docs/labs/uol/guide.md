@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/guide.md"
-commit: "59f5968384929f3284369de1cd2ac804457f578e"
+source: "https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/guide.md"
+commit: "d4cd2d7517f9046c534658535b037315e4f5b4c6"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d4cd2d7517f9046c534658535b037315e4f5b4c6"><code>d4cd2d7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/ROADMAP.md).
 
 ## Chains
 
@@ -177,6 +177,36 @@ assertion inside the body reports `UOL-RUN-001`, and the caller branches on
 name, status, steps, code, message, what it printed and what it returned - which
 `uol agents --record agents.jsonl` reads back. That is a record, not resumption:
 nothing continues a half-finished agent.
+
+An agent can also propose instead of doing: `plan` runs it to hear the steps it
+would take, and the program decides whether `act` runs them.
+
+```
+mode audit
+
+fn note(line: str) -> int
+  print(line)
+  return len(line)
+end
+
+agent triage(findings: int) mode audit budget 20
+  return [{"action": "note", "args": [str(findings) + " finding(s)"]}]
+end
+
+let p = plan(spawn triage(2))   // {plan, agent, mode, budget, status, steps, digest, ...}
+if p["status"] == "proposed" and len(p["steps"]) <= 3 then
+  let r = act(p)                // {plan, agent, status, done, steps, results, output, error}
+end
+```
+
+A step is an action, one of the program's functions or a builtin that reads,
+and its arguments. A proposing agent reads and does not write its memory. `act`
+refuses a plan changed after it was proposed (`UOL-AGENT-016`), and a step that
+signs or is above the agent's mode (`UOL-AGENT-017`), before the first step
+runs; it acts a plan once, runs the steps in order within the agent's budget
+(`UOL-AGENT-019` stops it, and nothing after that step runs), and the record has
+one entry per step. In French `planifier`/`agir`, in Arabic `خطط`/`نفّذ`
+(`docs/deviations.md` section 127).
 
 ## What the language has
 
