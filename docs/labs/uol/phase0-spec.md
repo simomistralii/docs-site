@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/phase0-spec.md"
-commit: "d4cd2d7517f9046c534658535b037315e4f5b4c6"
+source: "https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/phase0-spec.md"
+commit: "41b3587074368915df44d92ca58c1eb9ee5dbcac"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/d4cd2d7517f9046c534658535b037315e4f5b4c6/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/d4cd2d7517f9046c534658535b037315e4f5b4c6"><code>d4cd2d7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/41b3587074368915df44d92ca58c1eb9ee5dbcac"><code>41b3587</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -355,9 +355,14 @@ writing nothing, and returns them with a digest; the program decides, and
 `act(plan)` (`agir`, `نفّذ`) runs the steps in order under the agent's mode and
 budget, refusing a plan changed since it was proposed, a step above the mode
 and any step that signs before the first step runs, and records each step
-(section 127). Scheduling beyond one plan's steps, and messaging between
-agents, are still design, and no agent modifies a program: `propose_patch`
-only proposes.
+(section 127). `send(agent, value)` (`envoyer`, `أرسل`) and `receive()`
+(`recevoir`, `استقبل`) pass plain values between agents and the program, never a
+secret, key handle or stream, bounded and recorded, and
+`schedule([spawn a(...), spawn b(...)], rounds)` (`ordonnancer`, `جدول`) runs
+agents in rounds, in a fixed order, delivering messages between rounds, each
+agent within its own budget; an agent in mode `sign` takes no part (section
+128). A clock and concurrency are not built, by design: a timer is the host's.
+No agent modifies a program: `propose_patch` only proposes.
 
 ## 9. Certificate model *(designed, Phase 3)*
 
