@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/refusals.md"
-commit: "41b3587074368915df44d92ca58c1eb9ee5dbcac"
+source: "https://github.com/simomistralii/uol/blob/bc0f152190897406ab94cf4ab77b21522718cb1a/docs/refusals.md"
+commit: "bc0f152190897406ab94cf4ab77b21522718cb1a"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/41b3587074368915df44d92ca58c1eb9ee5dbcac"><code>41b3587</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/bc0f152190897406ab94cf4ab77b21522718cb1a/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/bc0f152190897406ab94cf4ab77b21522718cb1a"><code>bc0f152</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-343 codes in 56 groups.
+344 codes in 56 groups.
 
 ## ABI
 
@@ -260,6 +260,7 @@ raises, both fail the build.
 | `UOL-KEY-014` | _(message assembled at run time)_ | `sidecar/uol_signer.py` |
 | `UOL-KEY-015` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
 | `UOL-KEY-016` | _(message assembled at run time)_ | `sidecar/uol_crypto.py` |
+| `UOL-KEY-017` | the signer holds no seed: {} | `crates/uol-core/src/sidecar.rs` |
 
 ## LC
 
