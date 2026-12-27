@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/guide.md"
-commit: "41b3587074368915df44d92ca58c1eb9ee5dbcac"
+source: "https://github.com/simomistralii/uol/blob/bc0f152190897406ab94cf4ab77b21522718cb1a/docs/guide.md"
+commit: "bc0f152190897406ab94cf4ab77b21522718cb1a"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/41b3587074368915df44d92ca58c1eb9ee5dbcac"><code>41b3587</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/bc0f152190897406ab94cf4ab77b21522718cb1a/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/bc0f152190897406ab94cf4ab77b21522718cb1a"><code>bc0f152</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/41b3587074368915df44d92ca58c1eb9ee5dbcac/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/bc0f152190897406ab94cf4ab77b21522718cb1a/ROADMAP.md).
 
 ## Chains
 
@@ -113,7 +113,7 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol explorer <file> [--out <path>]` | an explorerlab configuration that reads exactly the nodes the program declares; then `explorerlab serve --config <path>` |
 | `uol tokens <file>` | the token stream, which is how you see the lexer is language-blind |
 | `uol keywords` | the keyword table in every supported language |
-| `uol doctor --nodes nodes.toml` | ask each configured node what it is |
+| `uol doctor --nodes nodes.toml` | say whether the seeds and shares the signer keeps are in locked memory (out of swap), then ask each configured node what it is |
 | `uol audit verify <file>` | recompute a hash-chained audit log written by `--audit-log` |
 | `uol sbom <path>` | write a deterministic software bill of materials for the tree |
 | `uol certify <file>` | translate the program into `pcc-lab` and write `<file>.proof.json` |
@@ -129,6 +129,7 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol lsp` | the language server, over stdio |
 | `uol agents --record <file>` | read back the agent runs a previous `uol run --agent-record <file>` wrote |
 | `uol run <file> --agent-steps <n>` | cap the steps every agent in the run may use together; a spawn past it is `skipped` with a code |
+| `uol run <file> --require-locked-memory` | refuse a `mode sign` program unless the signer's seeds and shares can be kept in locked memory (`UOL-KEY-017`; also `UOL_REQUIRE_MLOCK=1`, see `docs/deviations.md` 129) |
 | `uol run <file> --read-only` | refuse every builtin, agent and RPC method that is not a read (see `docs/deviations.md` 34) |
 | `uol pkg sign <dir>` | hash every file into a manifest and sign it with Ed25519 and ML-DSA-65; prints the trust line to give users |
 | `uol pkg verify <dir> --trust <keys>` | check both signatures against keys you trust, then every file hash; `--strict-pqc` demands the ML-DSA key |
