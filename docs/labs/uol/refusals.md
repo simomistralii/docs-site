@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/refusals.md"
-commit: "69aa5b9e989b7b9e915ede03c5711b1d6694ef70"
+source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/refusals.md"
+commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/69aa5b9e989b7b9e915ede03c5711b1d6694ef70/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/69aa5b9e989b7b9e915ede03c5711b1d6694ef70"><code>69aa5b9</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-324 codes in 54 groups.
+325 codes in 55 groups.
 
 ## ABI
 
@@ -163,6 +163,12 @@ raises, both fail the build.
 | `UOL-CODEGEN-032` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-033` | try runs in the interpreter only: the compiled targets do not catch refusals yet | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-034` | {} is beyond 2^53 - 1, past which a JavaScript number cannot hold every Int exactly | `crates/uol-core/src/codegen_js.rs` |
+
+## DBG
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-DBG-001` | the run was stopped from the debugger | `crates/uol-core/src/interp.rs` |
 
 ## ENTROPY
 
