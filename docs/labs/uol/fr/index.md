@@ -1,11 +1,11 @@
 ---
 title: "UOL en français : l'essentiel"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/fr/index.md"
-commit: "b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"
+source: "https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/fr/index.md"
+commit: "a91646454ae65be0361161dd4f4c960d66f4ca94"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/fr/index.md"><code>simomistralii/uol/docs/fr/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"><code>b92f71f</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/fr/index.md"><code>simomistralii/uol/docs/fr/index.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a91646454ae65be0361161dd4f4c960d66f4ca94"><code>a916464</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL en français : l'essentiel
 
 UOL (Universal One Language) est un langage pour écrire des portefeuilles et des
@@ -58,7 +58,7 @@ pour l'historique.
 | [`docs/SPEC.md`](../SPEC.md) | la spécification et ses addenda |
 | [`docs/deviations.md`](../deviations.md) | chaque écart, et pourquoi |
 | [`docs/PROVENANCE.md`](../PROVENANCE.md) | qui décide de l'identité, qui transporte, ce qui a été prouvé |
-| [`docs/refusals.md`](../refusals.md) | les 345 codes de refus, générés depuis le code |
+| [`docs/refusals.md`](../refusals.md) | les 346 codes de refus, générés depuis le code |
 | [`docs/fr/refusals.md`](refusals.md) | les familles de refus, expliquées en français |
 | [`docs/orchestra.md`](../orchestra.md) | la pile de démonstration en une commande |
 | [`docs/ar/index.md`](../ar/index.md) | la même page en arabe |
