@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/refusals.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/refusals.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-325 codes in 55 groups.
+329 codes in 56 groups.
 
 ## ABI
 
@@ -163,6 +163,7 @@ raises, both fail the build.
 | `UOL-CODEGEN-032` | _(message assembled at run time)_ | `crates/uol-core/src/codegen_wasm.rs` |
 | `UOL-CODEGEN-033` | try runs in the interpreter only: the compiled targets do not catch refusals yet | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-034` | {} is beyond 2^53 - 1, past which a JavaScript number cannot hold every Int exactly | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-CODEGEN-035` | calls, blocks and expressions could nest {} deep here, past the {} where uol run stops a program; this target counts only the calls | `crates/uol-core/src/codegen_rust.rs` |
 
 ## DBG
 
@@ -177,6 +178,14 @@ raises, both fail the build.
 | `UOL-ENTROPY-001` | this program generates key material without declaring an entropy source | `crates/uol-core/src/interp.rs` |
 | `UOL-ENTROPY-002` | deterministic entropy must be marked @test-only | `crates/uol-core/src/sema.rs` |
 | `UOL-ENTROPY-003` | unknown entropy source {:?} | `crates/uol-core/src/sema.rs` |
+
+## EXPL
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-EXPL-001` | this program declares no node, so there is nothing for an explorer to read | `crates/uol-core/src/explorer.rs` |
+| `UOL-EXPL-002` | node {} is on {:?}, a chain explorerlab does not read | `crates/uol-core/src/explorer.rs` |
+| `UOL-EXPL-003` | nodes {} (line {}) and {} are both {}; explorerlab shows one node set per network | `crates/uol-core/src/explorer.rs` |
 
 ## FEE
 

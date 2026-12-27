@@ -1,11 +1,11 @@
 ---
 title: "uol"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/README.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/README.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/README.md"><code>simomistralii/uol/README.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL: Universal One Language
 
 One source file, readable by a person and executable by a machine, for wallets,
@@ -41,7 +41,7 @@ test (`uol-ct`), not proven.
 ```
 $ uol run examples/wallet.en.uol --nodes nodes.toml
 UOL wallet demo: one mnemonic, five chains
-btc-regtest bcrt1qcr8te4kr609gcawutmrza0j4xv80jy8zeqchgx m/84'/0'/0'/0/0
+btc-regtest bcrt1q6rz28mcfaxtmd6v789l9rrlrusdprr9pz3cppk m/84'/1'/0'/0/0
 eth-devnet 0x9858EfFD232B4033E47d90003D41EC34EcaEda94 m/44'/60'/0'/0/0
 bnb-testnet 0x9858EfFD232B4033E47d90003D41EC34EcaEda94 m/44'/60'/0'/0/0
 polygon-amoy 0x9858EfFD232B4033E47d90003D41EC34EcaEda94 m/44'/60'/0'/0/0
@@ -72,10 +72,10 @@ examples/bindings.uol --target js --exports` gives Node an ES module whose `add(
 
 A program with no chain, no key and no network can also be compiled instead of
 run: `--target js` emits an ES module, `--target wasm` a WebAssembly module for
-numbers, `--target c` a C11 translation unit (`examples/c.uol`). Every target is
-executed in CI and diffed against the interpreter; a construct a target cannot
-compile is refused with a code rather than dropped. See
-[`docs/deviations.md`](deviations.md) sections 30 and 31.
+numbers, `--target c` a C11 translation unit (`examples/c.uol`), `--target rust` one Rust file
+for `rustc`. Every target is executed in CI and diffed against the interpreter; a construct a
+target cannot compile is refused with a code rather than dropped. See
+[`docs/deviations.md`](deviations.md) sections 30, 31 and 124.
 
 The nodes are local: `bitcoind` in regtest, `anvil`, `solana-test-validator`. No
 hosted RPC provider is accepted (`SEC-001`). To bring the whole stack up with one
@@ -107,21 +107,21 @@ is refused by chain ID, by network name, by genesis hash, and for history.
 | [`docs/SPEC.md`](SPEC.md) | the specification and its addenda |
 | [`docs/deviations.md`](deviations.md) | every deviation, and why |
 | [`docs/PROVENANCE.md`](PROVENANCE.md) | who decides each chain's identity, who carries it, what was proven |
-| [`docs/refusals.md`](refusals.md) | all 325 refusal codes, generated from the code |
+| [`docs/refusals.md`](refusals.md) | all 329 refusal codes, generated from the code |
 | [`docs/orchestra.md`](orchestra.md) | the demo stack in one command |
 | [`docs/fr/index.md`](fr/index.md) · [`docs/ar/index.md`](ar/index.md) | the essentials in French and Arabic |
 | [`docs/changes.md`](changes.md) | how changes are decided, which need review, and the RFC process |
 | [`docs/roadmap.md`](roadmap.md) | the decided next pieces of work, with reasons |
 | [`docs/benchmarks.md`](benchmarks.md) | the 2x performance claim, measured, with the source |
-| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/SECURITY.md) | how to report a vulnerability, and what is in scope |
-| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/CHANGELOG.md) | what changed in each release |
+| [`SECURITY.md`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/SECURITY.md) | how to report a vulnerability, and what is in scope |
+| [`CHANGELOG.md`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/CHANGELOG.md) | what changed in each release |
 
 ## License
 
 Apache-2.0, as the specification asks for the compiler and its tooling: the
 compiler, the CLI, the runtime and sidecar, `uol-signer`, the bindings, the tools
-and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/NOTICE).
+and the documentation. See [`LICENSE`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/LICENSE) and [`NOTICE`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/NOTICE).
 
 The standard library stays MIT, as the specification asks: its backends are the
-lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/vendor/VENDOR.md), each with its own
+lab repositories vendored under [`vendor/`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/vendor/VENDOR.md), each with its own
 MIT licence. Releases up to and including 0.2.0 were MIT and stay so.

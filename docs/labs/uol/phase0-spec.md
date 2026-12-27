@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/phase0-spec.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/phase0-spec.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -251,11 +251,14 @@ on Bitcoin regtest, `tb1...` on testnet, `bc1...` on mainnet).
 
 | chain | family | derivation path | address | balance call |
 | --- | --- | --- | --- | --- |
-| `btc` | secp256k1 | `m/84'/0'/0'/0/0` | bech32 P2WPKH (`bc1...`, `tb1...`, `bcrt1...`) | `scantxoutset start ["addr(...)"]` |
+| `btc` | secp256k1 | `m/84'/0'/0'/0/0`, `m/84'/1'/0'/0/0` on testnet and regtest | bech32 P2WPKH (`bc1...`, `tb1...`, `bcrt1...`) | `scantxoutset start ["addr(...)"]` |
 | `eth` | secp256k1 | `m/44'/60'/0'/0/0` | EIP-55 `0x...` | `eth_getBalance` |
 | `bnb` | secp256k1 | `m/44'/60'/0'/0/0` | EIP-55 `0x...` | `eth_getBalance` |
 | `polygon` | secp256k1 | `m/44'/60'/0'/0/0` | EIP-55 `0x...` | `eth_getBalance` |
 | `sol` | ed25519 | `m/44'/501'/0'/0'` | base58 public key | `getBalance` |
+
+Bitcoin, Litecoin and Dogecoin test networks use SLIP-44's test coin type
+`1'`, so a test key is never a mainnet key (deviations section 125).
 
 Ethereum, BNB and Polygon share one account by design: same seed, same path,
 same key, different network. The demo shows that, and a reader who expects three

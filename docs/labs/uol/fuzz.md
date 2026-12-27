@@ -1,11 +1,11 @@
 ---
 title: "The differential sweep"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/fuzz.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/fuzz.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # The differential sweep
 
 UOL's promise is that a program behaves the same way however it is run. The
@@ -17,17 +17,19 @@ found by reading.
 ## How it works
 
 `fuzz/generate.py` builds a program from a seeded random source, inside the
-fragment with no chain, no key and no socket, so every program runs in all three
-targets: the interpreter, the C binary and node. Programs terminate by
+fragment with no chain, no key and no socket, so every program runs everywhere:
+the interpreter, the C binary, node and the binary `rustc` builds from the Rust
+target. Programs terminate by
 construction - loops carry a literal bound, there is no recursion and no input -
 and they print as they go, so a difference shows up in the output.
 
-`fuzz/run.py` runs each program three ways and calls it a divergence when:
+`fuzz/run.py` runs each program four ways and calls it a divergence when:
 
 - a target refuses to build it and names no code;
 - a target's exit status differs from the interpreter's;
 - a target's output differs from the interpreter's;
-- a target fails with a different code than the interpreter.
+- a target fails with a different code than the interpreter;
+- the generated Rust does not build with `rustc`, or builds with a warning.
 
 A target that refuses to build a program is not a divergence, provided it names a
 code: a target that cannot express something must say so, never answer
@@ -68,7 +70,8 @@ same way.
 
 The weekly campaign is not the same depth as a coverage-guided fuzzer: `sec-lab`
 fuzzes Python APIs in-process and gets coverage feedback, while each case here
-costs three processes (a build and two runs), so the numbers stay honest rather
+costs a few processes per target (a build, a compile where there is one, and two
+runs), so the numbers stay honest rather
 than ambitious. What it does have is the property that matters: a case that
 disagrees with the interpreter can never pass unnoticed.
 
