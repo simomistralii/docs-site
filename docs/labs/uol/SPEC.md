@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/SPEC.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/SPEC.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -226,7 +226,7 @@ compiled target, because a language whose output depends on which target you
 chose is not one language. `type()` is unaffected and still reports `Float`,
 which is a question about the value rather than about its rendering.
 
-## 8. Code generation: `uol build --target js|wasm|c` (designed-not-specified)
+## 8. Code generation: `uol build --target js|wasm|c|rust` (designed-not-specified)
 
 `uol build <file.uol> --target js` compiles a program to an ES module that runs
 under `node`. The only programs it accepts are ones with **no chain, no key and
@@ -247,6 +247,7 @@ backend:
 | `UOL-CODEGEN-013` | a name with no local slot |
 | `UOL-CODEGEN-014` | `--target wasm` without `--out`: it writes a binary |
 | `UOL-CODEGEN-034` | `--target js`: an Int literal past 2^53 - 1, which a JavaScript number cannot hold exactly |
+| `UOL-CODEGEN-035` | `--target rust`: a program that could nest expressions and blocks past the interpreter's 20,000 across calls, a limit the emitted file does not count |
 | `UOL-CODEGEN-000` | an unknown target |
 | `UOL-CODEGEN-030` | `--target kotlin`: named refusal, no Kotlin toolchain here to run it with |
 | `UOL-CODEGEN-031` | `--target swift`: named refusal, no Swift toolchain here to run it with |
@@ -278,6 +279,15 @@ The module exports `run`. Everything else is refused by code (`UOL-CODEGEN-011`
 to `-014`), because strings and collections need a linear-memory model that does
 not exist yet. A test instantiates the module under node and diffs its output
 against the interpreter's, so the target is executed rather than described.
+
+`--target rust` emits one Rust source file that needs only the standard library
+and builds with `rustc --edition 2021 -O` without a warning. It carries the
+interpreter's dynamic values in a prelude written to the interpreter's rules, so
+it compiles everything the JavaScript target compiles and more: an Int and a
+Float stay distinct at run time, every Int is exact to 64 bits, and a run-time
+refusal prints the interpreter's line, code, message and hint. It refuses what
+JavaScript refuses with the same codes, and a program whose nesting could pass
+the interpreter's limit with `UOL-CODEGEN-035` (deviations section 124).
 
 `--target c` emits one C11 translation unit for a larger subset, because a C
 compiler runs on the machine that builds UOL: integers (`long long`), floats

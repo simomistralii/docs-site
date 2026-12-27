@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/status.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/status.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -17,7 +17,7 @@ answer, short, and it says which page holds the evidence for each claim.
 
 UOL is a small language with three human surfaces - English, French and Arabic -
 one canonical AST, and a compiler that runs a program the same way whether it is
-interpreted or built for JavaScript, WebAssembly or C. It exists to make one kind
+interpreted or built for JavaScript, WebAssembly, C or Rust. It exists to make one kind
 of program readable and safe to write: the kind that holds a key and talks to a
 chain. Programs are written in a mode - `read`, `sign` or `audit` - and the
 compiler enforces the mode rather than trusting the program.
@@ -27,22 +27,23 @@ compiler enforces the mode rather than trusting the program.
 | you can | how |
 | --- | --- |
 | run a program | `uol run file.uol` - interpreter, with the mode system, `@secret`, declared entropy, agents with budgets |
-| build one | `uol build file.uol --target js\|wasm\|c` - C covers numbers, strings, lists, loops and printing; WebAssembly covers integers, booleans and functions of them |
+| build one | `uol build file.uol --target js\|wasm\|c\|rust` - Rust covers the whole fragment with no chain and JavaScript nearly all of it; C covers numbers, strings, lists, loops and printing; WebAssembly covers integers, booleans and functions of them |
 | call it from another language | Python, JavaScript and Go bindings over the C ABI |
 | read a chain | eleven chains across three families, each identity checked against a pinned registry before the first read |
+| browse what it reads | `uol explorer file.uol` - an explorerlab configuration that reads exactly the nodes the program declares, with no key and no credential in it |
 | sign and send | EVM EIP-1559, Bitcoin P2WPKH, Solana transfer - each proven by a real node accepting the transaction |
 | trust an address | every address decoded in full before it is signed or read: checksum, network, type (`UOL-ADDR-*`) |
 | prove a program | `uol certify` / `uol verify` over the arithmetic fragment, with Farkas certificates |
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace, or breakpoints and stepping with `--break`), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover, in the document's language), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 132 Rust tests, 8 ABI
-tests and 794 Python tests; `python tools/counts.py --check` compares that
+Every one of those is tested on every push. The suite is 134 Rust tests, 8 ABI
+tests and 808 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 325 of them, each with a code
+Refusals are the design, not the gaps. There are 329 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -76,8 +77,8 @@ so the list cannot drift.
   the SBOM is deterministic; CI diffs it.
 - **Test counts, refusal counts, the target table and the provenance rows** are
   each compared with the code by a test, so a hand-typed number cannot drift.
-- **Target parity.** A generated program, run through the interpreter and both
-  compiled targets, has to behave identically: same exit status, same code, same
+- **Target parity.** A generated program, run through the interpreter and the
+  C, JavaScript and Rust targets, has to behave identically: same exit status, same code, same
   output. 40 cases on every push, 1500 a week, and a divergence is shrunk to a
   permanent case ([`fuzz.md`](fuzz.md)).
 - **Parsers do not crash.** Every reader of outside bytes (PSBT, transactions,
@@ -109,7 +110,7 @@ needs corrected.
 ## What is not started
 
 Mainnet. A registry for `uol pkg`. A debugger with breakpoints. Scheduling,
-persistence or concurrency for agents. Code generation for Kotlin, Swift, Rust or
+persistence or concurrency for agents. Code generation for Kotlin, Swift or
 OCI. ZK circuits are recognised as a type name and refused, not implemented
 (MuSig2, FROST, with a dealer or a distributed key generation, and Shamir
 backups are built). Post-quantum signatures sign
@@ -132,5 +133,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/ROADMAP.md)
 (what is next, and why).

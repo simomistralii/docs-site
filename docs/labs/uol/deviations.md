@@ -1,11 +1,11 @@
 ---
 title: "Deviations from the specification, and why"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/deviations.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/deviations.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/deviations.md"><code>simomistralii/uol/docs/deviations.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Deviations from the specification, and why
 
 Every place this build departs from the UOL specification the project was given.
@@ -4633,3 +4633,143 @@ WebAssembly still refuse `try` with `UOL-CODEGEN-033`.
 interpreter's for the refusals both raise the same way, but not for an Int past
 2^53 - 1, which this target refuses with its own explanation (section 115).
 C and WebAssembly do not catch yet.
+
+## 124. A Rust target
+
+**What was missing.** Requirement 6 lists Rust among the targets, and `uol
+build --target rust` answered `UOL-CODEGEN-000`, an unknown target.
+
+**What this build does.** `uol build prog.uol --target rust --out prog.rs`
+writes one Rust source file that needs the standard library and nothing else;
+`rustc --edition 2021 -O prog.rs` builds it without a warning. Unlike the C
+target, which types every expression before it runs, it carries the
+interpreter's dynamic values: the file starts with a prelude that defines a
+value (`Null`, `Int`, `Float`, `Bool`, `Str`, `List`, `Map`) and every operation
+on it as `interp.rs` defines it. Because the interpreter is itself Rust, the
+hard parts match by construction rather than by imitation: `f64`'s own
+formatting prints a float, `checked_add` and its siblings refuse an Int past 64
+bits (`UOL-RUN-015`, section 115), `str::parse` is `int()`, and an Int and a
+Float stay two types at run time, so `7 / 2` is `3` and `7.0 / 2` is `3.5`
+without the JavaScript target's static guess (`UOL-CODEGEN-027` has no
+counterpart here).
+
+What it compiles: every statement and expression of the fragment with no chain,
+no key and no network. That is `let` and assignment, with declared types checked
+as the interpreter checks them (`UOL-TYPE-003`, section 118); `if`, `while` with
+its invariant and variant checks (`UOL-LOOP-001` to `-003`), `for` over a list,
+a map's keys and a string's characters, `break`, `continue` and `return`
+anywhere the interpreter accepts them; functions, nested or not, recursive or
+not, which see their own names and the program's top-level names and never
+their caller's (section 119), and which are callable once their `fn` statement
+has run (`UOL-NAME-004` before); lists, maps (in their order, duplicate keys
+kept), indexing, fields, every operator, `assert`, `print`, and the builtins
+the JavaScript target compiles: `len`, `str`, `int`, `keys`, `type`, `range`
+(`UOL-RUN-017` past 1,000,000 items, section 120). `try ... catch` compiles as
+it does in JavaScript (section 123): the caught map is the interpreter's code,
+message and line, and the groups in the interpreter's `UNCATCHABLE` list go
+through. A chain of more than 1,000 calls is refused with `UOL-RUN-016`, and
+the program runs on a thread with the 1 GiB stack `uol run` uses, so a
+recursion 1,000 deep does not exhaust the native stack.
+
+A refusal at run time is printed the way `uol run` prints it: the same line,
+code, message and hint on stderr, with the text of an `@secret` value replaced
+by `[secret]`, and exit status 1, after everything the program printed before
+it. The tests compare stderr byte for byte, not only the code.
+
+What it refuses at build time, with the codes the JavaScript target uses: a
+node or a model (`UOL-CODEGEN-001`), a builtin that needs the sidecar, a node
+or a key (`UOL-CODEGEN-002`), an agent or `spawn` (`UOL-CODEGEN-003`), a secure
+zone or entropy (`UOL-CODEGEN-004`), `mode sign` (`UOL-CODEGEN-005`) and a
+`budget` declaration (`UOL-CODEGEN-006`). One code is new,
+`UOL-CODEGEN-035`: the interpreter also stops a program that has more than
+20,000 expressions and blocks evaluated inside one another across calls
+(section 116). The Rust file counts calls but not that nesting, so the build
+computes the deepest nesting the program could reach (the top level's depth,
+plus 1,000 times the deepest function body when a function can call itself,
+or the heaviest chain of calls when none can) and refuses the program when it
+could pass the limit. A recursive function would need a body nested about 20
+levels deep for that; such a program is refused rather than allowed to run
+where `uol run` would have stopped it.
+
+**The proofs.** The differential sweep (`fuzz/run.py`) runs every generated
+program through the Rust target beside C and JavaScript, and a warning from
+`rustc` counts as a divergence; 300 cases with seed 12345 and 300 with seed 777
+found none. The end-to-end tests build `examples/c.uol`, `pure.uol` and
+`numeric.uol` with `rustc` and diff their output with `uol run`, and compare
+output, exit status and stderr for arithmetic, loops, functions, strings and
+collections, each overflow, a recursion 999 and 1,000 deep, and `try` catching
+by code and line. `tests/test_conformance_runtime.py` runs the smallest
+program for each runtime refusal through it and compares stderr with `uol
+run`'s byte for byte, and compiles every example it can and diffs the output.
+The conformance tests check the build-time refusals by code.
+
+**What it is not.** A way to run a wallet: everything that touches a node, a
+key or the sidecar is refused, as in every compiled target. `--exports` stays
+JavaScript's (`UOL-BIND-006`). A long chain of one operator (`a + b + ...`)
+is emitted as a sequence of steps rather than nested calls, because `rustc`
+takes minutes over a thousand nested calls; it is evaluated in the same order.
+
+## 125. Test networks derive with SLIP-44's coin type `1'`
+
+Before, `derive` on Bitcoin, Litecoin and Dogecoin testnet and regtest used the
+mainnet coin type (`m/84'/0'/0'/0/0` on Bitcoin), so one seed had the same keys
+on every network. That was a choice, and the specification left it open. Simo
+chose the standard on 27 December 2026: SLIP-44 registers coin type `1'` for
+every test network, and Bitcoin Core's wallet uses it on testnet and regtest.
+
+Now the default path on those six networks is `m/84'/1'/0'/0/0`
+(`m/44'/1'/0'/0/0` on Dogecoin, which has no segwit). A key used on a test
+network is then never the key of a mainnet address, so a test that leaks a key
+leaks nothing that holds real money. The `abandon ... about` phrase gives
+`tb1q6rz28mcfaxtmd6v789l9rrlrusdprr9pqcpvkl`, the vector other wallets publish
+for that path, and `bcrt1q6rz28mcfaxtmd6v789l9rrlrusdprr9pz3cppk` on regtest.
+
+**What changes for an existing user.** Every address derived with no path on
+those networks changes. Funds at an old address are not lost: `derive(phrase,
+"btc-testnet", "m/84'/0'/0'/0/0")` still gives the old key, and `sign` takes
+the same path. A path given in the program is used as written on every network;
+only the default moved.
+
+**What does not change.** Mainnet paths, and the EVM and Solana test networks,
+which keep coin types 60' and 501' because MetaMask, Phantom and the other
+wallets of those families do, so an address on Sepolia or Solana devnet stays
+the address the same phrase has in those wallets. A Taproot or MuSig path is
+always given by the program and is not touched.
+
+Tests: `tests/test_crypto.py` checks the default path and the published
+testnet vector on each network, the e2e demo prints the new regtest address,
+and `examples/psbt.uol` now spends from it.
+
+## 126. `uol explorer`: the explorer of a program is explorerlab, pointed at its nodes
+
+The specification asks for an explorer generated from `.uol`. explorerlab is
+already a block explorer that reads only from the nodes its configuration
+names, on the same eleven chains, and holds no key. Simo chose on 27 December
+2026 to link UOL to explorerlab first, read-only, and to leave walletlab alone.
+
+`uol explorer prog.uol [--out PATH]` writes an explorerlab configuration from
+the program's `node` declarations, and nothing else: each node becomes the
+explorerlab network of its family (`btc` is `bitcoin`, `sol` is `solana`), its
+URLs then its `fallback` become that network's endpoints, in order, and the
+`networks` list holds exactly those networks. `explorerlab serve --config PATH`
+then shows the chains the program reads, from the nodes it trusts.
+
+The file names the program it came from (`generated_by`: the file name and the
+SHA-256 of its source) and, for each network, the UOL node and chain it came
+from. It holds no key, no phrase and no credential: explorerlab reads its node
+credentials from its own environment, as `uol run` reads `UOL_RPC_AUTH`, and
+the tests check that no example's configuration has a word of one.
+
+Refusals, in a new group explained in French and Arabic:
+
+- `UOL-EXPL-001`: the program declares no node.
+- `UOL-EXPL-002`: a node is on a chain explorerlab does not read (none of
+  UOL's eleven families is, today; the check is there for the next one).
+- `UOL-EXPL-003`: two nodes are on one explorerlab network, such as Sepolia and
+  a devnet; explorerlab shows one node set per network, so the second is
+  refused by line rather than dropped.
+
+What it is not: the network a node declares is not passed on, because
+explorerlab asks the node itself what it is, and a mismatch between the two is
+for `uol doctor`; and explorerlab's pages are its own, not pages UOL generates.
+The wallet UI half of Phase 2 is still missing.

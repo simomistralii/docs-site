@@ -1,11 +1,11 @@
 ---
 title: "explorerlab"
 lab: "explorerlab"
-source: "https://github.com/simomistralii/explorerlab/blob/ddad175a150e14be17423a08cf526d09949b1e29/README.md"
-commit: "ddad175a150e14be17423a08cf526d09949b1e29"
+source: "https://github.com/simomistralii/explorerlab/blob/ac84c5f73d3e2248887b70a6051e7542a787baed/README.md"
+commit: "ac84c5f73d3e2248887b70a6051e7542a787baed"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/explorerlab/blob/ddad175a150e14be17423a08cf526d09949b1e29/README.md"><code>simomistralii/explorerlab/README.md</code></a> at commit <a href="https://github.com/simomistralii/explorerlab/tree/ddad175a150e14be17423a08cf526d09949b1e29"><code>ddad175</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/explorerlab/blob/ac84c5f73d3e2248887b70a6051e7542a787baed/README.md"><code>simomistralii/explorerlab/README.md</code></a> at commit <a href="https://github.com/simomistralii/explorerlab/tree/ac84c5f73d3e2248887b70a6051e7542a787baed"><code>ac84c5f</code></a>. This page is a copy: the repository is the source of truth.</div>
 <div align="center" markdown="1">
 
 <img src="_files/assets/banner.svg" alt="explorerlab: a trustless multi-chain block explorer that reads only from your own nodes" width="100%">
@@ -26,7 +26,7 @@ No explorer API · no hosted indexer · no telemetry · no keys · no transactio
 <!-- figures:stats -->
 | chains | hosts refused by name | keys held | Python tests | front-end tests |
 | :---: | :---: | :---: | :---: | :---: |
-| **11** | **44** (17 explorers, 27 hosted RPC) | **0** | **131** (65 end to end) | **10** |
+| **11** | **44** (17 explorers, 27 hosted RPC) | **0** | **138** (65 end to end) | **10** |
 <!-- /figures:stats -->
 
 ```console
@@ -86,6 +86,20 @@ cd explorerlab && pip install -e . && cd web && npm ci && npm run build && cd ..
 ```
 
 `python -m explorerlab` works as well as the `explorerlab` command.
+
+**From a UOL program.** [UOL](../uol/index.md) writes this
+file from the nodes a program declares, so the explorer shows exactly what that
+program reads, from the nodes it trusts:
+
+```bash
+uol explorer wallet.uol --out explorerlab.json   # one network per node, fallback URLs kept
+explorerlab serve --config explorerlab.json
+```
+
+The file names the program and its SHA-256 (`generated_by`, shown by
+`/api/config`, and marked `edited` once you change an endpoint from the page).
+It holds no key and no credential: node credentials stay in this explorer's
+environment, as they do for a file you write by hand.
 
 Two nodes is all you need to see the interesting part:
 

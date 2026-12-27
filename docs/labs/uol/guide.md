@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/guide.md"
-commit: "db5feb40c883035aa55b311e2f20bbadee8c188a"
+source: "https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/guide.md"
+commit: "59f5968384929f3284369de1cd2ac804457f578e"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/db5feb40c883035aa55b311e2f20bbadee8c188a"><code>db5feb4</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/59f5968384929f3284369de1cd2ac804457f578e"><code>59f5968</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/db5feb40c883035aa55b311e2f20bbadee8c188a/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/59f5968384929f3284369de1cd2ac804457f578e/ROADMAP.md).
 
 ## Chains
 
@@ -110,6 +110,7 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol check <file>` | parse and run the semantic checks, execute nothing; `--json` reports a refusal as JSON too |
 | `uol ast <file>` | print the canonical AST as JSON |
 | `uol describe <file>` | the program as a machine-readable description (language, nodes, functions, AST) |
+| `uol explorer <file> [--out <path>]` | an explorerlab configuration that reads exactly the nodes the program declares; then `explorerlab serve --config <path>` |
 | `uol tokens <file>` | the token stream, which is how you see the lexer is language-blind |
 | `uol keywords` | the keyword table in every supported language |
 | `uol doctor --nodes nodes.toml` | ask each configured node what it is |
@@ -123,6 +124,7 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol build <file> --target js` | compile a program with no chain to an ES module that runs under `node` |
 | `uol build <file> --target wasm --out <path>` | compile the numeric subset to a WebAssembly module |
 | `uol build <file> --target c --out <path>` | compile to one C11 translation unit, which you build with `cc` |
+| `uol build <file> --target rust --out <path>` | compile to one Rust file with no dependency, which you build with `rustc --edition 2021 -O` |
 | `uol build <module> --target js --exports` | compile a module whose functions a host imports (the JavaScript binding) |
 | `uol lsp` | the language server, over stdio |
 | `uol agents --record <file>` | read back the agent runs a previous `uol run --agent-record <file>` wrote |
@@ -211,6 +213,7 @@ clause behaves as it always has, and `--read-only` is off unless asked for.
 | interpreted | `uol run program.uol` |
 | native | `uol build program.uol --target c --out program.c && cc -O2 -o program program.c` |
 | JavaScript | `uol build program.uol --target js --out program.mjs && node program.mjs` |
+| Rust | `uol build program.uol --target rust --out program.rs && rustc --edition 2021 -O program.rs` |
 | WebAssembly (numbers) | `uol build program.uol --target wasm --out program.wasm`, instantiated by your host |
 | from Python | `import uol; uol.load("program.uol").my_fn(2, 3)` (see `docs/bindings.md`) |
 | from JavaScript | `uol build module.uol --target js --exports --out module.mjs`, then `import { my_fn }` |
