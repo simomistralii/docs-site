@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/refusals.md"
-commit: "b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"
+source: "https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/refusals.md"
+commit: "a91646454ae65be0361161dd4f4c960d66f4ca94"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/b92f71f4c2859e1dccc4a1526fe6ffc74761ee5c"><code>b92f71f</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a91646454ae65be0361161dd4f4c960d66f4ca94"><code>a916464</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-345 codes in 56 groups.
+346 codes in 57 groups.
 
 ## ABI
 
@@ -102,6 +102,12 @@ raises, both fail the build.
 | `UOL-ATTEST-002` | %s changed since it was signed (or the signature is for another file) | `sidecar/uol_attest.py` |
 | `UOL-ATTEST-003` | no trust anchor: pass the file of trusted keys (a key in the signature proves nothing) | `sidecar/uol_attest.py` |
 | `UOL-ATTEST-004` | --strict-pqc: %s names no ML-DSA key for %s | `sidecar/uol_attest.py` |
+
+## AUDIT
+
+| code | message | raised in |
+| --- | --- | --- |
+| `UOL-AUDIT-001` | curvecheck and the built-in audit disagree on %s's %s: curvecheck says %s, the built-in says %s; one of them, or UOL's table, is wrong | `sidecar/uol_audit.py` |
 
 ## BIND
 
