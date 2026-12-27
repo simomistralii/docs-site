@@ -1,11 +1,11 @@
 ---
 title: "UOL Phase 0: canonical specification"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/phase0-spec.md"
-commit: "a91646454ae65be0361161dd4f4c960d66f4ca94"
+source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/phase0-spec.md"
+commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a91646454ae65be0361161dd4f4c960d66f4ca94"><code>a916464</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/phase0-spec.md"><code>simomistralii/uol/docs/phase0-spec.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL Phase 0: canonical specification
 
 Status: **adopted for Phase 1**. Sections marked *(designed)* are not
@@ -41,17 +41,20 @@ program     = { statement } EOF ;
 statement   = let | assign | if | while | for | fn | return | print
             | assert | break | continue | secure | node | entropy | budget | expr-stmt ;
 
-let         = LET IDENT [ ":" type ] "=" expr [ ";" ] ;
+let         = { annotation } LET IDENT [ ":" type ] "=" expr [ ";" ] ;
+annotation  = "@" IDENT [ "(" [ apart { ( "." | "," ) apart } ] ")" ] ;
+apart       = IDENT | STRING | keyword ;   (* a keyword is read as its canonical name *)
+              (* @secret, @test-only, @capability(net.read, fs), @capability(), @zone(secure) *)
 assign      = IDENT "=" expr [ ";" ] ;
 if          = IF expr THEN { statement } [ ELSE { statement } ] END ;
 while       = WHILE expr [ invariant ] [ variant ] DO { statement } END ;
 invariant   = INVARIANT expr ;   (* the induction hypothesis *)
 variant     = VARIANT expr ;     (* the decreasing measure, an Int *)
-agent       = AGENT IDENT "(" params ")" [ MODE IDENT ] [ BUDGET INT ]
+agent       = { annotation } AGENT IDENT "(" params ")" [ MODE IDENT ] [ BUDGET INT ]
               { statement } END ;
 spawn       = SPAWN IDENT "(" [ expr { "," expr } ] ")" ;
 for         = FOR IDENT IN expr DO { statement } END ;
-fn          = FN IDENT "(" [ param { "," param } ] ")" [ ( ":" | "->" ) type ]
+fn          = { annotation } FN IDENT "(" [ param { "," param } ] ")" [ ( ":" | "->" ) type ]
               { statement } END ;
 param       = IDENT [ ":" type ] ;
 return      = RETURN [ expr ] [ ";" ] ;
@@ -337,9 +340,17 @@ to the same allowlist.
 | key material outside `secure { ... }` | `UOL-SEC-003` | check time |
 | unknown chain on a node | `UOL-NODE-003` | check time |
 | node argument that is not a declared node | `UOL-NODE-001` | check time |
+| a capability above the program's or the agent's mode | `UOL-CAP-001` | check time |
+| a function or agent needing a capability its `@capability(...)` does not list, directly or through calls | `UOL-CAP-003` | check time |
+| the same, for what only the run decides (a computed `raw_rpc` method or `watch` argument, a plan's step) | `UOL-CAP-004` | run time |
+| a `@zone(secure)` function called from outside a secure zone | `UOL-CAP-005` | check time, and at run time from the bindings |
 
 `secure { ... }` is a lexical scope with a depth counter. `mnemonic`, `sign` and
-`watch` are legal only inside it. The block is a static marker, not a sandbox:
+`watch` are legal only inside it, or in the body of a `@zone(secure)` function,
+which is a secure zone that only a secure zone may call. Status, 27 December
+2026: `@capability(...)` on a function or an agent is enforced against the nine
+capabilities of `crates/uol-core/src/capability.rs`, which are also the mode
+table (`docs/deviations.md` section 134). The block is a static marker, not a sandbox:
 it does not restrict what a program can do with a string it already holds. The
 README says so.
 

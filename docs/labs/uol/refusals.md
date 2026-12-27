@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/refusals.md"
-commit: "a91646454ae65be0361161dd4f4c960d66f4ca94"
+source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/refusals.md"
+commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a91646454ae65be0361161dd4f4c960d66f4ca94/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a91646454ae65be0361161dd4f4c960d66f4ca94"><code>a916464</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-346 codes in 57 groups.
+351 codes in 57 groups.
 
 ## ABI
 
@@ -125,7 +125,12 @@ raises, both fail the build.
 
 | code | message | raised in |
 | --- | --- | --- |
-| `UOL-CAP-001` | {} is declared but this program is mode {} | `crates/uol-core/src/sema.rs` |
+| `UOL-CAP-001` | {} declares capability {}, which mode {} does not allow: {} | `crates/uol-core/src/sema.rs` |
+| `UOL-CAP-002` | @capability names no capability | `crates/uol-core/src/capability.rs` |
+| `UOL-CAP-003` | {} calls {}{}, which needs capability {}, and it declares {} | `crates/uol-core/src/sema.rs` |
+| `UOL-CAP-004` | {} needs capability {}, and {} declares {}, so it was refused as it ran | `crates/uol-core/src/interp.rs` |
+| `UOL-CAP-005` | {} is @zone(secure), and this call is outside a secure zone | `crates/uol-core/src/interp.rs` |
+| `UOL-CAP-006` | @zone(secure) is written on {}, and a zone is a function's | `crates/uol-core/src/sema.rs` |
 
 ## CFG
 
@@ -160,7 +165,7 @@ raises, both fail the build.
 | `UOL-CODEGEN-001` | model {:?} is asked over the network: this backend compiles programs with no network | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-002` | {} needs the sidecar, a node or a key, so it has no JavaScript form | `crates/uol-core/src/codegen_js.rs` |
 | `UOL-CODEGEN-003` | {} belongs to the agent sandbox (plans, messages, schedules), which this backend does not emit | `crates/uol-core/src/codegen_c.rs` |
-| `UOL-CODEGEN-004` | a secure zone holds key material, which this backend never sees | `crates/uol-core/src/codegen_c.rs` |
+| `UOL-CODEGEN-004` | a secure zone holds key material, which this backend never sees: fn {:?} is @zone(secure) | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-005` | mode sign programs sign and broadcast, and this backend has no key and no chain; \
              compile a mode read or mode audit program instead | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-006` | a return outside a function has no WebAssembly form | `crates/uol-core/src/codegen_wasm.rs` |
@@ -381,7 +386,7 @@ raises, both fail the build.
 | `UOL-PARSE-008` | map key must be a name or string, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-009` | expected an expression, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-010` | unexpected {} in an annotation argument | `crates/uol-core/src/parser.rs` |
-| `UOL-PARSE-011` | an annotation must precede let or fn, found {} | `crates/uol-core/src/parser.rs` |
+| `UOL-PARSE-011` | an annotation must precede let, fn or agent, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-012` | expected a positive step budget, found {} | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-013` | this is nested more than {} deep | `crates/uol-core/src/parser.rs` |
 | `UOL-PARSE-014` | _(message assembled at run time)_ | `crates/uol-core/src/parser.rs` |
