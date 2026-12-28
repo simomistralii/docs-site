@@ -1,11 +1,11 @@
 ---
 title: "The differential sweep"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/fuzz.md"
-commit: "a0277c761d4efccbf09ba402c7344a988797033f"
+source: "https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/fuzz.md"
+commit: "78353edd16b3ff0d868b920bbd504d69c5787910"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/fuzz.md"><code>simomistralii/uol/docs/fuzz.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78353edd16b3ff0d868b920bbd504d69c5787910"><code>78353ed</code></a>. This page is a copy: the repository is the source of truth.</div>
 # The differential sweep
 
 UOL's promise is that a program behaves the same way however it is run. The
@@ -105,7 +105,7 @@ input with, and an input kept when it reaches a counter or a hit count never
 seen before.
 
 ```console
-$ python3 tools/covfuzz.py --seconds 60                 # build, replay fuzz/crashes/, fuzz all 12 targets
+$ python3 tools/covfuzz.py --seconds 60                 # build, replay fuzz/crashes/, fuzz all 13 targets
 $ python3 tools/covfuzz.py --targets fmt,lsp --seconds 300
 $ python3 tools/covfuzz.py --compare --seconds 180      # each target guided, then blind
 ```
@@ -113,7 +113,8 @@ $ python3 tools/covfuzz.py --compare --seconds 180      # each target guided, th
 The targets: the lexer and parser (`parse`), the parser with the checks
 (`analyze`), `uol fmt`'s round trip (`fmt`: what is printed parses back to the
 same program, keeps every comment, and prints the same again), the language
-server (`lsp`, a whole session of framed messages), the C ABI (`abi`), addresses
+server (`lsp`, a whole session of framed messages), the debug adapter (`dap`, a
+whole session of framed requests driving a fixed program), the C ABI (`abi`), addresses
 (`address`), `nodes.toml` (`nodes`), derivation paths, hex, BIP-39 phrases and
 SLIP-39 shares (`signer-text`), SLIP-39 combination (`slip39`), one request of
 `uol-signer`'s protocol (`signer`), post-quantum boxes and vault keys (`pqbox`),
