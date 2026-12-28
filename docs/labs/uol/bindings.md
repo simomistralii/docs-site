@@ -1,11 +1,11 @@
 ---
 title: "Bindings: calling a UOL module from another language"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/bindings.md"
-commit: "ce0b67aa5dcc867ed782eee74cdabd6407e663c4"
+source: "https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/docs/bindings.md"
+commit: "33500e51896268bee194dd8f3a87d3db8b3a4beb"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/bindings.md"><code>simomistralii/uol/docs/bindings.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ce0b67aa5dcc867ed782eee74cdabd6407e663c4"><code>ce0b67a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/docs/bindings.md"><code>simomistralii/uol/docs/bindings.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/33500e51896268bee194dd8f3a87d3db8b3a4beb"><code>33500e5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Bindings: calling a UOL module from another language
 
 A UOL module is a set of functions. The bindings make those functions callable
@@ -105,8 +105,8 @@ try { add(1); } catch (e) { e.code; }   // "UOL-ARITY-001"
 A module-level statement with an effect is refused at build (`UOL-BIND-003`), for
 the same reason as in Python: a module is imported, not executed. Top-level
 `let`s become module-level constants, so they are visible inside the functions.
-`--exports` with a target that exports a program rather than functions is refused
-(`UOL-BIND-006`).
+`--exports` with a target that exports a program rather than functions (`c`,
+`rust`, `java`) is refused (`UOL-BIND-006`).
 
 The difference from the Python binding is worth stating: Python calls the
 interpreter through the ABI, so a call is interpreted. JavaScript gets compiled
