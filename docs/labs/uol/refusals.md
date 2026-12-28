@@ -1,11 +1,11 @@
 ---
 title: "Refusal codes"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/refusals.md"
-commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
+source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/refusals.md"
+commit: "a0277c761d4efccbf09ba402c7344a988797033f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/refusals.md"><code>simomistralii/uol/docs/refusals.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Refusal codes
 
 Every way UOL says no, with the message it prints and the file that raises it.
@@ -15,7 +15,7 @@ compares the page with the whole repository in both directions: a code raised in
 binding or an example that is missing here, and a page that names a code nothing
 raises, both fail the build.
 
-351 codes in 57 groups.
+353 codes in 57 groups.
 
 ## ABI
 
@@ -189,6 +189,7 @@ raises, both fail the build.
 | `UOL-CODEGEN-033` | try runs in the interpreter only: the compiled targets do not catch refusals yet | `crates/uol-core/src/codegen_c.rs` |
 | `UOL-CODEGEN-034` | {} is beyond 2^53 - 1, past which a JavaScript number cannot hold every Int exactly | `crates/uol-core/src/codegen_js.rs` |
 | `UOL-CODEGEN-035` | calls, blocks and expressions could nest {} deep here, past the {} where uol run stops a program; this target counts only the calls | `crates/uol-core/src/codegen_rust.rs` |
+| `UOL-CODEGEN-036` | {} is checked by the address rules of its chain, which the {} target does not carry | `crates/uol-core/src/typing.rs` |
 
 ## DBG
 
@@ -619,6 +620,7 @@ raises, both fail the build.
 | `UOL-TYPE-001` | unknown type {:?} | `crates/uol-core/src/sema.rs` |
 | `UOL-TYPE-002` | type {:?} is declared in the specification but not implemented in this build | `crates/uol-core/src/sema.rs` |
 | `UOL-TYPE-003` | {} and is given a Float | `crates/uol-core/src/codegen_js.rs` |
+| `UOL-TYPE-004` | {} names {}, which has no addresses this build validates | `crates/uol-core/src/sema.rs` |
 
 ## TYPED
 

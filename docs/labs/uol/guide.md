@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/guide.md"
-commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
+source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/guide.md"
+commit: "a0277c761d4efccbf09ba402c7344a988797033f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/ROADMAP.md).
 
 ### Capabilities, per function and per agent
 
@@ -317,6 +317,27 @@ hex), `Finality` (`pending`, `confirmed(n)`, `safe`, `finalized`,
 or a network a chain names, such as `amoy`) and `Amount` (an Int that is not
 negative, or digits with at most one point; never a Float). A wrong value is
 `UOL-TYPE-003` (`examples/typed_values.uol`).
+
+Four more carry a decision each (deviations section 136). `ChainId` is a chain
+key a node may name (`"btc-regtest"`, never the EVM number). `Signature` is the
+map `sign` returns: a signed transaction or PSBT, or a message signature whose
+`signature` has its `scheme`'s form. `FeeRate` is a value with its unit,
+`{"value": "12.5", "unit": "sat/vB"}`, with `sat/vB`, `gwei/gas`, `wei/gas`,
+`microlamports/cu` or `lamports/signature`; a bare number is refused. And an
+address can be bound to a chain, checked by the rules every builtin applies to
+an address:
+
+```
+fn pay(to: Address[eth-sepolia]) -> Str
+  return "paying " + to
+end
+let change: Address[btc-regtest] = "bcrt1qcr8te4kr609gcawutmrza0j4xv80jy8zeqchgx"
+```
+
+A Bitcoin regtest address given to `Address[btc-mainnet]`, or an EVM address
+with a wrong EIP-55 checksum, is `UOL-TYPE-003` with the address check's own
+code in the message (`examples/typed_addresses.uol`). Such a program runs in
+the interpreter only: the compiled targets refuse it (`UOL-CODEGEN-036`).
 
 A node may declare what a program is allowed to ask it, and a run may be
 read-only:
