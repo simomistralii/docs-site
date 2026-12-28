@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/guide.md"
-commit: "a0277c761d4efccbf09ba402c7344a988797033f"
+source: "https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/guide.md"
+commit: "78353edd16b3ff0d868b920bbd504d69c5787910"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78353edd16b3ff0d868b920bbd504d69c5787910"><code>78353ed</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/ROADMAP.md).
 
 ### Capabilities, per function and per agent
 
@@ -162,6 +162,7 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol build <file> --target rust --out <path>` | compile to one Rust file with no dependency, which you build with `rustc --edition 2021 -O` |
 | `uol build <module> --target js --exports` | compile a module whose functions a host imports (the JavaScript binding) |
 | `uol lsp` | the language server, over stdio |
+| `uol dap` | the debugger of `uol dbg --break`, driven by an editor over the Debug Adapter Protocol on stdio: breakpoints, stepping, pause, the stack, the names in sight, secrets scrubbed (below) |
 | `uol agents --record <file>` | read back the agent runs a previous `uol run --agent-record <file>` wrote |
 | `uol run <file> --agent-steps <n>` | cap the steps every agent in the run may use together; a spawn past it is `skipped` with a code |
 | `uol run <file> --require-locked-memory` | refuse a `mode sign` program unless the signer's seeds and shares can be kept in locked memory (`UOL-KEY-017`; also `UOL_REQUIRE_MLOCK=1`, see `docs/deviations.md` 129) |
@@ -178,6 +179,38 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol frost nonce <share.json> <tx.psbt>` then `uol frost sign <share.json> <tx.psbt>` | one signer's two rounds on a PSBT built with `"frost": group_key`; the last signer finalises it |
 | `uol pkg install <dir> --trust <keys> --store <dir>` | verify first, then copy; there is no flag that skips verification |
 | `uol run <file> --require-proof` | refuse to run a program that has no certificate next to it |
+
+`uol dap` takes no arguments: the editor sends the program in its launch
+request, with `stopOnEntry`, `noDebug` and `nodes` (a `nodes.toml` path) if
+wanted. No extension is shipped; an editor that can start a debug adapter as a
+program runs it. For VS Code, with any extension that registers a debugger
+type for `uol dap` (VS Code itself needs one per type), the launch
+configuration is:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "uol",
+      "request": "launch",
+      "name": "Debug this UOL program",
+      "program": "${file}",
+      "stopOnEntry": false
+    }
+  ]
+}
+```
+
+and the debugger type declares `"program": "uol", "args": ["dap"]` as its
+adapter. Editors that take a command directly (Neovim's nvim-dap, Emacs's
+dape, Helix) set the adapter to `uol dap` and the same launch arguments. A
+line with no statement is answered unverified; a refusal stops with reason
+`exception`, its code in the description, then the run ends. Values are shown
+as `uol dbg` shows them: a secret is `[secret]`, a key handle `KeyHandle`, and
+`evaluate` reads one name in sight, never an expression (`docs/deviations.md`
+section 137). The protocol is tested by driving the binary (`tests/test_dap.py`);
+no editor runs in the tests.
 
 A loop that is meant to be certified carries its induction hypothesis and its
 decreasing measure, and the interpreter checks both while it runs:

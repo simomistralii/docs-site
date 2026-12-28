@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/limits.md"
-commit: "a0277c761d4efccbf09ba402c7344a988797033f"
+source: "https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/limits.md"
+commit: "78353edd16b3ff0d868b920bbd504d69c5787910"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78353edd16b3ff0d868b920bbd504d69c5787910"><code>78353ed</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -27,10 +27,16 @@ Read this before believing anything above.
   refused with `UOL-PKG-010` naming the three, while a version that floats is
   `UOL-PKG-006`. Nothing is silently skipped. A signature is only accepted from a key listed in the trust file you
   pass; a key carried inside the package proves nothing and is refused.
-- **The tooling is thin.** `uol fmt`, `uol dbg`, `uol pkg` and `uol lsp` exist.
-  `uol dbg` prints a trace, or with `--break` stops at breakpoints and takes
-  commands from standard input (step, next, print, locals, where); it does not
-  attach to an editor (no Debug Adapter Protocol), and it has no watchpoints.
+- **The tooling is thin.** `uol fmt`, `uol dbg`, `uol dap`, `uol pkg` and
+  `uol lsp` exist. `uol dbg` prints a trace, or with `--break` stops at
+  breakpoints and takes commands from standard input (step, next, print,
+  locals, where). `uol dap` drives the same debugger from an editor over the
+  Debug Adapter Protocol: line breakpoints, stepping, pause, the stack, the
+  names in sight, secrets scrubbed. Neither has watchpoints or conditional
+  breakpoints; in the editor values do not expand, `evaluate` reads one name
+  and runs no expression, the program's output arrives at each stop rather
+  than as it prints, and no editor extension is shipped (VS Code needs one to
+  name the debugger type).
   There is no package manager with a registry (see the `uol pkg` entry above).
   Code generation exists for JavaScript, WebAssembly (integers, booleans and their functions), C and
   Rust, and bindings for Python and JavaScript; Kotlin and Swift refuse by name with the
@@ -486,8 +492,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 892 Python tests: the demo in three languages, the chain table, the
-- 892 Python tests: the demo in three languages, the chain table, the
+- 899 Python tests: the demo in three languages, the chain table, the
+- 899 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
