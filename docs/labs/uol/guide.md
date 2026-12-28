@@ -1,11 +1,11 @@
 ---
 title: "Guide"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/guide.md"
-commit: "ce0b67aa5dcc867ed782eee74cdabd6407e663c4"
+source: "https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/docs/guide.md"
+commit: "33500e51896268bee194dd8f3a87d3db8b3a4beb"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ce0b67aa5dcc867ed782eee74cdabd6407e663c4"><code>ce0b67a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/docs/guide.md"><code>simomistralii/uol/docs/guide.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/33500e51896268bee194dd8f3a87d3db8b3a4beb"><code>33500e5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Guide
 
 How to build UOL, what every command does, what the language has today, and how the pieces fit.
@@ -64,7 +64,7 @@ A signature that would pass it is refused with `UOL-SPEND-001` before the
 program sees it, and the run stops (`examples/budget.uol`, deviations section
 112). The
 addendum requirements, including the owner's own wording, are in
-[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/ROADMAP.md).
+[`SPEC.md`](SPEC.md); the phase plan is in [`ROADMAP.md`](https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/ROADMAP.md).
 
 ### Capabilities, per function and per agent
 
@@ -160,6 +160,7 @@ python3 -m pip install -r requirements.lock  # optional: the published labs
 | `uol build <file> --target wasm --out <path>` | compile the numeric subset to a WebAssembly module |
 | `uol build <file> --target c --out <path>` | compile to one C11 translation unit, which you build with `cc` |
 | `uol build <file> --target rust --out <path>` | compile to one Rust file with no dependency, which you build with `rustc --edition 2021 -O` |
+| `uol build <file> --target java --out <path>` | compile to one Java file (class `UolProgram`, the JDK alone), which you build with `javac` and run with `java`; a JVM target, not Kotlin |
 | `uol build <module> --target js --exports` | compile a module whose functions a host imports (the JavaScript binding) |
 | `uol lsp` | the language server, over stdio |
 | `uol dap` | the debugger of `uol dbg --break`, driven by an editor over the Debug Adapter Protocol on stdio: breakpoints, stepping, pause, the stack, the names in sight, secrets scrubbed (below) |
@@ -404,6 +405,7 @@ clause behaves as it always has, and `--read-only` is off unless asked for.
 | native | `uol build program.uol --target c --out program.c && cc -O2 -o program program.c` |
 | JavaScript | `uol build program.uol --target js --out program.mjs && node program.mjs` |
 | Rust | `uol build program.uol --target rust --out program.rs && rustc --edition 2021 -O program.rs` |
+| Java (the JVM) | `uol build program.uol --target java --out program.java && javac -d classes program.java && java -cp classes UolProgram` |
 | WebAssembly (numbers) | `uol build program.uol --target wasm --out program.wasm`, instantiated by your host |
 | from Python | `import uol; uol.load("program.uol").my_fn(2, 3)` (see `docs/bindings.md`) |
 | from JavaScript | `uol build module.uol --target js --exports --out module.mjs`, then `import { my_fn }` |

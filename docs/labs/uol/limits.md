@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/limits.md"
-commit: "ce0b67aa5dcc867ed782eee74cdabd6407e663c4"
+source: "https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/docs/limits.md"
+commit: "33500e51896268bee194dd8f3a87d3db8b3a4beb"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ce0b67aa5dcc867ed782eee74cdabd6407e663c4"><code>ce0b67a</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/33500e51896268bee194dd8f3a87d3db8b3a4beb/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/33500e51896268bee194dd8f3a87d3db8b3a4beb"><code>33500e5</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -38,9 +38,9 @@ Read this before believing anything above.
   than as it prints, and no editor extension is shipped (VS Code needs one to
   name the debugger type).
   There is no package manager with a registry (see the `uol pkg` entry above).
-  Code generation exists for JavaScript, WebAssembly (integers, booleans and their functions), C and
-  Rust, and bindings for Python and JavaScript; Kotlin and Swift refuse by name with the
-  reason, and there is no OCI codegen.
+  Code generation exists for JavaScript, WebAssembly (integers, booleans and their functions), C,
+  Rust and Java (the JVM), and bindings for Python and JavaScript; Kotlin and Swift refuse by
+  name with the reason (Java is not Kotlin), and there is no OCI codegen.
 - **The formatter keeps your language, and your comments.** Comments are kept
   (the lexer carries them as trivia and the printer puts each one back: a comment
   on its own line above the next statement, a trailing comment at the end of its
@@ -65,9 +65,9 @@ Read this before believing anything above.
   and are checked by the builtins that take them, not where they are bound;
   and `PSBT`, `ZKProof` and the rest of the owner's list are `UOL-TYPE-002`. A
   `Signature` is checked by its shape, never verified. C and WebAssembly refuse
-  a program that declares one of the nine, and the JavaScript and Rust targets
-  one that declares `Address[chain]` (`UOL-CODEGEN-036`), whose address rules
-  they do not carry (deviations sections 132 and 136).
+  a program that declares one of the nine, and the JavaScript, Rust and Java
+  targets one that declares `Address[chain]` (`UOL-CODEGEN-036`), whose address
+  rules they do not carry (deviations sections 132, 136 and 139).
 - **What is next, and why.** [`roadmap.md`](roadmap.md) lists the decided pieces
   of work with their reasons; the signing path in C is first.
 - **Agents are one construct, not a runtime.** `agent` + `spawn` give a real
@@ -242,12 +242,12 @@ Read this before believing anything above.
   delegatecall, upgradeable, owner controls, EIP-7702 delegation). Neither
   recompiles source, and the flags inform a program rather than stop a send
   (`docs/deviations.md` sections 49 and 50).
-- **`try` catches refusals in the interpreter, JavaScript and Rust only.**
+- **`try` catches refusals in the interpreter, JavaScript, Rust and Java only.**
   WebAssembly and C refuse a program with `try` (`UOL-CODEGEN-033`), and so
   does `certify`. In JavaScript the caught map has the interpreter's code and
   line; its message is that target's own wording, which differs for an Int past
-  2^53 - 1 (section 123). In Rust the map is the interpreter's, message
-  included (section 124). A broken rule is never caught,
+  2^53 - 1 (section 123). In Rust and Java the map is the interpreter's, message
+  included (sections 124 and 139). A broken rule is never caught,
   `try` and `secure` do not mix, and there is no `finally` and no way to raise
   a refusal of one's own (`docs/deviations.md` section 62).
 - **A contract's ABI is the one the program gives.** `read_contract`, `events`
@@ -485,7 +485,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 177 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 179 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -499,8 +499,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 912 Python tests: the demo in three languages, the chain table, the
-- 912 Python tests: the demo in three languages, the chain table, the
+- 929 Python tests: the demo in three languages, the chain table, the
+- 929 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed
@@ -546,7 +546,7 @@ Every runtime refusal is checked the same way, and the programs nobody wrote by
 hand are checked by a seeded differential sweep ([`fuzz.md`](fuzz.md)). `tests/test_conformance_runtime.py`
 holds the smallest program that makes the interpreter stop with each code the
 compiled targets can reach - the `UOL-RUN-*` family, the loop checks and arity -
-and runs each one through the interpreter, the C binary, node and the Rust binary, comparing the
+and runs each one through the interpreter, the C binary, node, the Rust binary and the JVM, comparing the
 exit status, the code in the message and the output printed before stopping. A
 target may refuse a program when it is built, and then it has to name a code;
 what it may not do is run it and answer differently. That test is what found the
@@ -585,6 +585,20 @@ not the interpreter's 20,000-deep nesting of expressions and blocks, so a progra
 that could reach that nesting, a recursion whose body is nested about twenty
 levels deep, is refused when it is built (`UOL-CODEGEN-035`, deviations
 section 124).
+
+The Java target is the Rust target on the JVM: the same values, refusals and
+messages, stderr byte for byte, the same `UOL-CODEGEN-035`. What Java's standard
+library does differently from Rust's is done by the emitted prelude instead
+(Rust's float digits, characters as Unicode scalar values, Rust's `int()` and
+its quoting of a text in a message). The JVM has limits of its own, which it
+names rather than letting `javac` fail: a statement or a function over about
+50,000 characters of Java (a JVM method holds 64 KiB of bytecode), a constant
+pool past 60,000 entries, or blocks nested more than 200 deep, which `javac`'s
+own stack does not always parse, are refused with `UOL-CODEGEN-037`. An
+expression deeper than 40 is written one step per statement, in the
+interpreter's order, because `javac` overflows on a few hundred nested calls.
+It is a JVM target, not the specification's Kotlin, which stays
+`UOL-CODEGEN-030` (deviations section 139).
 
 The addresses in the demo are checked against published vectors: the Bitcoin
 address is the testnet vector of the `abandon ... about` mnemonic at
