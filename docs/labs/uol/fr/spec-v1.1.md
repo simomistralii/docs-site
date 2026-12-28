@@ -1,11 +1,11 @@
 ---
 title: "Spécification UOL v1.1 : la spécification d'origine, corrigée"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/fr/spec-v1.1.md"
-commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
+source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/fr/spec-v1.1.md"
+commit: "a0277c761d4efccbf09ba402c7344a988797033f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/fr/spec-v1.1.md"><code>simomistralii/uol/docs/fr/spec-v1.1.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Spécification UOL v1.1 : la spécification d'origine, corrigée
 
 La version 1.0 est la spécification d'origine du propriétaire du projet (en
@@ -88,7 +88,9 @@ hardware`, `derive(phrase, chaîne)` et `software_export(poignée)`, en anglais,
 en français (`Nœud.rpc`, `SourceEntropie`, `Portefeuille.depuis_mnémonique`) et
 en arabe, avec un AST identique ; `uol fmt` écrit la forme canonique.
 `Finality`, `Network`, `Hash`, `GenesisHash` et `Amount` sont des types déclarés
-dont le contenu est vérifié (écarts, section 132).
+dont le contenu est vérifié (écarts, section 132), de même que `ChainId`,
+`Signature`, `FeeRate` et `Address[chaîne]`, une adresse liée à une chaîne
+(écarts, section 136).
 
 **§4 Multi-chaîne.**
 - La méthode d'écriture de Solana est `sendTransaction`, avec une transaction en

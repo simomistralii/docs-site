@@ -1,11 +1,11 @@
 ---
 title: "UOL specification: addendum of 20 December 2026"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/SPEC.md"
-commit: "3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"
+source: "https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/SPEC.md"
+commit: "a0277c761d4efccbf09ba402c7344a988797033f"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/3e036fc93e5a5c080bb4ccecaec63b8ee112cf4c"><code>3e036fc</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/a0277c761d4efccbf09ba402c7344a988797033f/docs/SPEC.md"><code>simomistralii/uol/docs/SPEC.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/a0277c761d4efccbf09ba402c7344a988797033f"><code>a0277c7</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL specification: addendum of 20 December 2026
 
 This file records the requirements added after Phase 1 shipped. The tokens in
@@ -111,8 +111,12 @@ returns, including a function with a declared result that ends without a
 to a `Float` widens, as arithmetic does. `Hash`, `GenesisHash`, `Finality`,
 `Network` and `Amount` are checked the same way, and their contents too: 32
 bytes of hex, a finality word, a known network, an amount that is not negative
-and never a Float (`docs/deviations.md` section 132). The nominal types (`Address`,
-`Signature`, ...) name what a value is for; the builtins that take one check its
+and never a Float (`docs/deviations.md` section 132). So are `ChainId` (a chain
+key a node may name), `Signature` (the map `sign` returns, by its shape),
+`FeeRate` (a value with one of five units, never a bare number) and
+`Address[chain]`, an address bound to a chain and checked by that chain's
+address rules (section 136). The nominal types (a bare `Address`,
+`PublicKey`, ...) name what a value is for; the builtins that take one check its
 contents. Types that are recognised but not implemented are refused
 with `UOL-TYPE-002`, whose message says the type exists in the specification and
 is not implemented in this build. `uol types` prints the two lists.
