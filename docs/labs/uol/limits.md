@@ -1,11 +1,11 @@
 ---
 title: "Limits: what does not work, and what the tests actually prove"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/limits.md"
-commit: "78353edd16b3ff0d868b920bbd504d69c5787910"
+source: "https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/limits.md"
+commit: "ce0b67aa5dcc867ed782eee74cdabd6407e663c4"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78353edd16b3ff0d868b920bbd504d69c5787910"><code>78353ed</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/limits.md"><code>simomistralii/uol/docs/limits.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ce0b67aa5dcc867ed782eee74cdabd6407e663c4"><code>ce0b67a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # Limits: what does not work, and what the tests actually prove
 
 Read this before believing anything in the guide.
@@ -376,12 +376,19 @@ Read this before believing anything above.
   reads the share file and keeps the share and the nonces (section 87); the key
   setup still evaluates polynomials in Python, once per key. The PSBT carries the rounds in UOL's own proprietary fields, as
   no BIP defines FROST fields yet (`docs/deviations.md` sections 65 and 66).
-- **Zero knowledge is a Groth16 verifier, on BN254.** `zk_verify(vk, proof,
-  public)` checks a proof in snarkjs's format with a pairing computed in the
-  sidecar, the same answer as Ethereum's precompiles. There are no circuits in
-  the language, no prover, no other proof system (PLONK, STARKs) and no other
-  curve (BLS12-381); the pairing is slow and not constant time, which a
-  verifier, holding no secret, does not need (`docs/deviations.md` section 89).
+- **Zero knowledge is verifiers only: Groth16 on BN254 and BLS12-381, and
+  KZG point evaluation.** `zk_verify(vk, proof, public)` checks a proof in
+  snarkjs's format: on BN254 with a pairing computed in the sidecar, the same
+  answer as Ethereum's precompiles; on BLS12-381 in Rust (`uol-core`) with the
+  `bls12_381` crate, every point checked on its curve and in its subgroup.
+  `kzg_verify(setup, commitment, z, y, proof[, versioned_hash])` is EIP-4844's
+  point evaluation, checked against the consensus specification's 122 cases,
+  and only under a trusted setup the program declares (`UOL-ZK-005` from
+  `uol check` otherwise); no setup is built in. There are no circuits in the
+  language, no prover, no other proof system (PLONK, STARKs) and no blob-level
+  KZG; the BLS12-381 Groth16 test proof comes from UOL's own test prover, not
+  from snarkjs. Neither verifier is constant time, which a verifier, holding no
+  secret, does not need (`docs/deviations.md` sections 89 and 138).
 - **PSBT is version 0, for P2WPKH and Taproot key-path inputs.**
   `psbt(node, from, tx)` builds one online with no key;
   `sign(key, chain, {"psbt": ...})` signs it offline with no node. PSBT v2,
@@ -478,7 +485,7 @@ Read this before believing anything above.
 
 ## Tests, and what they prove
 
-- 175 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
+- 177 Rust core tests and 8 ABI tests: the AST equality across the three languages, code-switching in
   one file, bidi control characters, every refusal, arithmetic, loops,
   recursion, string and list behaviour, and that the canonical AST carries no
   source-language traces.
@@ -492,8 +499,8 @@ Read this before believing anything above.
   low-s normalisation, keccak-256 and RIPEMD-160 known answers.
 - 21 sidecar tests: the JSON-RPC protocol, bad input survival, egress refusals,
   fallback ordering, and that a derived private key never crosses the boundary.
-- 899 Python tests: the demo in three languages, the chain table, the
-- 899 Python tests: the demo in three languages, the chain table, the
+- 912 Python tests: the demo in three languages, the chain table, the
+- 912 Python tests: the demo in three languages, the chain table, the
   fallback visible in output, every refusal, the audit log, `--airgap`, and
   `--require-proof` both refusing an uncertified program and running a
   certified one, the code generation targets (each compiled and run, then diffed

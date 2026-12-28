@@ -1,11 +1,11 @@
 ---
 title: "UOL in one page"
 lab: "uol"
-source: "https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/status.md"
-commit: "78353edd16b3ff0d868b920bbd504d69c5787910"
+source: "https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/status.md"
+commit: "ce0b67aa5dcc867ed782eee74cdabd6407e663c4"
 ---
 
-<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/78353edd16b3ff0d868b920bbd504d69c5787910"><code>78353ed</code></a>. This page is a copy: the repository is the source of truth.</div>
+<div class="lab-source" markdown="0">Imported from <a href="https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/docs/status.md"><code>simomistralii/uol/docs/status.md</code></a> at commit <a href="https://github.com/simomistralii/uol/tree/ce0b67aa5dcc867ed782eee74cdabd6407e663c4"><code>ce0b67a</code></a>. This page is a copy: the repository is the source of truth.</div>
 # UOL in one page
 
 A stranger deciding whether to trust this project should not have to read a
@@ -38,13 +38,13 @@ compiler enforces the mode rather than trusting the program.
 | keep an audit trail | a hash-chained log of every key access, sign, broadcast and node call, with an independent verifier |
 | work on it | `uol fmt`, `uol dbg` (a trace, or breakpoints and stepping with `--break`), `uol dap` (the same debugger in an editor, over the Debug Adapter Protocol), `uol pkg` (signed local packages), `uol lsp` (diagnostics, formatting, hover, in the document's language), `uol agents` (read back an agent record) |
 
-Every one of those is tested on every push. The suite is 175 Rust tests, 8 ABI
-tests and 899 Python tests; `python tools/counts.py --check` compares that
+Every one of those is tested on every push. The suite is 177 Rust tests, 8 ABI
+tests and 912 Python tests; `python tools/counts.py --check` compares that
 sentence with the tests that exist.
 
 ## What it refuses, and why
 
-Refusals are the design, not the gaps. There are 353 of them, each with a code
+Refusals are the design, not the gaps. There are 354 of them, each with a code
 and a message, and [`docs/refusals.md`](refusals.md) is generated from the code
 so the list cannot drift.
 
@@ -121,7 +121,7 @@ were skipping.
 
 ## How much of the specification that is
 
-About 64 %, measured requirement by requirement in
+About 65 %, measured requirement by requirement in
 [`progress.md`](progress.md), which also lists what the specification itself
 needs corrected.
 
@@ -130,7 +130,9 @@ needs corrected.
 Mainnet. A registry for `uol pkg`. A debugger with breakpoints. A clock,
 concurrency or durable queues for agents (`schedule` runs agents in rounds, in
 one process, with messages between rounds; a timer is the host's). Code generation for Kotlin, Swift or
-OCI. ZK circuits are recognised as a type name and refused, not implemented
+OCI. ZK circuits are recognised as a type name and refused, not implemented;
+only proofs made elsewhere are verified (Groth16 on BN254 and BLS12-381, KZG
+point evaluation under a declared setup)
 (MuSig2, FROST, with a dealer or a distributed key generation, and Shamir
 backups are built). Post-quantum signatures sign
 packages, audit logs and SBOMs only (ML-DSA-65 beside Ed25519); no chain UOL
@@ -154,5 +156,5 @@ The pages behind this one, in the order a sceptic should read them:
 [`limits.md`](limits.md) (what does not work), [`PROVENANCE.md`](PROVENANCE.md)
 (what was proven against what), [`deviations.md`](deviations.md) (every decision,
 with its alternatives), [`benchmarks.md`](benchmarks.md) (the speed claim),
-[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/78353edd16b3ff0d868b920bbd504d69c5787910/ROADMAP.md)
+[`refusals.md`](refusals.md) (every way it says no), [`../ROADMAP.md`](https://github.com/simomistralii/uol/blob/ce0b67aa5dcc867ed782eee74cdabd6407e663c4/ROADMAP.md)
 (what is next, and why).
